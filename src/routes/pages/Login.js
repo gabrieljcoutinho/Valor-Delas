@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { GoogleLogin } from "@react-oauth/google";
-import { jwtDecode } from "jwt-decode"; // <-- correção aqui
+import { jwtDecode } from "jwt-decode";
 
 import "../../CSS/Login/index.css";
 import "../../CSS/Login/loginContainer.css";
@@ -54,15 +54,6 @@ const Login = () => {
       <div className="login-box">
         <h2>Login</h2>
 
-        {/* Botão Google */}
-        <div style={{ marginBottom: "15px" }}>
-          <GoogleLogin
-            onSuccess={handleGoogleSuccess}
-            onError={handleGoogleError}
-            useOneTap // abre escolha de contas automática
-          />
-        </div>
-
         {/* Formulário normal */}
         <form onSubmit={handleSubmit}>
           <input
@@ -100,7 +91,16 @@ const Login = () => {
           <button type="submit">Entrar</button>
         </form>
 
-        <p className="cadastro-texto">
+        {/* Botão Google abaixo do botão Entrar */}
+        <div style={{ marginTop: "15px" }}>
+          <GoogleLogin
+            onSuccess={handleGoogleSuccess}
+            onError={handleGoogleError}
+            useOneTap={false} // desativa a caixinha automática
+          />
+        </div>
+
+        <p className="cadastro-texto" style={{ marginTop: "15px" }}>
           Não tem conta?{" "}
           <span
             onClick={() => navigate("/cadastro")}
