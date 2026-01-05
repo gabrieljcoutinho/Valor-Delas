@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { GoogleOAuthProvider } from "@react-oauth/google";
 import Header from "./components/Header";
 
 // Páginas
@@ -10,29 +11,36 @@ import Configuracao from "./routes/pages/Configuracao";
 import Intro from "./components/Intro";
 
 function App() {
-  // Estado para controlar qual "página" mostrar
-  const [paginaAtual, setPaginaAtual] = useState("login"); // default: login
+  const location = useLocation();
 
-  // Função para mudar "página"
-  const mudarPagina = (novaPagina) => {
-    setPaginaAtual(novaPagina);
-  };
-
-  // Decide se mostra Header
-  const hideHeader = ["login", "cadastro"].includes(paginaAtual);
+  // Oculta Header em rotas específicas
+  const hideHeader = ["/", "/login", "/cadastro"].includes(location.pathname);
 
   return (
-    <div className="App">
-      {!hideHeader && <Header />}
+    <GoogleOAuthProvider clientId="793731772958-n2aoqb2bqu6a8lqso1kip86gokl1f3r4.apps.googleusercontent.com">
+      <div className="App">
+        {!hideHeader && <Header />}
+        <Routes>
+          {/* Redirecionamento padrão */}
+          <Route path="/" element={<Navigate to="/login" replace />} />
 
-      {/* Renderiza componentes com base no estado */}
-      {paginaAtual === "login" && <Login irPara={mudarPagina} />}
-      {paginaAtual === "cadastro" && <Cadastro irPara={mudarPagina} />}
-      {paginaAtual === "intro" && <Intro irPara={mudarPagina} />}
-      {paginaAtual === "home" && <Home irPara={mudarPagina} />}
-      {paginaAtual === "chat" && <Chat irPara={mudarPagina} />}
-      {paginaAtual === "configuracao" && <Configuracao irPara={mudarPagina} />}
-    </div>
+          {/* Autenticação */}
+          <Route path="/login" element={<Login />} />
+          <Route path="/cadastro" element={<Cadastro />} />
+
+          {/* Introdução */}
+          <Route path="/intro" element={<Intro />} />
+
+          {/* Páginas principais */}
+          <Route path="/home" element={<Home />} />
+          <Route path="/chat" element={<Chat />} />
+          <Route path="/configuracao" element={<Configuracao />} />
+
+          {/* Rota coringa */}
+          <Route path="*" element={<Navigate to="/login" replace />} />
+        </Routes>
+      </div>
+    </GoogleOAuthProvider>
   );
 }
 
