@@ -1,11 +1,13 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom"; // <-- IMPORT
 import "../../CSS/Cadastro/index.css";
 import "../../CSS/Cadastro/cadastroBox.css";
 import "../../CSS/Cadastro/cadastro.css";
 import "../../CSS/Cadastro/input.css";
 import "../../CSS/Cadastro/linkLogin.css";
 
-const Cadastro = ({ irPara }) => {
+const Cadastro = () => {
+  const navigate = useNavigate(); // <-- HOOK
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -30,8 +32,8 @@ const Cadastro = ({ irPara }) => {
     localStorage.setItem("userEmail", email.toLowerCase());
     localStorage.setItem("userNome", nome);
 
-    // Redireciona para a Intro usando a função irPara
-    irPara("intro");
+    // Navega para a página Intro
+    navigate("/intro"); // <-- substitui irPara
   };
 
   return (
@@ -79,7 +81,11 @@ const Cadastro = ({ irPara }) => {
 
         <p>
           Já tem conta?{" "}
-          <span className="link-login" onClick={() => irPara("login")}>
+          <span
+            className="link-login"
+            onClick={() => navigate("/login")} // <-- aqui também
+            style={{ cursor: "pointer", color: "#4ae0e0" }}
+          >
             Entrar
           </span>
         </p>
