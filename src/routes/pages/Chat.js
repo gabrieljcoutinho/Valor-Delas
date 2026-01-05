@@ -1,11 +1,10 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 
 // --- IMPORTAÇÃO DE ÍCONES ---
 import sendIcon from '../../imgs/iconeEnvio.png';
 import kebabIcon from '../../imgs/kebab.png';
 import cameraIcon from '../../imgs/camera.png';
 import fileIcon from '../../imgs/file.png';
-import iconVirarCamera from '../../imgs/virarCamera.png';
 import iconConfiguracao from '../../imgs/configuracao.png';
 import iconVoltar from '../../imgs/sair.png';
 
@@ -54,7 +53,7 @@ const Chat = () => {
   const messagesEndRef = useRef(null);
   const kebabRef = useRef(null);
 
-  // --- FUNÇÕES DE CHAT ---
+  // --- ADICIONA MENSAGEM ---
   const addMessageToChat = (content, type = 'text') => {
     if (activeChatId === null) return;
     const now = new Date();
@@ -65,10 +64,17 @@ const Chat = () => {
       text: type === 'text' ? content : null,
       image: type === 'image' ? content : null
     };
-    setProfiles(prev => prev.map(p => p.id === activeChatId ? { ...p, messages: [...p.messages, newMsgObj] } : p ));
+    setProfiles(prev =>
+      prev.map(p => p.id === activeChatId ? { ...p, messages: [...p.messages, newMsgObj] } : p)
+    );
   };
 
   const activeChat = profiles.find(p => p.id === activeChatId);
+
+  // --- SCROLL AUTOMÁTICO ---
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [activeChat?.messages]);
 
   // --- CÂMERA ---
   const startStream = async () => {
@@ -89,20 +95,32 @@ const Chat = () => {
   };
 
   const takePhoto = () => {
-    if (videoRef.current && canvasRef.current) {
-      const video = videoRef.current;
-      const canvas = canvasRef.current;
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
-      const imageData = canvas.toDataURL('image/png');
-      addMessageToChat(imageData, 'image');
-      setIsCameraOpen(false);
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    if (!video || !canvas) return;
+
+    if (video.videoWidth === 0 || video.videoHeight === 0) {
+      return alert("Câmera ainda não pronta!");
     }
+
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+    const imageData = canvas.toDataURL('image/png');
+    addMessageToChat(imageData, 'image');
+    setIsCameraOpen(false);
+    stopStream();
   };
+
+  // Inicia a câmera quando o modal abrir
+  useEffect(() => {
+    if (isCameraOpen) startStream();
+    else stopStream();
+  }, [isCameraOpen, facingMode]);
 
   return (
     <div className="chat-app-container">
+
       {/* SIDEBAR */}
       <aside className="chat-sidebar">
         <div className="sidebar-header">
@@ -119,14 +137,18 @@ const Chat = () => {
           {profiles
             .filter(p => p.name.toLowerCase().includes(searchTerm.toLowerCase()))
             .map(p => (
-            <div key={p.id} className={`contact-item ${activeChatId === p.id ? 'active' : ''}`} onClick={() => setActiveChatId(p.id)}>
-              <div className="avatar-main">{p.name[0]}</div>
-              <div className="contact-info">
-                <span className="name">{p.name}</span>
-                <p className="last-msg">{p.status}</p>
+              <div
+                key={p.id}
+                className={`contact-item ${activeChatId === p.id ? 'active' : ''}`}
+                onClick={() => { setActiveChatId(p.id); setIsClosing(false); }}
+              >
+                <div className="avatar-main">{p.name[0]}</div>
+                <div className="contact-info">
+                  <span className="name">{p.name}</span>
+                  <p className="last-msg">{p.status}</p>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
         </div>
       </aside>
 
@@ -139,7 +161,10 @@ const Chat = () => {
             </button>
             <div className="header-user">
               <div className="avatar-small">{activeChat.name[0]}</div>
-              <div className="user-details"><h3>{activeChat.name}</h3><span>{activeChat.status}</span></div>
+              <div className="user-details">
+                <h3>{activeChat.name}</h3>
+                <span>{activeChat.status}</span>
+              </div>
             </div>
           </header>
 
@@ -158,14 +183,22 @@ const Chat = () => {
 
           <form className="input-area" onSubmit={(e) => {
             e.preventDefault();
-            if(newMessage.trim()){ addMessageToChat(newMessage, 'text'); setNewMessage(''); }
+            if(newMessage.trim()) { addMessageToChat(newMessage, 'text'); setNewMessage(''); }
           }}>
             <div className="input-wrapper">
-              <input type="file" accept="image/*" ref={fileInputRef} style={{ display: 'none' }} onChange={(e) => {
-                const reader = new FileReader();
-                reader.onload = () => addMessageToChat(reader.result, 'image');
-                if(e.target.files[0]) reader.readAsDataURL(e.target.files[0]);
-              }} />
+              <input
+                type="file"
+                accept="image/*"
+                ref={fileInputRef}
+                style={{ display: 'none' }}
+                onChange={(e) => {
+                  const file = e.target.files[0];
+                  if (!file) return;
+                  const reader = new FileReader();
+                  reader.onload = () => addMessageToChat(reader.result, 'image');
+                  reader.readAsDataURL(file);
+                }}
+              />
 
               <div className="kebab-container" ref={kebabRef}>
                 <button type="button" className="kebab-btn" onClick={() => setShowMenu(!showMenu)}>
@@ -173,12 +206,19 @@ const Chat = () => {
                 </button>
                 {showMenu && (
                   <div className="kebab-menu-floating">
-                    <button type="button" onClick={() => { setIsCameraOpen(true); setShowMenu(false); }} className="menu-item-btn"><img src={cameraIcon} alt=""/><span>Câmera</span></button>
-                    <button type="button" onClick={() => fileInputRef.current.click()} className="menu-item-btn"><img src={fileIcon} alt=""/><span>Arquivos</span></button>
-                    <button type="button" onClick={() => setIsConfigOpen(true)} className="menu-item-btn"><img src={iconConfiguracao} alt=""/><span>Configuração</span></button>
+                    <button type="button" onClick={() => { setIsCameraOpen(true); setShowMenu(false); }} className="menu-item-btn">
+                      <img src={cameraIcon} alt=""/><span>Câmera</span>
+                    </button>
+                    <button type="button" onClick={() => fileInputRef.current.click()} className="menu-item-btn">
+                      <img src={fileIcon} alt=""/><span>Arquivos</span>
+                    </button>
+                    <button type="button" onClick={() => setIsConfigOpen(true)} className="menu-item-btn">
+                      <img src={iconConfiguracao} alt=""/><span>Configuração</span>
+                    </button>
                   </div>
                 )}
               </div>
+
               <input type="text" value={newMessage} onChange={(e) => setNewMessage(e.target.value)} placeholder="Mensagem..." />
               <button type="submit" className="send-btn"><img src={sendIcon} className="send-icon-img" alt="send"/></button>
             </div>
@@ -189,9 +229,9 @@ const Chat = () => {
       {/* MODAL DA CÂMERA */}
       {isCameraOpen && (
         <div className="camera-modal">
-          <button onClick={() => setIsCameraOpen(false)}>✕</button>
+          <button className="close-camera" onClick={() => setIsCameraOpen(false)}>✕</button>
           <video ref={videoRef} autoPlay playsInline />
-          <button onClick={takePhoto}>Tirar Foto</button>
+          <button className="take-photo-btn" onClick={takePhoto}>Tirar Foto</button>
           <canvas ref={canvasRef} style={{ display: 'none' }} />
         </div>
       )}
