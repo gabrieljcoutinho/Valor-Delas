@@ -1,15 +1,12 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom"; // <-- IMPORT
 import "../../CSS/Login/index.css";
 import "../../CSS/Login/loginContainer.css";
 import "../../CSS/Login/loginBox.css";
 import "../../CSS/Login/inputSenha.css";
 
-// IMPORTAÇÃO DA BIBLIOTECA DO GOOGLE
-import { GoogleLogin } from "@react-oauth/google";
-
 const Login = () => {
-  const navigate = useNavigate();
+  const navigate = useNavigate(); // <-- HOOK
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
@@ -25,22 +22,9 @@ const Login = () => {
     }
 
     localStorage.setItem("userEmail", email.toLowerCase());
-    navigate("/intro");
-  };
 
-  // FUNÇÃO PARA LOGIN COM GOOGLE
-  const handleGoogleLoginSuccess = (credentialResponse) => {
-    // credentialResponse contém o token JWT do Google
-    console.log("Login bem-sucedido:", credentialResponse);
-
-    // Aqui você pode decodificar o JWT para pegar o email ou id do usuário
-    localStorage.setItem("userEmail", "googleUser@example.com"); // Exemplo
-    navigate("/intro");
-  };
-
-  const handleGoogleLoginFailure = () => {
-    console.log("Falha no login com Google");
-    setErro("Não foi possível logar com o Google.");
+    // Navega para a página Intro
+    navigate("/intro"); // <-- substitui irPara
   };
 
   return (
@@ -84,17 +68,10 @@ const Login = () => {
           <button type="submit">Entrar</button>
         </form>
 
-        <div style={{ margin: "10px 0" }}>
-          <GoogleLogin
-            onSuccess={handleGoogleLoginSuccess}
-            onError={handleGoogleLoginFailure}
-          />
-        </div>
-
         <p className="cadastro-texto">
           Não tem conta?{" "}
           <span
-            onClick={() => navigate("/cadastro")}
+            onClick={() => navigate("/cadastro")} // <-- aqui também
             style={{ cursor: "pointer", color: "#4ae0e0" }}
           >
             Cadastre-se
