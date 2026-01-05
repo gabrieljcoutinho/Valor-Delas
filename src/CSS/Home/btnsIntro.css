@@ -1,0 +1,59 @@
+.home-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    row-gap: 1.5rem;
+    color: #fff;
+}
+
+/* BOTÃO */
+.home-buttons button {
+    position: relative;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    border-radius: 8px;
+    border: none;
+    background-color: #000;
+    color: #fff;
+    cursor: pointer;
+    width: 200px;
+    overflow: hidden;
+}
+
+/* TEXTO — SEMPRE NA FRENTE */
+.home-buttons button span {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+}
+
+/* FUNDO — SEMPRE ATRÁS */
+.home-buttons button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    border-radius: 8px;
+    z-index: 1;
+    color: #fff;
+}
+
+/* IMAGENS */
+.home-buttons button.contratar::before {
+    background-image: url('../../imgs/contrato.jpg');
+    color: #fff;
+}
+
+.home-buttons button.trabalhar::before {
+    background-image: url('../../imgs/trabalhar.jpg');
+    color: #fff;
+}
+
+/* HOVER — SOMENTE OPACIDADE */
+.home-buttons button:hover::before {
+    opacity: 1;
+    color: #fff;
+}

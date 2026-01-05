@@ -1,0 +1,72 @@
+:root {
+    /* Cores principais */
+    --primary-color: #7c3aed;
+    /* Roxo principal */
+    --accent: #7c3aed;
+    --danger-color: #ef4444;
+    /* Botão fechar */
+    --white: #ffffff;
+
+    /* Fundos */
+    --overlay-bg: rgba(0, 0, 0, 0.95);
+    --bg-main: #f0f4f8;
+    --bg-sidebar: #ffffff;
+    --bg-chat: #f9fafb;
+    --input-bg: #ffffff;
+
+    /* Textos */
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+
+    /* Balões de chat */
+    --me-bubble: #7c3aed;
+    --them-bubble: #e5e7eb;
+
+    /* Transições e animações */
+    --btn-hover-scale: 1.1;
+    --transition-speed: 0.25s;
+}
+
+/* ESTILO ESPECÍFICO PARA IMAGENS ENVIADAS */
+.chat-sent-img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    display: block;
+    object-fit: cover;
+}
+
+.me .message-bubble {
+    background: var(--me-bubble);
+    color: white;
+    border-bottom-right-radius: 2px;
+}
+
+.them .message-bubble {
+    background: var(--them-bubble);
+    color: #000;
+    border-bottom-left-radius: 2px;
+}
+
+.msg-text {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    margin-bottom: 4px;
+    padding-right: 20px;
+}
+
+.msg-time {
+    font-size: 0.7rem;
+    align-self: flex-end;
+    opacity: 0.8;
+    margin-top: -4px;
+}
+
+.me .msg-time {
+    color: #e5e7eb;
+}
+
+.them .msg-time {
+    color: #6b7280;
+}

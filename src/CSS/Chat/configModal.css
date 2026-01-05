@@ -1,0 +1,75 @@
+/* Modal de configuração ocupando toda a tela */
+.config-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    /* largura total da tela */
+    height: 100vh;
+    /* altura total da tela */
+    background-color: #fff;
+    /* fundo 100% branco */
+    display: flex;
+    flex-direction: column;
+    z-index: 9999;
+    /* acima de tudo */
+    animation: slideDown 0.3s ease;
+    overflow: auto;
+    /* caso o conteúdo seja maior que a tela */
+}
+
+/* Bloquear scroll da página quando modal aberto */
+body.modal-open {
+    overflow: hidden;
+}
+
+/* Conteúdo do modal */
+.config-modal-content {
+    flex: 1;
+    /* ocupa toda a altura disponível */
+    padding: 30px 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Botão de fechar */
+.btn-close-top {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #333;
+    font-weight: bold;
+}
+
+/* Título com ícone */
+.config-modal-content h2 {
+    display: flex;
+    align-items: center;
+    font-size: 22px;
+    margin-bottom: 15px;
+    color: #222;
+}
+
+/* Texto explicativo */
+.config-modal-content p {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.4;
+}
+
+/* Animação de slide do conteúdo */
+@keyframes slideDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}

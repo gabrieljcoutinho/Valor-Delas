@@ -1,0 +1,132 @@
+:root {
+    --header-height: 3.5rem;
+    --first-color: hsl(236, 100%, 48%);
+    --black-color: hsl(0, 0%, 0%);
+    --white-color: hsl(0, 0%, 100%);
+    --body-color: hsl(0, 0%, 100%);
+    --nav-shadow: 0 4px 16px hsla(0, 0%, 0%, .3);
+
+    --body-font: "Montserrat", sans-serif;
+    --normal-font-size: .938rem;
+    --small-font-size: .813rem;
+}
+
+.nav {
+    height: var(--header-height);
+    background-color: var(--black-color);
+    padding: .5rem 1rem .5rem .5rem;
+    border-radius: 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--nav-shadow);
+}
+
+.nav__logo {
+    width: 40px;
+    height: 40px;
+    background-color: var(--white-color);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+}
+
+.nav__logo i {
+    font-size: 1.5rem;
+    color: var(--first-color);
+    transition: transform .6s;
+}
+
+.nav__logo:hover i {
+    transform: rotateY(-360deg);
+}
+
+.nav__menu {
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .4s, opacity .3s;
+}
+
+.nav__menu.show-menu {
+    transform: translateY(5rem);
+    opacity: 1;
+    pointer-events: auto;
+    position: fixed;
+    top: 1.5rem;
+    left: 0;
+    right: 0;
+    background-color: var(--black-color);
+    margin-inline: 1rem;
+    padding-block: 4rem;
+    border-radius: 2rem;
+}
+
+.nav__list {
+    display: flex;
+    flex-direction: column;
+    row-gap: 1.5rem;
+    align-items: center;
+}
+
+.nav__link {
+    color: var(--white-color);
+    font-weight: 600;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav__link span {
+    transition: transform .4s;
+}
+
+.nav__link span:nth-child(2) {
+    position: absolute;
+    transform: translateY(150%);
+}
+
+.nav__link:hover span:nth-child(1) {
+    transform: translateY(-150%);
+}
+
+.nav__link:hover span:nth-child(2) {
+    transform: translateY(0);
+}
+
+.nav__buttons {
+    display: flex;
+    align-items: center;
+}
+
+.nav__toggle {
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    background: none;
+    color: var(--white-color);
+    font-size: 1.5rem;
+    position: relative;
+    cursor: pointer;
+}
+
+.nav__burger,
+.nav__close {
+    position: absolute;
+    transition: opacity .3s, transform .4s;
+}
+
+.nav__close {
+    opacity: 0;
+}
+
+.nav__toggle.show-icon .nav__burger {
+    opacity: 0;
+    transform: rotate(-90deg);
+}
+
+.nav__toggle.show-icon .nav__close {
+    opacity: 1;
+    transform: rotate(-90deg);
+}

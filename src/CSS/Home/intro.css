@@ -1,0 +1,86 @@
+/* Overlay com imagem de fundo */
+.intro-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+}
+
+/* Imagem de fundo */
+.intro-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../../imgs/fundoInicial.jpg');
+    /* substitua pelo seu caminho */
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.5);
+    color: #fff;
+}
+
+/* Conteúdo por cima da imagem */
+.intro-content {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    text-align: center;
+    padding: 2rem;
+}
+
+.intro-content h1 {
+    font-size: 32px;
+    margin-bottom: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.intro-content p {
+    font-size: 16px;
+    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.home-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Botões */
+button {
+    color: #ccc;
+    /* cor padrão do texto */
+    background: transparent;
+    border: 2px solid #fff;
+    padding: 0.7rem 1.5rem;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: color 0.3s ease, background 0.3s ease;
+}
+
+button:hover {
+    color: #fff;
+    /* texto branco no hover */
+    background: rgba(255, 255, 255, 0.15);
+    /* leve fundo no hover */
+}
+
+button.contratar:hover {
+    background: rgba(0, 123, 255, 0.2);
+    /* cor diferente se quiser destaque */
+}
+
+button.trabalhar:hover {
+    background: rgba(40, 167, 69, 0.2);
+    /* cor diferente se quiser destaque */
+}

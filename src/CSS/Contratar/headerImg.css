@@ -1,0 +1,25 @@
+.header-imagem {
+    background-image: url('../../imgs/imgHome.png');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    width: 100%;
+    aspect-ratio: 2.4 / 1;
+
+    /* Máscara suave para transição com o branco */
+    -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+}
+
+.header-imagemContratar {
+    background-image: url('../../imgs/contrato.jpg');
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    width: 100%;
+    aspect-ratio: 1.7 / 1;
+
+    /* Máscara suave para transição com o branco */
+    -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+}

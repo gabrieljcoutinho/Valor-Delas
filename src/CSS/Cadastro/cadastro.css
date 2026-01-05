@@ -1,0 +1,18 @@
+:root {
+    --fundoCadastroBox: rgba(255, 255, 255, 0.95);
+    --boxShadow: rgba(0, 0, 0, 0.2);
+    --tituloCadastro: #000;
+    --bordaInputs: #000;
+
+}
+
+.cadastro-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image: url(../../imgs/fundoInicial.jpg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}

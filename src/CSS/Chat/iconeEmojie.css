@@ -1,0 +1,55 @@
+/* Container do ícone de emoji */
+.emoji-container {
+    position: relative;
+    display: inline-block;
+}
+
+/* Botão do emoji */
+.extra-icon-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    margin-right: 5px;
+}
+
+/* Mini-tela flutuante dos emojis */
+.emoji-menu-floating {
+    position: absolute;
+    bottom: 45px;
+    /* distância do input */
+    left: 50%;
+    /* centraliza em relação ao botão */
+    transform: translateX(-50%);
+    /* centraliza exatamente */
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(6, 35px);
+    /* 6 emojis por linha */
+    grid-gap: 8px;
+    z-index: 1000;
+    width: 240px;
+    /* largura da mini-tela */
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+/* Cada emoji */
+.emoji-item {
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.1s;
+}
+
+.emoji-item:hover {
+    transform: scale(1.3);
+    background-color: #f0f0f0;
+    border-radius: 5px;
+}

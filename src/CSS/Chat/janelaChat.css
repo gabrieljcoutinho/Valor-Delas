@@ -1,0 +1,68 @@
+:root {
+    /* Cores principais */
+    --primary-color: #7c3aed;
+    /* Roxo principal */
+    --accent: #7c3aed;
+    --danger-color: #ef4444;
+    /* Botão fechar */
+    --white: #ffffff;
+
+    /* Fundos */
+    --overlay-bg: rgba(0, 0, 0, 0.95);
+    --bg-main: #f0f4f8;
+    --bg-sidebar: #ffffff;
+    --bg-chat: #f9fafb;
+    --input-bg: #ffffff;
+
+    /* Textos */
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+
+    /* Balões de chat */
+    --me-bubble: #7c3aed;
+    --them-bubble: #e5e7eb;
+
+    /* Transições e animações */
+    --btn-hover-scale: 1.1;
+    --transition-speed: 0.25s;
+}
+
+/* --- JANELA DE CHAT --- */
+.chat-window {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-chat);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    padding: 16px 24px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid #d1d5db;
+}
+
+.header-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-details h3 {
+    font-size: 1rem;
+    margin: 0;
+    color: #000;
+}
+
+.status-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.status-text.online {
+    color: #22c55e;
+}

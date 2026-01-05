@@ -1,0 +1,11 @@
+/* Grupo de Inputs em linha */
+.inputs-group {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: .05px;
+    align-items: flex-end;
+    max-width: 1100px;
+    /* Opcional: limita a largura em telas grandes */
+    margin: 0 auto;
+}

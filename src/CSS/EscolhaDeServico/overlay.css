@@ -1,0 +1,28 @@
+.overlay-servicos {
+    position: fixed;
+    inset: 0;
+
+    /* FUNDO COM IMAGEM */
+    background-image: url("../../imgs/fundoEscolhaDeTrabalho.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.overlay-content {
+    width: 90%;
+    max-width: 500px;
+    text-align: center;
+}
+
+.overlay-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}

@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: backend-valor-delas
+    env: python
+    buildCommand: pip install -r server-python/requirements.txt
+    startCommand: cd server-python && gunicorn server:app

@@ -1,0 +1,6 @@
+.grid-servicos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 25px 0;
+}

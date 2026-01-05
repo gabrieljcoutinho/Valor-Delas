@@ -1,0 +1,12 @@
+:root {
+    --primary-color: hsl(236, 100%, 48%);
+    --primary-hover: hsl(236, 100%, 40%);
+    --input-bg: rgba(255, 255, 255, 0.9);
+    --input-border: #ccc;
+    --text-color: #333;
+}
+
+body {
+    margin: 0;
+    font-family: "Arial", sans-serif;
+}

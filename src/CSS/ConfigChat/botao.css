@@ -1,0 +1,15 @@
+.btn-mudar-fundo {
+    padding: 10px 20px;
+    background-color: #4169E1;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-mudar-fundo:hover {
+    background-color: #2a4db7;
+    transform: scale(1.05);
+}

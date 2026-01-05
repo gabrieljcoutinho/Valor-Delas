@@ -1,0 +1,76 @@
+.info-usuario-card {
+    min-width: 360px;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+
+    /* Glassmorphism premium */
+    background: rgba(255, 255, 255, 0.15);
+    /* Fundo branco transparente */
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    /* Borda preta fina */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.1);
+    /* Sombra externa e leve brilho interno */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: #000000;
+    /* Texto preto */
+}
+
+/* Card vazio */
+.info-usuario-card.vazio {
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    background: rgba(255, 255, 255, 0.1);
+    text-align: center;
+    color: #000000;
+}
+
+/* Card preenchido */
+.info-usuario-card.preenchido {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2), inset 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+/* Hover elegante */
+.info-usuario-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25), inset 0 0 15px rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+/* Resumo */
+.info-resumo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.linha-nome {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.linha-detalhe {
+    font-size: 13px;
+    display: flex;
+    gap: 6px;
+}
+
+.linha-preco {
+    margin-top: 6px;
+    font-size: 18px;
+    font-weight: bold;
+    color: red;
+    /* Preço destacado */
+}
+
+.texto-vazio {
+    font-size: 14px;
+    color: #000000;
+}

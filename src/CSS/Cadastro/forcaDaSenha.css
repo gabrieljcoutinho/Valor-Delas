@@ -1,0 +1,17 @@
+.forca-senha {
+    margin: 8px 0 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.forca-senha.fraca {
+    color: #e53935;
+}
+
+.forca-senha.media {
+    color: #fb8c00;
+}
+
+.forca-senha.forte {
+    color: #43a047;
+}

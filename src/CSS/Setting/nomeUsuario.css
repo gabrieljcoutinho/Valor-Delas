@@ -1,0 +1,35 @@
+/* Wrapper do perfil (foto + nome) */
+.profile-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 6px;
+}
+
+/* Nome do usuário */
+.profile-nome {
+    margin-top: 16px;
+    /* desce um pouco mais */
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #1f1f1f;
+    letter-spacing: 0.6px;
+    text-align: center;
+
+    /* acabamento visual */
+    padding: 4px 10px;
+    border-radius: 8px;
+
+    /* animação suave */
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+/* efeito sutil ao passar o mouse */
+.profile-nome:hover {
+    color: #000;
+    background: rgba(0, 0, 0, 0.04);
+    transform: translateY(2px);
+}

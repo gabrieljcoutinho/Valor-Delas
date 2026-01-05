@@ -1,0 +1,71 @@
+:root {
+    --fundoCadastroBox: rgba(255, 255, 255, 0.95);
+    --boxShadow: rgba(0, 0, 0, 0.2);
+    --tituloCadastro: #000;
+    --bordaInputs: #000;
+
+}
+
+
+.cadastro-box {
+    background: var(--fundoCadastroBox);
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px var(-boxShadow);
+    width: 350px;
+    max-width: 90%;
+    text-align: center;
+}
+
+.cadastro-box h2 {
+    margin-bottom: 30px;
+    color: var(--tituloCadastro);
+}
+
+.cadastro-box form {
+    display: flex;
+    flex-direction: column;
+}
+
+.cadastro-box input {
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--bordaInputs);
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.cadastro-box input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 6px rgba(0, 120, 255, 0.3);
+    outline: none;
+}
+
+.cadastro-box button {
+    padding: 14px;
+    border: none;
+    background: var(--primary-color);
+    color: white;
+    font-size: 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cadastro-box button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+.cadastro-box p {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.cadastro-box .erro {
+    color: red;
+    font-size: 13px;
+    margin-bottom: 10px;
+    display: block;
+}

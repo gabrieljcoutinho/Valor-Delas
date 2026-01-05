@@ -1,0 +1,71 @@
+.card-opcao {
+    padding: 20px;
+    border: 2px solid #000;
+    border-radius: 12px;
+    background: white;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    background-size: cover;
+    background-position: center;
+    color: #000;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-opcao i {
+    font-size: 1.8rem;
+}
+
+/* =======================
+   HOVER (preview da imagem)
+   ======================= */
+.card-opcao#cozinhar:hover:not(.active) {
+    background-image: url("../../imgs/cozinhar.jpg");
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.card-opcao#limpar:hover:not(.active) {
+    background-image: url("../../imgs/limpar.jpg");
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.card-opcao#baba:hover:not(.active) {
+    background-image: url("../../imgs/baba.jpg");
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.card-opcao#faz-tudo:hover:not(.active) {
+    background-image: url("../../imgs/fazTudo.png");
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* =======================
+   ACTIVE (clicado)
+   ======================= */
+.card-opcao.active {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 0px #000;
+    border-color: #007bff;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.card-opcao#cozinhar.active {
+    background-image: url("../../imgs/cozinhar.jpg");
+}
+
+.card-opcao#limpar.active {
+    background-image: url("../../imgs/limpar.jpg");
+}
+
+.card-opcao#baba.active {
+    background-image: url("../../imgs/baba.jpg");
+}
+
+.card-opcao#faz-tudo.active {
+    background-image: url("../../imgs/fazTudo.png");
+}

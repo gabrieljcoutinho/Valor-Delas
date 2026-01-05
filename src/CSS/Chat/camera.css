@@ -1,0 +1,171 @@
+:root {
+    /* Cores principais */
+    --primary-color: #7c3aed;
+    /* Roxo principal */
+    --accent: #7c3aed;
+    --danger-color: #ef4444;
+    /* Botão fechar */
+    --white: #ffffff;
+
+    /* Fundos */
+    --overlay-bg: rgba(0, 0, 0, 0.95);
+    --bg-main: #f0f4f8;
+    --bg-sidebar: #ffffff;
+    --bg-chat: #f9fafb;
+    --input-bg: #ffffff;
+
+    /* Textos */
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+
+    /* Balões de chat */
+    --me-bubble: #7c3aed;
+    --them-bubble: #e5e7eb;
+
+    /* Transições e animações */
+    --btn-hover-scale: 1.1;
+    --transition-speed: 0.25s;
+}
+
+
+
+.camera-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--overlay-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* ===============================
+   BOTÃO FECHAR (X) NO CANTO SUPERIOR DIREITO
+   =============================== */
+.btn-close-top {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: var(--danger-color);
+    color: var(--white);
+    font-size: 1.4rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    z-index: 2100;
+    transition: transform var(--transition-speed) ease, background var(--transition-speed) ease;
+}
+
+.btn-close-top:hover {
+    transform: scale(var(--btn-hover-scale)) rotate(90deg);
+    background: #dc2626;
+    /* Tom levemente mais escuro ao hover */
+}
+
+/* ===============================
+   CONTEÚDO DO MODAL
+   =============================== */
+.camera-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    width: 100%;
+    max-width: 900px;
+}
+
+/* ===============================
+   PREVISUALIZAÇÃO DO VÍDEO
+   =============================== */
+.video-preview {
+    width: 100%;
+    max-width: 850px;
+    height: auto;
+    min-height: 450px;
+    border-radius: 25px;
+    border: 3px solid var(--primary-color);
+    object-fit: cover;
+    transition: filter 0.1s ease, transform 0.2s ease;
+}
+
+/* EFEITO DE FLASH AO TIRAR FOTO */
+.flash-effect {
+    filter: brightness(3) contrast(1.5);
+    animation: flash 0.15s ease-in-out;
+}
+
+
+
+/* ===============================
+   AÇÕES DA CÂMERA
+   =============================== */
+.camera-actions {
+    display: flex;
+    gap: 60px;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+/* BOTÃO DE CAPTURA */
+.btn-capture {
+    background: var(--white);
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    border: 6px solid rgba(124, 58, 237, 0.3);
+    font-size: 2.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.btn-capture:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 35px rgba(255, 255, 255, 0.6);
+}
+
+/* BOTÃO DE TOGGLE (FRONT/REAR CAMERA) MELHORADO */
+.btn-toggle {
+    background: rgba(124, 58, 237, 0.9);
+    /* Fundo roxo translúcido */
+    backdrop-filter: blur(12px);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform var(--transition-speed) ease, background var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.btn-toggle img {
+    filter: brightness(1.5) invert(1);
+    /* Ícone mais visível */
+    width: 28px;
+    height: 28px;
+}
+
+.btn-toggle:hover {
+    transform: scale(1.15);
+    background: rgba(124, 58, 237, 1);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}

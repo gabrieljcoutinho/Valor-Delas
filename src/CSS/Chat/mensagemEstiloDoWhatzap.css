@@ -1,0 +1,60 @@
+:root {
+    /* Cores principais */
+    --primary-color: #7c3aed;
+    /* Roxo principal */
+    --accent: #7c3aed;
+    --danger-color: #ef4444;
+    /* Botão fechar */
+    --white: #ffffff;
+
+    /* Fundos */
+    --overlay-bg: rgba(0, 0, 0, 0.95);
+    --bg-main: #f0f4f8;
+    --bg-sidebar: #ffffff;
+    --bg-chat: #f9fafb;
+    --input-bg: #ffffff;
+
+    /* Textos */
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+
+    /* Balões de chat */
+    --me-bubble: #7c3aed;
+    --them-bubble: #e5e7eb;
+
+    /* Transições e animações */
+    --btn-hover-scale: 1.1;
+    --transition-speed: 0.25s;
+}
+
+.messages-container {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.message-wrapper {
+    display: flex;
+    width: 100%;
+}
+
+.message-wrapper.me {
+    justify-content: flex-end;
+}
+
+.message-wrapper.them {
+    justify-content: flex-start;
+}
+
+.message-bubble {
+    max-width: 65%;
+    padding: 8px 12px 6px 12px;
+    border-radius: 12px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 80px;
+}

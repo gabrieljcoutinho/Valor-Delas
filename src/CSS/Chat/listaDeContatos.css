@@ -1,0 +1,46 @@
+:root {
+    /* Cores principais */
+    --primary-color: #7c3aed;
+    /* Roxo principal */
+    --accent: #7c3aed;
+    --danger-color: #ef4444;
+    /* Botão fechar */
+    --white: #ffffff;
+
+    /* Fundos */
+    --overlay-bg: rgba(0, 0, 0, 0.95);
+    --bg-main: #f0f4f8;
+    --bg-sidebar: #ffffff;
+    --bg-chat: #f9fafb;
+    --input-bg: #ffffff;
+
+    /* Textos */
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+
+    /* Balões de chat */
+    --me-bubble: #7c3aed;
+    --them-bubble: #e5e7eb;
+
+    /* Transições e animações */
+    --btn-hover-scale: 1.1;
+    --transition-speed: 0.25s;
+}
+
+.contacts-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    padding: 16px 24px;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.contact-item.active {
+    background: rgba(124, 58, 237, 0.1);
+    border-left: 4px solid var(--accent);
+}
