@@ -1,12 +1,15 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom"; // <-- IMPORT
+import { useNavigate } from "react-router-dom";
+import { GoogleLogin } from "@react-oauth/google";
+import jwt_decode from "jwt-decode";
+
 import "../../CSS/Login/index.css";
 import "../../CSS/Login/loginContainer.css";
 import "../../CSS/Login/loginBox.css";
 import "../../CSS/Login/inputSenha.css";
 
 const Login = () => {
-  const navigate = useNavigate(); // <-- HOOK
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
@@ -22,9 +25,21 @@ const Login = () => {
     }
 
     localStorage.setItem("userEmail", email.toLowerCase());
+    navigate("/intro");
+  };
 
-    // Navega para a página Intro
-    navigate("/intro"); // <-- substitui irPara
+  const handleGoogleSuccess = (credentialResponse) => {
+    const decoded = jwt_decode(credentialResponse.credential);
+    console.log("Usuário Google:", decoded);
+
+    localStorage.setItem("userEmail", decoded.email.toLowerCase());
+    localStorage.setItem("userNome", decoded.name);
+
+    navigate("/intro");
+  };
+
+  const handleGoogleError = () => {
+    setErro("Falha no login com Google!");
   };
 
   return (
@@ -32,6 +47,16 @@ const Login = () => {
       <div className="login-box">
         <h2>Login</h2>
 
+        {/* Botão Google */}
+        <div style={{ marginBottom: "15px" }}>
+          <GoogleLogin
+            onSuccess={handleGoogleSuccess}
+            onError={handleGoogleError}
+            useOneTap
+          />
+        </div>
+
+        {/* Formulário normal */}
         <form onSubmit={handleSubmit}>
           <input
             type="email"
@@ -39,7 +64,6 @@ const Login = () => {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-
           <div className="input-senha">
             <input
               type={showSenha ? "text" : "password"}
@@ -71,7 +95,7 @@ const Login = () => {
         <p className="cadastro-texto">
           Não tem conta?{" "}
           <span
-            onClick={() => navigate("/cadastro")} // <-- aqui também
+            onClick={() => navigate("/cadastro")}
             style={{ cursor: "pointer", color: "#4ae0e0" }}
           >
             Cadastre-se
