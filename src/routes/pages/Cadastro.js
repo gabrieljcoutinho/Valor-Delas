@@ -1,16 +1,13 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom"; // <-- IMPORT
 import "../../CSS/Cadastro/index.css";
 import "../../CSS/Cadastro/cadastroBox.css";
 import "../../CSS/Cadastro/cadastro.css";
 import "../../CSS/Cadastro/input.css";
 import "../../CSS/Cadastro/linkLogin.css";
 
-// IMPORTAÇÃO DO GOOGLE
-import { GoogleLogin } from "@react-oauth/google";
-
 const Cadastro = () => {
-  const navigate = useNavigate();
+  const navigate = useNavigate(); // <-- HOOK
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -35,22 +32,8 @@ const Cadastro = () => {
     localStorage.setItem("userEmail", email.toLowerCase());
     localStorage.setItem("userNome", nome);
 
-    navigate("/intro");
-  };
-
-  // FUNÇÃO PARA CADASTRO COM GOOGLE
-  const handleGoogleSuccess = (credentialResponse) => {
-    console.log("Cadastro com Google bem-sucedido:", credentialResponse);
-
-    // Aqui você pode decodificar o JWT do Google e pegar email/nome
-    localStorage.setItem("userEmail", "googleUser@example.com"); // exemplo
-    localStorage.setItem("userNome", "Usuário Google"); // exemplo
-    navigate("/intro");
-  };
-
-  const handleGoogleFailure = () => {
-    console.log("Falha no cadastro com Google");
-    setErro("Não foi possível cadastrar com o Google.");
+    // Navega para a página Intro
+    navigate("/intro"); // <-- substitui irPara
   };
 
   return (
@@ -96,20 +79,11 @@ const Cadastro = () => {
           <button type="submit">Cadastrar</button>
         </form>
 
-        {/* BOTÃO CADASTRAR COM GOOGLE */}
-        <div style={{ margin: "15px 0", textAlign: "center" }}>
-          <GoogleLogin
-            text="signup_with"
-            onSuccess={handleGoogleSuccess}
-            onError={handleGoogleFailure}
-          />
-        </div>
-
         <p>
           Já tem conta?{" "}
           <span
             className="link-login"
-            onClick={() => navigate("/login")}
+            onClick={() => navigate("/login")} // <-- aqui também
             style={{ cursor: "pointer", color: "#4ae0e0" }}
           >
             Entrar
