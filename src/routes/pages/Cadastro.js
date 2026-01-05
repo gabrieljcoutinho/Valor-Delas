@@ -1,14 +1,11 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import "../../CSS/Cadastro/index.css";
 import "../../CSS/Cadastro/cadastroBox.css";
 import "../../CSS/Cadastro/cadastro.css";
 import "../../CSS/Cadastro/input.css";
 import "../../CSS/Cadastro/linkLogin.css";
 
-const Cadastro = () => {
-  const navigate = useNavigate();
-
+const Cadastro = ({ irPara }) => {
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -29,10 +26,12 @@ const Cadastro = () => {
       return;
     }
 
-    // Simplesmente salva no localStorage e vai para a intro
+    // Salva dados no localStorage
     localStorage.setItem("userEmail", email.toLowerCase());
     localStorage.setItem("userNome", nome);
-    navigate("/intro"); // sempre para a intro
+
+    // Redireciona para a Intro usando a função irPara
+    irPara("intro");
   };
 
   return (
@@ -80,7 +79,7 @@ const Cadastro = () => {
 
         <p>
           Já tem conta?{" "}
-          <span className="link-login" onClick={() => navigate("/login")}>
+          <span className="link-login" onClick={() => irPara("login")}>
             Entrar
           </span>
         </p>
