@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import "../../src/CSS/EscolhaDeServico/overlay.css";
 import "../../src/CSS/EscolhaDeServico/grid.css";
@@ -12,7 +13,8 @@ const opcoes = [
   { id: "faz-tudo", label: "Faz Tudo", icon: "ri-tools-line" },
 ];
 
-export default function EscolhaServicos({ tipo, servicosAtuais = [], onConfirm, onVoltar }) {
+export default function EscolhaServicos({ tipo, servicosAtuais = [], onConfirm }) {
+  const navigate = useNavigate(); // Hook do React Router
   const [selecionados, setSelecionados] = useState(
     JSON.parse(localStorage.getItem("servicosSelecionados")) || servicosAtuais
   );
@@ -29,8 +31,10 @@ export default function EscolhaServicos({ tipo, servicosAtuais = [], onConfirm, 
         novaLista = prev.includes(id)
           ? prev.filter((s) => s !== id)
           : [...prev, id];
+
         // Remove "faz-tudo" se estava antes
         novaLista = novaLista.filter((s) => s !== "faz-tudo");
+
         // Se todos os serviços individuais estiverem selecionados, adiciona "faz-tudo"
         const todosMarcados = individuais.every((i) => novaLista.includes(i));
         if (todosMarcados) novaLista.push("faz-tudo");
@@ -48,6 +52,23 @@ export default function EscolhaServicos({ tipo, servicosAtuais = [], onConfirm, 
     tipo === "contratar"
       ? "Qual serviço você precisa hoje?"
       : "Qual serviço deseja fazer hoje?";
+
+  // Função para voltar para Intro com animação
+  const handleVoltar = () => {
+    document.body.classList.add("anim-voltar");
+
+    setTimeout(() => {
+      // Limpa estados que devem resetar
+      localStorage.removeItem("servicosSelecionados");
+      localStorage.removeItem("confirmado");
+
+      // Remove animação
+      document.body.classList.remove("anim-voltar");
+
+      // Redireciona para Intro
+      navigate("/intro"); // <-- aqui é o importante
+    }, 600);
+  };
 
   return (
     <div className="overlay-servicos">
@@ -77,7 +98,7 @@ export default function EscolhaServicos({ tipo, servicosAtuais = [], onConfirm, 
           >
             Confirmar {selecionados.length > 0 && `(${selecionados.length})`}
           </button>
-          <button className="btn-voltar-link" onClick={onVoltar}>
+          <button className="btn-voltar-link" onClick={handleVoltar}>
             Voltar
           </button>
         </div>
