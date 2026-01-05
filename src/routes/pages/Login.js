@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { GoogleLogin } from "@react-oauth/google";
-import jwt_decode from "jwt-decode";
+import { jwtDecode } from "jwt-decode"; // <-- correção aqui
 
 import "../../CSS/Login/index.css";
 import "../../CSS/Login/loginContainer.css";
@@ -15,6 +15,7 @@ const Login = () => {
   const [erro, setErro] = useState("");
   const [showSenha, setShowSenha] = useState(false);
 
+  // Login normal
   const handleSubmit = (e) => {
     e.preventDefault();
     setErro("");
@@ -28,14 +29,20 @@ const Login = () => {
     navigate("/intro");
   };
 
+  // Login com Google
   const handleGoogleSuccess = (credentialResponse) => {
-    const decoded = jwt_decode(credentialResponse.credential);
-    console.log("Usuário Google:", decoded);
+    try {
+      const decoded = jwtDecode(credentialResponse.credential);
+      console.log("Usuário Google:", decoded);
 
-    localStorage.setItem("userEmail", decoded.email.toLowerCase());
-    localStorage.setItem("userNome", decoded.name);
+      localStorage.setItem("userEmail", decoded.email.toLowerCase());
+      localStorage.setItem("userNome", decoded.name);
 
-    navigate("/intro");
+      navigate("/intro");
+    } catch (err) {
+      console.error("Erro ao decodificar token Google:", err);
+      setErro("Falha ao processar login com Google");
+    }
   };
 
   const handleGoogleError = () => {
@@ -52,7 +59,7 @@ const Login = () => {
           <GoogleLogin
             onSuccess={handleGoogleSuccess}
             onError={handleGoogleError}
-            useOneTap
+            useOneTap // abre escolha de contas automática
           />
         </div>
 
@@ -64,6 +71,7 @@ const Login = () => {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
+
           <div className="input-senha">
             <input
               type={showSenha ? "text" : "password"}
