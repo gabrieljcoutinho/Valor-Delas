@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 
 // --- IMPORTAÇÃO DE ÍCONES ---
 import sendIcon from '../../imgs/iconeEnvio.png';
@@ -31,7 +31,12 @@ import "../../CSS/Chat/listaDeContatos.css";
 import "../../CSS/Chat/menuPesquisa.css";
 
 const Chat = () => {
-  const [profiles, setProfiles] = useState([]);
+  // --- ESTADOS ---
+  const [profiles, setProfiles] = useState([
+    { id: '1', name: 'Alice', status: 'Online', messages: [] },
+    { id: '2', name: 'Bob', status: 'Offline', messages: [] },
+    { id: '3', name: 'Carol', status: 'Online', messages: [] }
+  ]);
   const [searchTerm, setSearchTerm] = useState('');
   const [activeChatId, setActiveChatId] = useState(null);
   const [newMessage, setNewMessage] = useState('');
@@ -42,96 +47,14 @@ const Chat = () => {
   const [isConfigOpen, setIsConfigOpen] = useState(false);
   const [chatBackground, setChatBackground] = useState('#ffffff');
 
+  // --- REFS ---
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
   const fileInputRef = useRef(null);
   const messagesEndRef = useRef(null);
   const kebabRef = useRef(null);
 
-  const API_BASE_URL = "https://backend-valor-delas.onrender.com";
-
-  // --- BUSCA DE USUÁRIOS ---
-  useEffect(() => {
-    const fetchUsers = async () => {
-      try {
-        const endpoint = searchTerm.trim()
-          ? `${API_BASE_URL}/buscar-usuarios?q=${encodeURIComponent(searchTerm)}`
-          : `${API_BASE_URL}/usuarios`;
-
-        const response = await fetch(endpoint);
-        const contentType = response.headers.get("content-type");
-        if (!response.ok || !contentType || !contentType.includes("application/json")) return;
-
-        const data = await response.json();
-        if (Array.isArray(data)) {
-          setProfiles(data.map(u => ({
-            id: u.email,
-            name: u.nome || "Usuário",
-            status: u.tipo || 'Online',
-            messages: []
-          })));
-        }
-      } catch (err) { console.error("Erro API:", err); }
-    };
-    const timer = setTimeout(fetchUsers, 500);
-    return () => clearTimeout(timer);
-  }, [searchTerm]);
-
-  // --- LÓGICA DA CÂMERA (CORRIGIDA) ---
-  const startStream = async () => {
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: facingMode }
-      });
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-      }
-    } catch (err) {
-      console.error("Erro ao abrir câmera:", err);
-      alert("Não foi possível acessar a câmera.");
-      setIsCameraOpen(false);
-    }
-  };
-
-  // Efeito para ligar a câmera assim que o modal abrir ou virar a câmera
-  useEffect(() => {
-    if (isCameraOpen) {
-      startStream();
-    } else {
-      stopStream();
-    }
-  }, [isCameraOpen, facingMode]);
-
-  const stopStream = () => {
-    if (videoRef.current && videoRef.current.srcObject) {
-      const tracks = videoRef.current.srcObject.getTracks();
-      tracks.forEach(track => track.stop());
-      videoRef.current.srcObject = null;
-    }
-  };
-
-  const takePhoto = () => {
-    if (videoRef.current && canvasRef.current) {
-      const video = videoRef.current;
-      const canvas = canvasRef.current;
-      const context = canvas.getContext('2d');
-
-      // Ajusta o tamanho do canvas para o tamanho real do vídeo
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-
-      // Desenha o frame atual do vídeo no canvas
-      context.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-      // Converte para Base64 e envia para o chat
-      const imageData = canvas.toDataURL('image/png');
-      addMessageToChat(imageData, 'image');
-
-      setIsCameraOpen(false); // Fecha a câmera após tirar a foto
-    }
-  };
-
-  // --- FUNÇÕES DE MENSAGEM ---
+  // --- FUNÇÕES DE CHAT ---
   const addMessageToChat = (content, type = 'text') => {
     if (activeChatId === null) return;
     const now = new Date();
@@ -147,12 +70,42 @@ const Chat = () => {
 
   const activeChat = profiles.find(p => p.id === activeChatId);
 
+  // --- CÂMERA ---
+  const startStream = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode } });
+      if (videoRef.current) videoRef.current.srcObject = stream;
+    } catch {
+      alert("Não foi possível acessar a câmera.");
+      setIsCameraOpen(false);
+    }
+  };
+
+  const stopStream = () => {
+    if (videoRef.current?.srcObject) {
+      videoRef.current.srcObject.getTracks().forEach(track => track.stop());
+      videoRef.current.srcObject = null;
+    }
+  };
+
+  const takePhoto = () => {
+    if (videoRef.current && canvasRef.current) {
+      const video = videoRef.current;
+      const canvas = canvasRef.current;
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+      const imageData = canvas.toDataURL('image/png');
+      addMessageToChat(imageData, 'image');
+      setIsCameraOpen(false);
+    }
+  };
+
   return (
     <div className="chat-app-container">
       {/* SIDEBAR */}
       <aside className="chat-sidebar">
         <div className="sidebar-header">
-          <br /><br /><br /><br />
           <div className="search-bar">
             <input
               type="text"
@@ -163,7 +116,9 @@ const Chat = () => {
           </div>
         </div>
         <div className="contacts-list">
-          {profiles.map(p => (
+          {profiles
+            .filter(p => p.name.toLowerCase().includes(searchTerm.toLowerCase()))
+            .map(p => (
             <div key={p.id} className={`contact-item ${activeChatId === p.id ? 'active' : ''}`} onClick={() => setActiveChatId(p.id)}>
               <div className="avatar-main">{p.name[0]}</div>
               <div className="contact-info">
@@ -180,7 +135,7 @@ const Chat = () => {
         <main className={`chat-window ${isClosing ? 'slide-out' : 'slide-in'}`}>
           <header className="chat-header">
             <button className="back-button" onClick={() => { setIsClosing(true); setTimeout(() => setActiveChatId(null), 300); }}>
-              <span className="iconVoltar"><img src={iconVoltar} alt="voltar" /></span>
+              <img src={iconVoltar} alt="voltar" />
             </button>
             <div className="header-user">
               <div className="avatar-small">{activeChat.name[0]}</div>
@@ -233,28 +188,11 @@ const Chat = () => {
 
       {/* MODAL DA CÂMERA */}
       {isCameraOpen && (
-        <div className="camera-modal" style={{display: 'flex', position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', backgroundColor: '#000', zIndex: 1000}}>
-          <div className="camera-content" style={{position: 'relative', width: '100%', height: '100%'}}>
-            <button onClick={() => setIsCameraOpen(false)} className="btn-close-top" style={{position: 'absolute', top: '20px', right: '20px', zIndex: 1001, color: '#fff', fontSize: '30px', background: 'none', border: 'none'}}>✕</button>
-
-            <video
-              ref={videoRef}
-              autoPlay
-              playsInline
-              style={{width: '100%', height: '100%', objectFit: 'cover'}}
-            ></video>
-
-            <div className="camera-actions" style={{position: 'absolute', bottom: '40px', width: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '30px'}}>
-              <button onClick={() => setFacingMode(f => f === 'user' ? 'environment' : 'user')} className="btn-toggle" style={{background: 'rgba(255,255,255,0.2)', borderRadius: '50%', padding: '10px', border: 'none'}}>
-                <img src={iconVirarCamera} alt="Virar" style={{width: '30px'}} />
-              </button>
-
-              <button onClick={takePhoto} className="btn-capture" style={{width: '70px', height: '70px', borderRadius: '50%', border: '5px solid #fff', background: 'red'}}></button>
-
-              <div style={{ width: '50px' }}></div>
-            </div>
-            <canvas ref={canvasRef} style={{ display: 'none' }}></canvas>
-          </div>
+        <div className="camera-modal">
+          <button onClick={() => setIsCameraOpen(false)}>✕</button>
+          <video ref={videoRef} autoPlay playsInline />
+          <button onClick={takePhoto}>Tirar Foto</button>
+          <canvas ref={canvasRef} style={{ display: 'none' }} />
         </div>
       )}
 
