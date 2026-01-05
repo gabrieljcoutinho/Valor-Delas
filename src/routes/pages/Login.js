@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom"; // <-- IMPORT
+import { useNavigate } from "react-router-dom";
 import "../../CSS/Login/index.css";
 import "../../CSS/Login/loginContainer.css";
 import "../../CSS/Login/loginBox.css";
 import "../../CSS/Login/inputSenha.css";
 
 const Login = () => {
-  const navigate = useNavigate(); // <-- HOOK
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
@@ -22,9 +22,13 @@ const Login = () => {
     }
 
     localStorage.setItem("userEmail", email.toLowerCase());
+    navigate("/intro");
+  };
 
-    // Navega para a página Intro
-    navigate("/intro"); // <-- substitui irPara
+  // Função para lidar com o login do Google futuramente
+  const handleGoogleLogin = () => {
+    console.log("Iniciando login com Google...");
+    // Aqui você integraria com Firebase ou Google Auth SDK
   };
 
   return (
@@ -66,12 +70,36 @@ const Login = () => {
           )}
 
           <button type="submit">Entrar</button>
+
+          {/* NOVO BOTÃO DO GOOGLE ABAIXO DA SENHA/BOTÃO ENTRAR */}
+          <button
+            type="button"
+            className="google-btn"
+            onClick={handleGoogleLogin}
+            style={{
+              marginTop: "10px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "10px",
+              backgroundColor: "#fff",
+              color: "#444",
+              border: "1px solid #ddd"
+            }}
+          >
+            <img
+              src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg"
+              alt="Google logo"
+              style={{ width: "18px" }}
+            />
+            Logar com Google
+          </button>
         </form>
 
         <p className="cadastro-texto">
           Não tem conta?{" "}
           <span
-            onClick={() => navigate("/cadastro")} // <-- aqui também
+            onClick={() => navigate("/cadastro")}
             style={{ cursor: "pointer", color: "#4ae0e0" }}
           >
             Cadastre-se
