@@ -28,6 +28,7 @@ import "../../CSS/Chat/mensagemEstiloDoWhatzap.css";
 import "../../CSS/Chat/imagensEnviadas.css";
 import "../../CSS/Chat/listaDeContatos.css";
 import "../../CSS/Chat/menuPesquisa.css";
+import "../../CSS/Chat/btnVoltarAConversa.css"
 
 const Chat = () => {
   // --- ESTADOS ---
@@ -157,7 +158,7 @@ const Chat = () => {
         <main className={`chat-window ${isClosing ? 'slide-out' : 'slide-in'}`}>
           <header className="chat-header">
             <button className="back-button" onClick={() => { setIsClosing(true); setTimeout(() => setActiveChatId(null), 300); }}>
-              <img src={iconVoltar} alt="voltar" />
+              <img src={iconVoltar} alt="voltar" className='btnVoltar' />
             </button>
             <div className="header-user">
               <div className="avatar-small">{activeChat.name[0]}</div>
