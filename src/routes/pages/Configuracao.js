@@ -19,14 +19,14 @@ const Configuracao = () => {
 
   /* =======================
      PROTEÇÃO DE ROTA
-     ======================= */
+  ======================= */
   useEffect(() => {
     if (!userEmail) navigate("/login");
   }, [userEmail, navigate]);
 
   /* =======================
      BORDA ALEATÓRIA
-     ======================= */
+  ======================= */
   const coresPerfil = ["#4a90e2", "#e94e77", "#4caf50", "#9b59b6", "#f5a623"];
   const [corBorda, setCorBorda] = useState("#4a90e2");
 
@@ -36,12 +36,12 @@ const Configuracao = () => {
 
   /* =======================
      NOME DO USUÁRIO
-     ======================= */
+  ======================= */
   const gerarNome = (email) => {
     if (!email) return "";
     const partes = email.split("@")[0].match(/[A-Z]?[a-z]+/g);
     return partes
-      ? partes.map(p => p[0].toUpperCase() + p.slice(1)).join(" ")
+      ? partes.map((p) => p[0].toUpperCase() + p.slice(1)).join(" ")
       : email;
   };
 
@@ -49,7 +49,7 @@ const Configuracao = () => {
 
   /* =======================
      FOTO DE PERFIL
-     ======================= */
+  ======================= */
   const fotoKey = `perfil_foto_${userEmail}`;
   const [imagem, setImagem] = useState(null);
   const [menuAberto, setMenuAberto] = useState(false);
@@ -69,7 +69,7 @@ const Configuracao = () => {
 
   /* =======================
      FECHAR MENU AO CLICAR FORA
-     ======================= */
+  ======================= */
   useEffect(() => {
     const fecharMenu = (e) => {
       if (
@@ -85,8 +85,8 @@ const Configuracao = () => {
   }, [menuAberto]);
 
   /* =======================
-     AÇÕES DE IMAGEM
-     ======================= */
+     ESCOLHER IMAGEM DO ARQUIVO
+  ======================= */
   const escolherImagem = () => {
     fileInputRef.current.click();
     setMenuAberto(false);
@@ -98,44 +98,84 @@ const Configuracao = () => {
 
     const reader = new FileReader();
     reader.onload = () => {
-      setImagem(reader.result);
-      localStorage.setItem(fotoKey, reader.result);
+      processarImagem(reader.result);
     };
     reader.readAsDataURL(file);
   };
 
   /* =======================
+     PROCESSAR IMAGEM (REDUZIR E COMPRIMIR)
+  ======================= */
+  const processarImagem = (base64) => {
+    const img = new Image();
+    img.src = base64;
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      const tamanho = 300; // Redimensiona para 300x300
+      canvas.width = tamanho;
+      canvas.height = tamanho;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, tamanho, tamanho);
+
+      const fotoReduzida = canvas.toDataURL("image/jpeg", 0.5); // JPEG 50% qualidade
+
+      try {
+        localStorage.setItem(fotoKey, fotoReduzida);
+        setImagem(fotoReduzida);
+      } catch (err) {
+        console.error("Erro ao salvar foto:", err);
+        alert(
+          "A foto é muito grande para salvar localmente. Tente uma imagem menor."
+        );
+      }
+    };
+  };
+
+  /* =======================
      CÂMERA
-     ======================= */
+  ======================= */
   const abrirCamera = async () => {
     setMenuAberto(false);
     setCameraAberta(true);
 
-    const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-    streamRef.current = stream;
-    videoRef.current.srcObject = stream;
-    videoRef.current.play();
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+      streamRef.current = stream;
+      videoRef.current.srcObject = stream;
+      videoRef.current.play();
+    } catch (err) {
+      console.error("Erro ao acessar câmera:", err);
+      alert("Não foi possível acessar a câmera.");
+      setCameraAberta(false);
+    }
   };
 
   const capturarFoto = () => {
     const canvas = canvasRef.current;
     const video = videoRef.current;
 
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
+    const tamanho = 300; // Reduz para 300x300
+    canvas.width = tamanho;
+    canvas.height = tamanho;
 
     const ctx = canvas.getContext("2d");
-    ctx.drawImage(video, 0, 0);
+    ctx.drawImage(video, 0, 0, tamanho, tamanho);
 
-    const fotoBase64 = canvas.toDataURL("image/png");
-    setImagem(fotoBase64);
-    localStorage.setItem(fotoKey, fotoBase64);
+    const fotoBase64 = canvas.toDataURL("image/jpeg", 0.5);
+
+    try {
+      localStorage.setItem(fotoKey, fotoBase64);
+      setImagem(fotoBase64);
+    } catch (err) {
+      console.error("Erro ao salvar foto:", err);
+      alert("A foto é muito grande para salvar localmente.");
+    }
 
     fecharCamera();
   };
 
   const fecharCamera = () => {
-    streamRef.current?.getTracks().forEach(track => track.stop());
+    streamRef.current?.getTracks().forEach((track) => track.stop());
     setCameraAberta(false);
   };
 
@@ -147,7 +187,7 @@ const Configuracao = () => {
 
   /* =======================
      DESLOGAR
-     ======================= */
+  ======================= */
   const deslogar = () => {
     localStorage.removeItem("userEmail");
     navigate("/login");
