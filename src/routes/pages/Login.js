@@ -1,13 +1,10 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import "../../CSS/Login/index.css";
 import "../../CSS/Login/loginContainer.css";
 import "../../CSS/Login/loginBox.css";
 import "../../CSS/Login/inputSenha.css";
 
-const Login = () => {
-  const navigate = useNavigate();
-
+const Login = ({ irPara }) => {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
@@ -22,9 +19,11 @@ const Login = () => {
       return;
     }
 
-    // Simplesmente navega para a intro
+    // Salva email localmente
     localStorage.setItem("userEmail", email.toLowerCase());
-    navigate("/intro"); // sempre para a intro
+
+    // Muda para a página Intro usando a função irPara
+    irPara("intro");
   };
 
   return (
@@ -50,6 +49,7 @@ const Login = () => {
             <span
               className="olhinho"
               onClick={() => setShowSenha(!showSenha)}
+              style={{ cursor: "pointer" }}
             >
               {showSenha ? "🙈" : "👁️"}
             </span>
@@ -70,7 +70,7 @@ const Login = () => {
         <p className="cadastro-texto">
           Não tem conta?{" "}
           <span
-            onClick={() => navigate("/cadastro")}
+            onClick={() => irPara("cadastro")}
             style={{ cursor: "pointer", color: "#4ae0e0" }}
           >
             Cadastre-se
