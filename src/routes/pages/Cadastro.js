@@ -1,5 +1,8 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom"; // <-- IMPORT
+import { useNavigate } from "react-router-dom";
+import { GoogleLogin } from "@react-oauth/google";
+import { jwtDecode } from "jwt-decode";
+
 import "../../CSS/Cadastro/index.css";
 import "../../CSS/Cadastro/cadastroBox.css";
 import "../../CSS/Cadastro/cadastro.css";
@@ -7,13 +10,14 @@ import "../../CSS/Cadastro/input.css";
 import "../../CSS/Cadastro/linkLogin.css";
 
 const Cadastro = () => {
-  const navigate = useNavigate(); // <-- HOOK
+  const navigate = useNavigate();
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [confirmSenha, setConfirmSenha] = useState("");
   const [erro, setErro] = useState("");
 
+  // Cadastro normal
   const handleSubmit = (e) => {
     e.preventDefault();
     setErro("");
@@ -28,12 +32,30 @@ const Cadastro = () => {
       return;
     }
 
-    // Salva dados no localStorage
     localStorage.setItem("userEmail", email.toLowerCase());
     localStorage.setItem("userNome", nome);
 
-    // Navega para a página Intro
-    navigate("/intro"); // <-- substitui irPara
+    navigate("/intro");
+  };
+
+  // Cadastro via Google
+  const handleGoogleSuccess = (credentialResponse) => {
+    try {
+      const decoded = jwtDecode(credentialResponse.credential);
+      console.log("Usuário Google:", decoded);
+
+      localStorage.setItem("userEmail", decoded.email.toLowerCase());
+      localStorage.setItem("userNome", decoded.name);
+
+      navigate("/intro");
+    } catch (err) {
+      console.error("Erro ao decodificar token Google:", err);
+      setErro("Falha ao processar login com Google");
+    }
+  };
+
+  const handleGoogleError = () => {
+    setErro("Falha no login com Google!");
   };
 
   return (
@@ -79,11 +101,20 @@ const Cadastro = () => {
           <button type="submit">Cadastrar</button>
         </form>
 
-        <p>
+        {/* Botão Google abaixo do botão Cadastrar */}
+        <div style={{ marginTop: "15px" }}>
+          <GoogleLogin
+            onSuccess={handleGoogleSuccess}
+            onError={handleGoogleError}
+            useOneTap={false} // só abre quando o usuário clicar
+          />
+        </div>
+
+        <p style={{ marginTop: "15px" }}>
           Já tem conta?{" "}
           <span
             className="link-login"
-            onClick={() => navigate("/login")} // <-- aqui também
+            onClick={() => navigate("/login")}
             style={{ cursor: "pointer", color: "#4ae0e0" }}
           >
             Entrar
