@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom"; // <-- IMPORT
+import { useNavigate } from "react-router-dom";
 import "../../CSS/Cadastro/index.css";
 import "../../CSS/Cadastro/cadastroBox.css";
 import "../../CSS/Cadastro/cadastro.css";
@@ -7,7 +7,7 @@ import "../../CSS/Cadastro/input.css";
 import "../../CSS/Cadastro/linkLogin.css";
 
 const Cadastro = () => {
-  const navigate = useNavigate(); // <-- HOOK
+  const navigate = useNavigate();
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
@@ -28,12 +28,16 @@ const Cadastro = () => {
       return;
     }
 
-    // Salva dados no localStorage
     localStorage.setItem("userEmail", email.toLowerCase());
     localStorage.setItem("userNome", nome);
 
-    // Navega para a página Intro
-    navigate("/intro"); // <-- substitui irPara
+    navigate("/intro");
+  };
+
+  // Função para lidar com o cadastro via Google
+  const handleGoogleSignup = () => {
+    console.log("Iniciando cadastro com Google...");
+    // Integração futura aqui
   };
 
   return (
@@ -77,13 +81,42 @@ const Cadastro = () => {
           )}
 
           <button type="submit">Cadastrar</button>
+
+          {/* BOTÃO CADASTRAR COM GOOGLE */}
+          <button
+            type="button"
+            className="google-btn"
+            onClick={handleGoogleSignup}
+            style={{
+              marginTop: "10px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "10px",
+              backgroundColor: "#fff",
+              color: "#444",
+              border: "1px solid #ddd",
+              width: "100%",
+              padding: "10px",
+              cursor: "pointer",
+              borderRadius: "5px",
+              fontWeight: "bold"
+            }}
+          >
+            <img
+              src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg"
+              alt="Google logo"
+              style={{ width: "18px" }}
+            />
+            Cadastrar com Google
+          </button>
         </form>
 
         <p>
           Já tem conta?{" "}
           <span
             className="link-login"
-            onClick={() => navigate("/login")} // <-- aqui também
+            onClick={() => navigate("/login")}
             style={{ cursor: "pointer", color: "#4ae0e0" }}
           >
             Entrar
