@@ -6,6 +6,9 @@ import "../../CSS/Cadastro/cadastro.css";
 import "../../CSS/Cadastro/input.css";
 import "../../CSS/Cadastro/linkLogin.css";
 
+// IMPORTAÇÃO DO GOOGLE
+import { GoogleLogin } from "@react-oauth/google";
+
 const Cadastro = () => {
   const navigate = useNavigate();
   const [nome, setNome] = useState("");
@@ -28,16 +31,26 @@ const Cadastro = () => {
       return;
     }
 
+    // Salva dados no localStorage
     localStorage.setItem("userEmail", email.toLowerCase());
     localStorage.setItem("userNome", nome);
 
     navigate("/intro");
   };
 
-  // Função para lidar com o cadastro via Google
-  const handleGoogleSignup = () => {
-    console.log("Iniciando cadastro com Google...");
-    // Integração futura aqui
+  // FUNÇÃO PARA CADASTRO COM GOOGLE
+  const handleGoogleSuccess = (credentialResponse) => {
+    console.log("Cadastro com Google bem-sucedido:", credentialResponse);
+
+    // Aqui você pode decodificar o JWT do Google e pegar email/nome
+    localStorage.setItem("userEmail", "googleUser@example.com"); // exemplo
+    localStorage.setItem("userNome", "Usuário Google"); // exemplo
+    navigate("/intro");
+  };
+
+  const handleGoogleFailure = () => {
+    console.log("Falha no cadastro com Google");
+    setErro("Não foi possível cadastrar com o Google.");
   };
 
   return (
@@ -81,36 +94,16 @@ const Cadastro = () => {
           )}
 
           <button type="submit">Cadastrar</button>
-
-          {/* BOTÃO CADASTRAR COM GOOGLE */}
-          <button
-            type="button"
-            className="google-btn"
-            onClick={handleGoogleSignup}
-            style={{
-              marginTop: "10px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "10px",
-              backgroundColor: "#fff",
-              color: "#444",
-              border: "1px solid #ddd",
-              width: "100%",
-              padding: "10px",
-              cursor: "pointer",
-              borderRadius: "5px",
-              fontWeight: "bold"
-            }}
-          >
-            <img
-              src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg"
-              alt="Google logo"
-              style={{ width: "18px" }}
-            />
-            Cadastrar com Google
-          </button>
         </form>
+
+        {/* BOTÃO CADASTRAR COM GOOGLE */}
+        <div style={{ margin: "15px 0", textAlign: "center" }}>
+          <GoogleLogin
+            text="signup_with"
+            onSuccess={handleGoogleSuccess}
+            onError={handleGoogleFailure}
+          />
+        </div>
 
         <p>
           Já tem conta?{" "}
