@@ -5,6 +5,9 @@ import "../../CSS/Login/loginContainer.css";
 import "../../CSS/Login/loginBox.css";
 import "../../CSS/Login/inputSenha.css";
 
+// IMPORTAÇÃO DA BIBLIOTECA DO GOOGLE
+import { GoogleLogin } from "@react-oauth/google";
+
 const Login = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
@@ -25,10 +28,19 @@ const Login = () => {
     navigate("/intro");
   };
 
-  // Função para lidar com o login do Google futuramente
-  const handleGoogleLogin = () => {
-    console.log("Iniciando login com Google...");
-    // Aqui você integraria com Firebase ou Google Auth SDK
+  // FUNÇÃO PARA LOGIN COM GOOGLE
+  const handleGoogleLoginSuccess = (credentialResponse) => {
+    // credentialResponse contém o token JWT do Google
+    console.log("Login bem-sucedido:", credentialResponse);
+
+    // Aqui você pode decodificar o JWT para pegar o email ou id do usuário
+    localStorage.setItem("userEmail", "googleUser@example.com"); // Exemplo
+    navigate("/intro");
+  };
+
+  const handleGoogleLoginFailure = () => {
+    console.log("Falha no login com Google");
+    setErro("Não foi possível logar com o Google.");
   };
 
   return (
@@ -70,31 +82,14 @@ const Login = () => {
           )}
 
           <button type="submit">Entrar</button>
-
-          {/* NOVO BOTÃO DO GOOGLE ABAIXO DA SENHA/BOTÃO ENTRAR */}
-          <button
-            type="button"
-            className="google-btn"
-            onClick={handleGoogleLogin}
-            style={{
-              marginTop: "10px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "10px",
-              backgroundColor: "#fff",
-              color: "#444",
-              border: "1px solid #ddd"
-            }}
-          >
-            <img
-              src="https://fonts.gstatic.com/s/i/productlogos/googleg/v6/24px.svg"
-              alt="Google logo"
-              style={{ width: "18px" }}
-            />
-            Logar com Google
-          </button>
         </form>
+
+        <div style={{ margin: "10px 0" }}>
+          <GoogleLogin
+            onSuccess={handleGoogleLoginSuccess}
+            onError={handleGoogleLoginFailure}
+          />
+        </div>
 
         <p className="cadastro-texto">
           Não tem conta?{" "}
