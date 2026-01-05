@@ -1,20 +1,23 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
 import "../CSS/Home/intro.css";
 
-const Intro = () => {
-  const navigate = useNavigate();
-
+const Intro = ({ irPara }) => {
   const handleClick = (tipo) => {
+    // Adiciona animação ao body
     document.body.classList.add(`anim-${tipo}`);
 
     setTimeout(() => {
+      // Salva escolha do usuário
       localStorage.setItem("userChoice", tipo);
       localStorage.removeItem("confirmado");
       localStorage.removeItem("servicosSelecionados");
+
+      // Remove animação
       document.body.classList.remove(`anim-${tipo}`);
-      navigate("/home");
-    }, 600);
+
+      // Redireciona para Home via estado do App.js
+      irPara("home");
+    }, 600); // duração da animação
   };
 
   return (
