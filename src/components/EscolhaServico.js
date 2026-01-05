@@ -1,12 +1,9 @@
 import { useState } from "react";
 
-
 import "../../src/CSS/EscolhaDeServico/overlay.css";
 import "../../src/CSS/EscolhaDeServico/grid.css";
 import "../../src/CSS/EscolhaDeServico/card.css";
 import "../../src/CSS/EscolhaDeServico/btn.css";
-
-const API_URL = "https://backend-valor-delas.onrender.com";
 
 const opcoes = [
   { id: "cozinhar", label: "Cozinhar", icon: "ri-restaurant-line" },
@@ -16,27 +13,9 @@ const opcoes = [
 ];
 
 export default function EscolhaServicos({ tipo, servicosAtuais = [], onConfirm, onVoltar }) {
-  const [selecionados, setSelecionados] = useState(servicosAtuais);
-
-  // Atualiza backend instantaneamente
-  async function atualizarBackend(servicos) {
-    const email = localStorage.getItem("userEmail");
-    if (!email) return;
-
-    try {
-      const res = await fetch(`${API_URL}/atualizar-perfil`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, tipo, servicos }),
-      });
-      const data = await res.json();
-      console.log("Atualização backend:", data);
-      localStorage.setItem("servicosSelecionados", JSON.stringify(servicos));
-      localStorage.setItem("confirmado", "true");
-    } catch (e) {
-      console.error("Erro ao atualizar serviços no backend:", e);
-    }
-  }
+  const [selecionados, setSelecionados] = useState(
+    JSON.parse(localStorage.getItem("servicosSelecionados")) || servicosAtuais
+  );
 
   function toggleServico(id) {
     setSelecionados((prev) => {
@@ -44,15 +23,23 @@ export default function EscolhaServicos({ tipo, servicosAtuais = [], onConfirm, 
       let novaLista;
 
       if (id === "faz-tudo") {
+        // Se "faz-tudo" já estiver selecionado, limpa tudo; senão, seleciona todos
         novaLista = prev.includes("faz-tudo") ? [] : opcoes.map((o) => o.id);
       } else {
-        novaLista = prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id];
+        novaLista = prev.includes(id)
+          ? prev.filter((s) => s !== id)
+          : [...prev, id];
+        // Remove "faz-tudo" se estava antes
         novaLista = novaLista.filter((s) => s !== "faz-tudo");
+        // Se todos os serviços individuais estiverem selecionados, adiciona "faz-tudo"
         const todosMarcados = individuais.every((i) => novaLista.includes(i));
         if (todosMarcados) novaLista.push("faz-tudo");
       }
 
-      atualizarBackend(novaLista); // envia pro backend a cada clique
+      // Salva localmente
+      localStorage.setItem("servicosSelecionados", JSON.stringify(novaLista));
+      localStorage.setItem("confirmado", "true");
+
       return novaLista;
     });
   }
@@ -83,7 +70,6 @@ export default function EscolhaServicos({ tipo, servicosAtuais = [], onConfirm, 
         </div>
 
         <div className="overlay-actions">
-          {/* Botão Confirmar continua aqui, mas agora só chama onConfirm se quiser */}
           <button
             className="btn-confirmar"
             disabled={!selecionados.length}
@@ -91,7 +77,9 @@ export default function EscolhaServicos({ tipo, servicosAtuais = [], onConfirm, 
           >
             Confirmar {selecionados.length > 0 && `(${selecionados.length})`}
           </button>
-          <button className="btn-voltar-link" onClick={onVoltar}>Voltar</button>
+          <button className="btn-voltar-link" onClick={onVoltar}>
+            Voltar
+          </button>
         </div>
       </div>
     </div>
