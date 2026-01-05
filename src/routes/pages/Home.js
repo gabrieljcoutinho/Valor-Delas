@@ -1,14 +1,9 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
 import EscolhaServicos from "../../components/EscolhaServico";
 import Contratar from "../../components/Contratar";
 import Trabalhar from "../../components/Trabalhar";
 
-const API_URL = "https://backend-valor-delas.onrender.com";
-
-const Home = () => {
-  const navigate = useNavigate();
-
+const Home = ({ irPara }) => {
   const [choice, setChoice] = useState(
     localStorage.getItem("userChoice") || ""
   );
@@ -24,104 +19,75 @@ const Home = () => {
   const [matches, setMatches] = useState([]);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    const email = localStorage.getItem("userEmail");
-
-    if (!choice || !email) {
-      navigate("/intro");
-      return;
-    }
-
-    if (confirmado) {
-      buscarMatches(choice, servicosSelecionados);
-    }
-  }, [confirmado, choice]);
-
   // ===============================
-  // BUSCAR MATCHES
+  // SIMULA BUSCAR MATCHES OFFLINE
   // ===============================
-  const buscarMatches = async (tipo, servs) => {
-    try {
-      setLoading(true);
+  const todosUsuarios = [
+    { email: "ana@example.com", tipo: "contratar", servicos: ["limpeza"] },
+    { email: "bruno@example.com", tipo: "trabalhar", servicos: ["faz-tudo"] },
+    { email: "carla@example.com", tipo: "trabalhar", servicos: ["cozinha"] },
+    { email: "daniel@example.com", tipo: "contratar", servicos: ["faz-tudo"] }
+    // adicione mais usuários se quiser
+  ];
 
-      const res = await fetch(`${API_URL}/usuarios`);
-      const todos = await res.json();
+  const buscarMatches = () => {
+    setLoading(true);
+    const meuEmail = (localStorage.getItem("userEmail") || "").toLowerCase();
 
-      const meuEmail = (
-        localStorage.getItem("userEmail") || ""
-      ).toLowerCase();
-
-      const filtrados = todos.filter(u =>
+    const filtrados = todosUsuarios.filter(
+      u =>
         u.email.toLowerCase() !== meuEmail &&
-        u.tipo !== tipo &&
-        (
-          u.servicos?.includes("faz-tudo") ||
-          servs.includes("faz-tudo") ||
-          u.servicos?.some(s => servs.includes(s))
-        )
-      );
+        u.tipo !== choice &&
+        (u.servicos?.includes("faz-tudo") ||
+          servicosSelecionados.includes("faz-tudo") ||
+          u.servicos?.some(s => servicosSelecionados.includes(s)))
+    );
 
-      setMatches(filtrados);
-    } catch (err) {
-      console.error("Erro ao buscar matches:", err);
-    } finally {
-      setLoading(false);
-    }
+    setMatches(filtrados);
+    setLoading(false);
   };
 
   // ===============================
   // CONFIRMAR SERVIÇOS
   // ===============================
   const handleConfirmar = (servicos) => {
-    const email = localStorage.getItem("userEmail");
-
-    // 🔥 ATUALIZA IMEDIATA (UX)
     setServicosSelecionados(servicos);
     setConfirmado(true);
 
-    localStorage.setItem(
-      "servicosSelecionados",
-      JSON.stringify(servicos)
-    );
+    localStorage.setItem("servicosSelecionados", JSON.stringify(servicos));
     localStorage.setItem("confirmado", "true");
 
-    // 🔥 BACKEND EM SEGUNDO PLANO
-    fetch(`${API_URL}/atualizar-perfil`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email,
-        tipo: choice,
-        servicos
-      }),
-    })
-      .then(() => buscarMatches(choice, servicos))
-      .catch(err => console.error("Erro backend:", err));
+    // Atualiza matches localmente
+    buscarMatches();
   };
 
   // ===============================
-  // REMOVER SERVIÇO (IMPORTANTE)
+  // REMOVER SERVIÇO
   // ===============================
   const removerServico = (servico) => {
-    const novosServicos = servicosSelecionados.filter(
-      s => s !== servico
-    );
-
+    const novosServicos = servicosSelecionados.filter(s => s !== servico);
     setServicosSelecionados(novosServicos);
-    localStorage.setItem(
-      "servicosSelecionados",
-      JSON.stringify(novosServicos)
-    );
+    localStorage.setItem("servicosSelecionados", JSON.stringify(novosServicos));
 
-    fetch(`${API_URL}/atualizar-perfil`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        email: localStorage.getItem("userEmail"),
-        servicos: novosServicos
-      })
-    });
+    // Atualiza matches localmente
+    buscarMatches();
   };
+
+  // ===============================
+  // useEffect inicial
+  // ===============================
+  useEffect(() => {
+    const email = localStorage.getItem("userEmail");
+
+    if (!choice || !email) {
+      irPara("intro"); // substitui navigate("/intro")
+      return;
+    }
+
+    if (confirmado) {
+      buscarMatches();
+    }
+  }, [confirmado, choice]);
 
   return (
     <div className="home-page">
@@ -130,22 +96,16 @@ const Home = () => {
           tipo={choice}
           servicosAtuais={servicosSelecionados}
           onConfirm={handleConfirmar}
-          onVoltar={() => navigate("/intro")}
+          onVoltar={() => irPara("intro")}
         />
       ) : (
         <div className="content-area">
           {loading && <p>Carregando matches...</p>}
 
           {choice === "contratar" ? (
-            <Contratar
-              matches={matches}
-              removerServico={removerServico}
-            />
+            <Contratar matches={matches} removerServico={removerServico} />
           ) : (
-            <Trabalhar
-              matches={matches}
-              removerServico={removerServico}
-            />
+            <Trabalhar matches={matches} removerServico={removerServico} />
           )}
         </div>
       )}
