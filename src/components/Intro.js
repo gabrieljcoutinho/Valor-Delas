@@ -3,7 +3,7 @@ import "../CSS/Home/intro.css";
 import { useNavigate } from "react-router-dom";
 
 const Intro = () => {
-  const navigate = useNavigate(); // <-- hook do React Router
+  const navigate = useNavigate(); // Hook do React Router
 
   const handleClick = (tipo) => {
     // Adiciona animação ao body
