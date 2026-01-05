@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom"; // ✅ Import do navigate
 import EscolhaServicos from "../../components/EscolhaServico";
 import Contratar from "../../components/Contratar";
 import Trabalhar from "../../components/Trabalhar";
 
-const Home = ({ irPara }) => {
+const Home = () => {
+  const navigate = useNavigate(); // ✅ Hook do React Router
   const [choice, setChoice] = useState(
     localStorage.getItem("userChoice") || ""
   );
@@ -27,7 +29,6 @@ const Home = ({ irPara }) => {
     { email: "bruno@example.com", tipo: "trabalhar", servicos: ["faz-tudo"] },
     { email: "carla@example.com", tipo: "trabalhar", servicos: ["cozinha"] },
     { email: "daniel@example.com", tipo: "contratar", servicos: ["faz-tudo"] }
-    // adicione mais usuários se quiser
   ];
 
   const buscarMatches = () => {
@@ -80,14 +81,14 @@ const Home = ({ irPara }) => {
     const email = localStorage.getItem("userEmail");
 
     if (!choice || !email) {
-      irPara("intro"); // substitui navigate("/intro")
+      navigate("/intro"); // ✅ substituído irPara por navigate
       return;
     }
 
     if (confirmado) {
       buscarMatches();
     }
-  }, [confirmado, choice]);
+  }, [confirmado, choice, navigate]);
 
   return (
     <div className="home-page">
@@ -96,7 +97,7 @@ const Home = ({ irPara }) => {
           tipo={choice}
           servicosAtuais={servicosSelecionados}
           onConfirm={handleConfirmar}
-          onVoltar={() => irPara("intro")}
+          onVoltar={() => navigate("/intro")} // ✅ substituído irPara
         />
       ) : (
         <div className="content-area">
