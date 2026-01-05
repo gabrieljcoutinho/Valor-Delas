@@ -1,7 +1,10 @@
 import React from "react";
 import "../CSS/Home/intro.css";
+import { useNavigate } from "react-router-dom";
 
-const Intro = ({ irPara }) => {
+const Intro = () => {
+  const navigate = useNavigate(); // <-- hook do React Router
+
   const handleClick = (tipo) => {
     // Adiciona animação ao body
     document.body.classList.add(`anim-${tipo}`);
@@ -15,8 +18,8 @@ const Intro = ({ irPara }) => {
       // Remove animação
       document.body.classList.remove(`anim-${tipo}`);
 
-      // Redireciona para Home via estado do App.js
-      irPara("home");
+      // Redireciona para Home
+      navigate("/home");
     }, 600); // duração da animação
   };
 
