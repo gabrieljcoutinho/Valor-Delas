@@ -28,9 +28,7 @@ const Cadastro = () => {
       return;
     }
 
-    // Salva dados no localStorage
-    localStorage.setItem("userEmail", email.toLowerCase());
-    localStorage.setItem("userNome", nome);
+
 
     // Navega para a página Intro
     navigate("/intro"); // <-- substitui irPara
