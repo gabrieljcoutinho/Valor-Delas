@@ -5,6 +5,8 @@ import "../../CSS/Login/loginContainer.css";
 import "../../CSS/Login/loginBox.css";
 import "../../CSS/Login/inputSenha.css";
 
+import BtnLoginGoogle from "../../components/BtnLogimGoogle";
+
 const Login = () => {
   const navigate = useNavigate(); // <-- HOOK
   const [email, setEmail] = useState("");
@@ -66,6 +68,9 @@ const Login = () => {
           )}
 
           <button type="submit">Entrar</button>
+
+  <BtnLoginGoogle />
+
         </form>
 
         <p className="cadastro-texto">
