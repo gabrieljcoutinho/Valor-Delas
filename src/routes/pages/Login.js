@@ -68,6 +68,7 @@ const Login = () => {
           )}
 
           <button type="submit">Entrar</button>
+          <br />
 
   <BtnLoginGoogle />
 
