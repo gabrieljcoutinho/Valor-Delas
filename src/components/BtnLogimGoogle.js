@@ -1,9 +1,8 @@
 import React from "react";
-import "../CSS/Cadastro/btnGoogleCadastro.css"; // opcional, se quiser estilo separado
+import "../CSS/Cadastro/btnGoogleCadastro.css";
 
 const BtnLoginGoogle = () => {
   const handleGoogleLogin = () => {
-    // AQUI depois você pode integrar Firebase / OAuth / etc
     console.log("Login com Google clicado");
   };
 
