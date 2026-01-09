@@ -13,7 +13,7 @@ const BtnLoginGoogle = () => {
         alt="Google"
         style={{ width: "18px", marginRight: "10px" }}
       />
-      Entrar com Google
+      Logar com Google
     </button>
   );
 };
