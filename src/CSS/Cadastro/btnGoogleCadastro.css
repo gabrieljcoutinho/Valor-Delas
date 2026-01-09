@@ -1,20 +1,26 @@
-.btn-google {
+.btn-google-cadastro {
     width: 100%;
     padding: 12px;
     margin-top: 12px;
-    background-color: #fff;
+    background-color: #ffffff;
     color: #444;
     border: 1px solid #ddd;
     border-radius: 8px;
     font-weight: 600;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
+
     cursor: pointer;
-    transition: 0.2s;
+    transition: 0.2s ease-in-out;
 }
 
-.btn-google:hover {
-    background-color: #f5f5f5;
+.btn-google-cadastro:hover {
+    background-color: #f3f3f3;
+}
+
+.btn-google-cadastro img {
+    width: 18px;
 }
