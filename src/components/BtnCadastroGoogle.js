@@ -1,11 +1,22 @@
-import React from 'react'
+import React from "react";
+import "../CSS/Cadastro/btnGoogleCadastro.css";
 
-const btnCadastroGoogle = () => {
+
+
+const BtnCadastroGoogle = () => {
+  const handleGoogleCadastro = () => {
+    console.log("Cadastro com Google clicado");
+  };
+
   return (
-    <div>
+    <button className="btn-google-cadastro" onClick={handleGoogleCadastro}>
+      <img
+        src="https://developers.google.com/identity/images/g-logo.png"
+        alt="Google"
+      />
+      Cadastrar com Google
+    </button>
+  );
+};
 
-    </div>
-  )
-}
-
-export default btnCadastroGoogle
+export default BtnCadastroGoogle;
