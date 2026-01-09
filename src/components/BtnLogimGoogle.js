@@ -1,9 +1,22 @@
 import React from "react";
 import "../CSS/Cadastro/btnGoogleCadastro.css";
 
+const CLIENT_ID = "SEU_CLIENT_ID";
+const REDIRECT_URI = "http://localhost:3000/oauth/callback";
+const SCOPE = "openid email profile";
+
 const BtnLoginGoogle = () => {
   const handleGoogleLogin = () => {
-    console.log("Login com Google clicado");
+    const authUrl =
+      "https://accounts.google.com/o/oauth2/v2/auth" +
+      `?client_id=${CLIENT_ID}` +
+      `&redirect_uri=${REDIRECT_URI}` +
+      `&response_type=code` +
+      `&scope=${encodeURIComponent(SCOPE)}` +
+      `&access_type=offline` +
+      `&prompt=select_account`;
+
+    window.location.href = authUrl;
   };
 
   return (
