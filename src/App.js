@@ -13,38 +13,39 @@ import Home from "./routes/pages/Home";
 import Chat from "./routes/pages/Chat";
 import Configuracao from "./routes/pages/Configuracao";
 
+// Definição do ID fora do componente para evitar re-renderizações desnecessárias
+const GOOGLE_CLIENT_ID = "793731772958-8ls80s6ck6jhdrccppkhjap7unr3hvt0.apps.googleusercontent.com";
+
 function App() {
   const location = useLocation();
 
-  // Oculta Header em rotas específicas
-  const hideHeader = ["/", "/login", "/cadastro"].includes(location.pathname);
-
-  // O CLIENT ID abaixo foi extraído da sua imagem do Google Cloud
-  const GOOGLE_CLIENT_ID = "793731772958-8ls80s6ck6jhdrccppkhjap7unr3hvt0.apps.googleusercontent.com";
+  // Rotas que não devem exibir o Header
+  const hideHeaderRoutes = ["/", "/login", "/cadastro"];
+  const shouldHideHeader = hideHeaderRoutes.includes(location.pathname);
 
   return (
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
       <div className="App">
-        {/* Renderiza o Header apenas se não estiver nas rotas de login/cadastro */}
-        {!hideHeader && <Header />}
+        {/* Renderiza o Header apenas se não estiver nas rotas ocultas */}
+        {!shouldHideHeader && <Header />}
 
         <Routes>
-          {/* Redirecionamento padrão: quem entra na raiz '/' vai para '/login' */}
+          {/* Redirecionamento inicial */}
           <Route path="/" element={<Navigate to="/login" replace />} />
 
           {/* Rotas de Autenticação */}
           <Route path="/login" element={<Login />} />
           <Route path="/cadastro" element={<Cadastro />} />
 
-          {/* Rota de Introdução */}
+          {/* Fluxo de Entrada */}
           <Route path="/intro" element={<Intro />} />
 
-          {/* Páginas principais do sistema */}
+          {/* Dashboard e Funcionalidades */}
           <Route path="/home" element={<Home />} />
           <Route path="/chat" element={<Chat />} />
           <Route path="/configuracao" element={<Configuracao />} />
 
-          {/* Rota coringa: qualquer endereço inexistente manda para o login */}
+          {/* Fallback: Se a rota não existir, volta para o login */}
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </div>
