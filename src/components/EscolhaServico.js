@@ -99,7 +99,7 @@ export default function EscolhaServicos({ tipo, servicosAtuais = [], onConfirm }
             Confirmar {selecionados.length > 0 && `(${selecionados.length})`}
           </button>
           <button className="btn-voltar-link" onClick={handleVoltar}>
-            Voltar
+            Voltar para a tela de Trabalhar/Contratar
           </button>
         </div>
       </div>
