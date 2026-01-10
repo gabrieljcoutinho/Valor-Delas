@@ -4,6 +4,7 @@ import "../../CSS/Login/index.css";
 import "../../CSS/Login/loginContainer.css";
 import "../../CSS/Login/loginBox.css";
 import "../../CSS/Login/inputSenha.css";
+import "../../CSS/Login/btnLogar.css";
 
 
 import BtnLogarGoogle from "../../components/BtnLogarGoogle"
@@ -68,7 +69,7 @@ const Login = () => {
             </div>
           )}
 
-          <button type="submit">Entrar</button>
+          <button type="submit" className="teste">Entrar</button>
           <br />
 
             <BtnLogarGoogle />
