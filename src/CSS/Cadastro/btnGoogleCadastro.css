@@ -1,26 +1,49 @@
-.btn-google-cadastro {
-    width: 100%;
-    padding: 12px;
-    margin-top: 12px;
-    background-color: #ffffff;
-    color: #444;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-weight: 600;
-
+.btnCadastrarGoogle {
     display: flex;
     align-items: center;
+    /* Centraliza verticalmente */
     justify-content: center;
-    gap: 10px;
-
+    /* Centraliza horizontalmente (Adicione esta linha) */
+    gap: 12px;
+    padding: 14px 26px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
     cursor: pointer;
-    transition: 0.2s ease-in-out;
+    border: 1px solid #ddd;
+    color: #252525;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+    /* Opcional: use se quiser que o botão ocupe a largura total do container */
 }
 
-.btn-google-cadastro:hover {
-    background-color: #f3f3f3;
+.btnCadastrarGoogle img {
+    width: 22px;
+    height: 22px;
 }
 
-.btn-google-cadastro img {
-    width: 18px;
+/* brilho passando */
+.btnCadastrarGoogle::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -70%;
+    width: 40%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.7);
+    transform: skewX(-25deg);
+    transition: 0.5s;
+}
+
+.btnCadastrarGoogle:hover::after {
+    left: 120%;
+}
+
+.btnCadastrarGoogle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
 }
