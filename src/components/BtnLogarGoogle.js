@@ -2,13 +2,14 @@ import React from 'react'
 
 import "../CSS/Login/btnGoogleLogin.css"
 
+import iconeGoogle from "../imgs/iconeGoogle.svg"
+
 const BtnLogarGoogle = () => {
   return (
     <div>
       <a className='btnLogarGoogle'>
         <img
-          src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg"
-          alt="Google"
+          src={iconeGoogle} alt="Google"
         />
         Logar com Google
       </a>
