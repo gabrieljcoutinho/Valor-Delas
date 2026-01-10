@@ -1,19 +1,32 @@
 export const suppressGoogleErrors = () => {
-  const ignorePhrases = [
+  if (process.env.NODE_ENV !== "development") return;
+
+  const ignoredMessages = [
     "Cross-Origin-Opener-Policy",
     "window.closed",
-    "block the window.closed call"
+    "A listener indicated an asynchronous response",
   ];
 
-  const patchConsole = (method) => {
-    const original = console[method];
+  const originalError = console.error;
+  const originalWarn = console.warn;
 
-    console[method] = (...args) => {
-      const message = args.join(" ");
-      if (ignorePhrases.some(phrase => message.includes(phrase))) return;
-      original.apply(console, args);
-    };
+  console.error = (...args) => {
+    if (
+      typeof args[0] === "string" &&
+      ignoredMessages.some(msg => args[0].includes(msg))
+    ) {
+      return;
+    }
+    originalError(...args);
   };
 
-  ["log", "warn", "error", "debug"].forEach(patchConsole);
+  console.warn = (...args) => {
+    if (
+      typeof args[0] === "string" &&
+      ignoredMessages.some(msg => args[0].includes(msg))
+    ) {
+      return;
+    }
+    originalWarn(...args);
+  };
 };
