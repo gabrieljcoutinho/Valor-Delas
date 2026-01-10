@@ -36,10 +36,10 @@ const Cadastro = () => {
       return;
     }
 
-    // Mostra o vídeo
+    // Exibe o vídeo
     setMostrarVideo(true);
 
-    // Toca o vídeo COM SOM (ação direta do usuário)
+    // Garante que o vídeo toque com som (ação do usuário)
     setTimeout(() => {
       if (videoRef.current) {
         videoRef.current.muted = false;
@@ -49,7 +49,10 @@ const Cadastro = () => {
     }, 100);
   };
 
-  const handleVideoEnd = () => {
+  const fecharVideo = () => {
+    if (videoRef.current) {
+      videoRef.current.pause();
+    }
     navigate("/intro");
   };
 
@@ -57,13 +60,23 @@ const Cadastro = () => {
     <div className="cadastro-container">
       {mostrarVideo ? (
         <div className="video-container">
+          {/* BOTÃO FECHAR */}
+          <button
+            className="btn-fechar-video"
+            onClick={fecharVideo}
+            aria-label="Fechar vídeo"
+          >
+            ✕
+          </button>
+
+          {/* VÍDEO */}
           <video
             ref={videoRef}
             src="/video/intro.mp4"
             className="video-full"
-            onEnded={handleVideoEnd}
-            muted={false}
+            onEnded={fecharVideo}
             playsInline
+            muted={false}
             controls={false}
           />
         </div>
