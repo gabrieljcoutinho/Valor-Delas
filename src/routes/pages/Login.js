@@ -69,7 +69,7 @@ const Login = () => {
             </div>
           )}
 
-          <button type="submit" className="teste">Entrar</button>
+          <button type="submit" className="btnEntrarLogin">Entrar</button>
           <br />
 
             <BtnLogarGoogle />
