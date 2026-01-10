@@ -27,16 +27,7 @@ const BtnCadastrarGoogle = ({ onGoogleSuccess }) => {
       type="button"
       className='btnCadastrarGoogle'
       onClick={() => cadastrar()}
-      style={{
-        cursor: 'pointer',
-        border: 'none',
-        background: 'none',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        width: '100%',
-        textDecoration: 'none'
-      }}
+
     >
       <img src={iconeGoogle} alt="Google" style={{ marginRight: '8px' }} />
       Cadastrar com Google
