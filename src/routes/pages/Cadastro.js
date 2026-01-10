@@ -5,6 +5,7 @@ import "../../CSS/Cadastro/cadastroBox.css";
 import "../../CSS/Cadastro/cadastro.css";
 import "../../CSS/Cadastro/input.css";
 import "../../CSS/Cadastro/linkLogin.css";
+import "../../CSS/Cadastro/btnEntrarCadastrar.css";
 
 import BtnCadastrarGoogle from "../../components/BtnCadastrarGoogle";
 
@@ -77,7 +78,7 @@ const Cadastro = () => {
             </div>
           )}
 
-          <button type="submit">Cadastrar</button>
+          <button type="submit" className="btnEntrarCadastrar">Cadastrar</button>
 
         </form>
 
