@@ -6,6 +6,7 @@ import "../../CSS/Login/loginBox.css";
 import "../../CSS/Login/inputSenha.css";
 
 
+import BtnLogarGoogle from "../../components/BtnLogarGoogle"
 
 const Login = () => {
   const navigate = useNavigate(); // <-- HOOK
@@ -70,7 +71,7 @@ const Login = () => {
           <button type="submit">Entrar</button>
           <br />
 
-
+            <BtnLogarGoogle />
 
         </form>
 
