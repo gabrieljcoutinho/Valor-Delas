@@ -1,4 +1,4 @@
-.teste {
+.btnEntrarLogin {
     display: flex;
     align-items: center;
     /* Centraliza verticalmente */
@@ -22,7 +22,7 @@
 
 
 /* brilho passando */
-.teste::after {
+.btnEntrarLogin::after {
     content: "";
     position: absolute;
     top: 0;
@@ -34,11 +34,11 @@
     transition: 0.5s;
 }
 
-.teste:hover::after {
+.btnEntrarLogin:hover::after {
     left: 120%;
 }
 
-.teste:hover {
+.btnEntrarLogin:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
     color: #252525;
