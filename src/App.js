@@ -1,33 +1,10 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
-// --- SILENCIADOR DEFINITIVO DE ERROS DO GOOGLE ---
-const suppressGoogleErrors = () => {
-  const ignorePhrases = [
-    "Cross-Origin-Opener-Policy",
-    "window.closed",
-    "block the window.closed call"
-  ];
+import { suppressGoogleErrors } from "./utils/suppressGoogleErrors";
 
-  const patchConsole = (method) => {
-    const original = console[method];
-    console[method] = (...args) => {
-      const message = args.join(" ");
-      if (ignorePhrases.some(phrase => message.includes(phrase))) {
-        return; // Não mostra nada no console
-      }
-      original.apply(console, args);
-    };
-  };
-
-  ["log", "warn", "error", "debug"].forEach(patchConsole);
-};
-
-suppressGoogleErrors(); // Executa antes de tudo
-// ------------------------------------------------
-
-// Seus imports de componentes continuam aqui...
+// Componentes
 import Header from "./components/Header";
 import Intro from "./components/Intro";
 import Login from "./routes/pages/Login";
@@ -42,10 +19,16 @@ function App() {
   const location = useLocation();
   const hideHeader = ["/", "/login", "/cadastro"].includes(location.pathname);
 
+  // Executa UMA vez
+  useEffect(() => {
+    suppressGoogleErrors();
+  }, []);
+
   return (
     <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
       <div className="App">
         {!hideHeader && <Header />}
+
         <Routes>
           <Route path="/" element={<Navigate to="/login" replace />} />
           <Route path="/login" element={<Login />} />
