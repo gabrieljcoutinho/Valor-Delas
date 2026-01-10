@@ -3,13 +3,19 @@ import { useGoogleLogin } from '@react-oauth/google';
 import "../CSS/Cadastro/btnGoogleCadastro.css";
 import iconeGoogle from "../imgs/iconeGoogle.svg";
 
-const BtnCadastrarGoogle = () => {
+const BtnCadastrarGoogle = ({ onGoogleSuccess }) => {
 
-  // Configuração do login/cadastro
   const cadastrar = useGoogleLogin({
     onSuccess: (tokenResponse) => {
-      console.log("Cadastro/Login realizado!", tokenResponse);
-      // Aqui você pode redirecionar o usuário ou salvar os dados
+      console.log("Google Login OK", tokenResponse);
+
+      // Simula o salvamento do usuário
+      localStorage.setItem("userEmail", "google-user@auth.com");
+
+      // Dispara a função que está lá no componente Cadastro
+      if (onGoogleSuccess) {
+        onGoogleSuccess();
+      }
     },
     onError: () => {
       console.log('Erro ao tentar cadastrar com Google');
@@ -17,17 +23,24 @@ const BtnCadastrarGoogle = () => {
   });
 
   return (
-    <div>
-      {/* Mantive a tag <a> como você pediu, adicionando o evento de clique */}
-      <a
-        className='btnCadastrarGoogle'
-        onClick={() => cadastrar()}
-        style={{ cursor: 'pointer', textDecoration: 'none' }}
-      >
-        <img src={iconeGoogle} alt="Google" />
-        Cadastrar com Google
-      </a>
-    </div>
+    <button
+      type="button"
+      className='btnCadastrarGoogle'
+      onClick={() => cadastrar()}
+      style={{
+        cursor: 'pointer',
+        border: 'none',
+        background: 'none',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        width: '100%',
+        textDecoration: 'none'
+      }}
+    >
+      <img src={iconeGoogle} alt="Google" style={{ marginRight: '8px' }} />
+      Cadastrar com Google
+    </button>
   );
 };
 
