@@ -13,7 +13,7 @@ import BtnCadastrarGoogle from "../../components/BtnCadastrarGoogle";
 
 const Cadastro = () => {
   const navigate = useNavigate();
-  const videoRef = useRef(null); // 🎬 controle do vídeo
+  const videoRef = useRef(null);
 
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
@@ -36,12 +36,16 @@ const Cadastro = () => {
       return;
     }
 
-    // 👇 mostra o vídeo
+    // Mostra o vídeo
     setMostrarVideo(true);
 
-    // 👇 inicia o vídeo COM SOM (ação do usuário)
+    // Toca o vídeo COM SOM (ação direta do usuário)
     setTimeout(() => {
-      videoRef.current?.play();
+      if (videoRef.current) {
+        videoRef.current.muted = false;
+        videoRef.current.volume = 1;
+        videoRef.current.play();
+      }
     }, 100);
   };
 
@@ -52,18 +56,18 @@ const Cadastro = () => {
   return (
     <div className="cadastro-container">
       {mostrarVideo ? (
-        // 🎬 TELA DO VÍDEO
         <div className="video-container">
           <video
             ref={videoRef}
             src="/video/intro.mp4"
-            onEnded={handleVideoEnd}
             className="video-full"
+            onEnded={handleVideoEnd}
+            muted={false}
+            playsInline
             controls={false}
           />
         </div>
       ) : (
-        // 📝 TELA DE CADASTRO
         <div className="cadastro-box">
           <h2>Cadastro</h2>
 
@@ -108,10 +112,7 @@ const Cadastro = () => {
 
           <p>
             Já tem conta?{" "}
-            <span
-              className="link-login"
-              onClick={() => navigate("/login")}
-            >
+            <span className="link-login" onClick={() => navigate("/login")}>
               Entrar
             </span>
           </p>
