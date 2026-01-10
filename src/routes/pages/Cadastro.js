@@ -6,7 +6,6 @@ import "../../CSS/Cadastro/cadastro.css";
 import "../../CSS/Cadastro/input.css";
 import "../../CSS/Cadastro/linkLogin.css";
 
-import BtnCadastroGoogle from "../../components/BtnCadastroGoogle";
 
 const Cadastro = () => {
   const navigate = useNavigate(); // <-- HOOK
@@ -78,7 +77,7 @@ const Cadastro = () => {
 
           <button type="submit">Cadastrar</button>
 
-          <BtnCadastroGoogle />
+
         </form>
 
         <p>
