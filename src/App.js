@@ -2,14 +2,32 @@ import React from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 
-// SILENCIADOR DE ERRO (Coloque logo após os imports)
-const originalError = console.error;
-console.error = (...args) => {
-  if (args[0] && typeof args[0] === 'string' && args[0].includes('Cross-Origin-Opener-Policy')) return;
-  originalError(...args);
+// --- SILENCIADOR DEFINITIVO DE ERROS DO GOOGLE ---
+const suppressGoogleErrors = () => {
+  const ignorePhrases = [
+    "Cross-Origin-Opener-Policy",
+    "window.closed",
+    "block the window.closed call"
+  ];
+
+  const patchConsole = (method) => {
+    const original = console[method];
+    console[method] = (...args) => {
+      const message = args.join(" ");
+      if (ignorePhrases.some(phrase => message.includes(phrase))) {
+        return; // Não mostra nada no console
+      }
+      original.apply(console, args);
+    };
+  };
+
+  ["log", "warn", "error", "debug"].forEach(patchConsole);
 };
 
-// Componentes e Páginas
+suppressGoogleErrors(); // Executa antes de tudo
+// ------------------------------------------------
+
+// Seus imports de componentes continuam aqui...
 import Header from "./components/Header";
 import Intro from "./components/Intro";
 import Login from "./routes/pages/Login";
