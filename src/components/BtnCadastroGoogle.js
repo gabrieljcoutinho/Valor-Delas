@@ -9,13 +9,13 @@ const BtnCadastroGoogle = () => {
   };
 
   return (
-    <button className="btn-google-cadastro" onClick={handleGoogleCadastro}>
+    <a className="btn-google-cadastro" onClick={handleGoogleCadastro}>
       <img
         src="https://developers.google.com/identity/images/g-logo.png"
         alt="Google"
       />
       Cadastrar com Google
-    </button>
+    </a>
   );
 };
 
