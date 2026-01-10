@@ -3,13 +3,20 @@ import { useGoogleLogin } from '@react-oauth/google';
 import "../CSS/Login/btnGoogleLogin.css";
 import iconeGoogle from "../imgs/iconeGoogle.svg";
 
-const BtnLogarGoogle = () => {
+// Receba a prop onLoginSuccess
+const BtnLogarGoogle = ({ onLoginSuccess }) => {
 
-  // Função que será disparada ao clicar
   const login = useGoogleLogin({
     onSuccess: (codeResponse) => {
       console.log("Login realizado com sucesso!", codeResponse);
-      // Aqui você recebe o token para autenticar o usuário
+
+      // 1. Opcional: Salvar algo no localStorage como você fez no manual
+      localStorage.setItem("userEmail", "google-user@auth.com");
+
+      // 2. Chama a função de redirecionamento que veio do pai
+      if (onLoginSuccess) {
+        onLoginSuccess();
+      }
     },
     onError: (error) => {
       console.log('Falha no Login:', error);
@@ -18,15 +25,15 @@ const BtnLogarGoogle = () => {
 
   return (
     <div>
-      {/* Alterado para <button> para funcionar corretamente o clique */}
-      <a
+      <button
+        type="button" // Use button em vez de <a> para melhor semântica
         className='btnLogarGoogle'
         onClick={() => login()}
         style={{ border: 'none', background: 'none', cursor: 'pointer' }}
       >
         <img src={iconeGoogle} alt="Google" />
         Logar com Google
-      </a>
+      </button>
     </div>
   );
 };
