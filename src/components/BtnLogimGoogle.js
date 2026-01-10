@@ -7,14 +7,14 @@ const BtnLoginGoogle = () => {
   };
 
   return (
-    <button className="btn-google" onClick={handleGoogleLogin}>
+    <a className="btn-google" onClick={handleGoogleLogin}>
       <img
         src="https://developers.google.com/identity/images/g-logo.png"
         alt="Google"
         style={{ width: "18px", marginRight: "10px" }}
       />
       Logar com Google
-    </button>
+    </a>
   );
 };
 
