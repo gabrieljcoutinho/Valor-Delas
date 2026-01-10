@@ -21,40 +21,35 @@ const Cadastro = () => {
   const [erro, setErro] = useState("");
   const [mostrarVideo, setMostrarVideo] = useState(false);
 
-  // Função centralizada para iniciar o vídeo
   const iniciarFluxoVideo = () => {
     setMostrarVideo(true);
     setTimeout(() => {
       if (videoRef.current) {
-        videoRef.current.muted = false;
-        videoRef.current.volume = 1;
-        videoRef.current.play().catch(err => console.error("Erro ao tocar vídeo:", err));
+        videoRef.current.muted = false; // Tenta com som
+        videoRef.current.play().catch(() => {
+          // Se o navegador bloquear, toca mudo para não travar a tela
+          videoRef.current.muted = true;
+          videoRef.current.play();
+        });
       }
-    }, 300); // Pequeno delay para o DOM renderizar o vídeo
+    }, 400);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setErro("");
-
     if (!nome || !email || !senha || !confirmSenha) {
       setErro("Preencha todos os campos!");
       return;
     }
-
     if (senha !== confirmSenha) {
       setErro("As senhas não coincidem");
       return;
     }
-
     localStorage.setItem("userEmail", email.toLowerCase());
     iniciarFluxoVideo();
   };
 
   const fecharVideo = () => {
-    if (videoRef.current) {
-      videoRef.current.pause();
-    }
     navigate("/intro");
   };
 
@@ -69,7 +64,6 @@ const Cadastro = () => {
             className="video-full"
             onEnded={fecharVideo}
             playsInline
-            controls={false}
           />
         </div>
       ) : (
@@ -84,14 +78,8 @@ const Cadastro = () => {
             <button type="submit" className="btnEntrarCadastrar">Cadastrar</button>
           </form>
           <br />
-
-          {/* PASSANDO A FUNÇÃO PARA O FILHO */}
           <BtnCadastrarGoogle onGoogleSuccess={iniciarFluxoVideo} />
-
-          <p>
-            Já tem conta?{" "}
-            <span className="link-login" onClick={() => navigate("/login")}>Entrar</span>
-          </p>
+          <p>Já tem conta? <span className="link-login" onClick={() => navigate("/login")}>Entrar</span></p>
         </div>
       )}
     </div>
