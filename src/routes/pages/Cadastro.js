@@ -6,6 +6,8 @@ import "../../CSS/Cadastro/cadastro.css";
 import "../../CSS/Cadastro/input.css";
 import "../../CSS/Cadastro/linkLogin.css";
 
+import BtnCadastrarGoogle from "../../components/BtnCadastrarGoogle";
+
 
 const Cadastro = () => {
   const navigate = useNavigate(); // <-- HOOK
@@ -77,8 +79,10 @@ const Cadastro = () => {
 
           <button type="submit">Cadastrar</button>
 
-
         </form>
+
+        <br />
+                  <BtnCadastrarGoogle />
 
         <p>
           Já tem conta?{" "}
@@ -91,6 +95,9 @@ const Cadastro = () => {
           </span>
         </p>
       </div>
+
+
+
     </div>
   );
 };
