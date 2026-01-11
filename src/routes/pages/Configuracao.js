@@ -3,17 +3,20 @@ import { useNavigate } from "react-router-dom";
 
 // CSS
 import "../../CSS/Setting/btnDeslogar.css";
-import "../../CSS/Setting/btnPremium.css";
 
 // COMPONENTES
 import InfoUsuario from "../../components/Configuracao/InfoUsuario";
 import NomeUsuario from "../../components/Configuracao/NomeUsuario";
 import FotoPerfil from "../../components/Configuracao/FotoPerfil";
 
+// PREMIUM
+import PremiumTrabalhador from "../../components/Configuracao/PremiumContratante";
+import PremiumContratante from "../../components/Configuracao/PremiumTrabalhador";
+
 const Configuracao = () => {
   const navigate = useNavigate();
   const userEmail = localStorage.getItem("userEmail");
-  const userChoice = localStorage.getItem("userChoice"); // contratar | trabalhar
+  const userChoice = localStorage.getItem("userChoice"); // trabalhar | contratar
   const circleRef = useRef(null);
 
   /* =======================
@@ -35,21 +38,9 @@ const Configuracao = () => {
         <NomeUsuario email={userEmail} />
         <InfoUsuario />
 
-        {/* 👇 BOTÃO PREMIUM (SEM AÇÃO) */}
-        {userChoice && (
-          <button
-            className={`premium-btn ${
-              userChoice === "trabalhar"
-                ? "premium-trabalhador"
-                : "premium-contratante"
-            }`}
-            type="button"
-          >
-            {userChoice === "trabalhar"
-              ? "Modo Premium Trabalhador"
-              : "Modo Premium Contratante"}
-          </button>
-        )}
+        {/* 👇 BOTÃO PREMIUM COMO COMPONENTE */}
+        {userChoice === "trabalhar" && <PremiumTrabalhador />}
+        {userChoice === "contratar" && <PremiumContratante />}
       </div>
 
       <button className="deslogar-btn" onClick={deslogar}>
