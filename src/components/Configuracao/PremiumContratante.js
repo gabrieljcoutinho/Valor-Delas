@@ -1,15 +1,15 @@
-// components/Premium/PremiumContratante.jsx
+
 import "../../CSS/Setting/btnPremium.css";
 
-const PremiumTrabalhador = () => {
+const PremiumContratante = () => {
   return (
     <button
-            className="premium-btn premium-trabalhador"
+            className="premium-btn premium-contratante"
       type="button"
     >
-      Modo Premium Trabalhador ✨
+      Modo Premium Contratante ✨
     </button>
   );
 };
 
-export default PremiumTrabalhador;
+export default PremiumContratante;
