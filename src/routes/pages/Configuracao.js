@@ -251,9 +251,7 @@ const Configuracao = () => {
         onChange={handleFileChange}
       />
 
-      <button className="deslogar-btn" onClick={deslogar}>
-        Deslogar
-      </button>
+
     </div>
   );
 };
