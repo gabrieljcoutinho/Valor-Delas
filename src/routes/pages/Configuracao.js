@@ -10,8 +10,9 @@ import "../../CSS/Setting/camera.css";
 import "../../CSS/Setting/preview.css";
 import "../../CSS/Setting/nomeUsuario.css";
 
-// COMPONENTE SEPARADO
-import InfoUsuario from "../../components/InfoUsuario";
+// COMPONENTES
+import InfoUsuario from "../../components/Configuracao/InfoUsuario";
+import ProfileCircle from "../../components/Configuracao/ProfileCircle";
 
 const Configuracao = () => {
   const navigate = useNavigate();
@@ -23,16 +24,6 @@ const Configuracao = () => {
   useEffect(() => {
     if (!userEmail) navigate("/login");
   }, [userEmail, navigate]);
-
-  /* =======================
-     BORDA ALEATÓRIA
-  ======================= */
-  const coresPerfil = ["#4a90e2", "#e94e77", "#4caf50", "#9b59b6", "#f5a623"];
-  const [corBorda, setCorBorda] = useState("#4a90e2");
-
-  useEffect(() => {
-    setCorBorda(coresPerfil[Math.floor(Math.random() * coresPerfil.length)]);
-  }, []);
 
   /* =======================
      NOME DO USUÁRIO
@@ -85,7 +76,7 @@ const Configuracao = () => {
   }, [menuAberto]);
 
   /* =======================
-     ESCOLHER IMAGEM DO ARQUIVO
+     ESCOLHER IMAGEM
   ======================= */
   const escolherImagem = () => {
     fileInputRef.current.click();
@@ -97,36 +88,29 @@ const Configuracao = () => {
     if (!file) return;
 
     const reader = new FileReader();
-    reader.onload = () => {
-      processarImagem(reader.result);
-    };
+    reader.onload = () => processarImagem(reader.result);
     reader.readAsDataURL(file);
   };
 
-  /* =======================
-     PROCESSAR IMAGEM (REDUZIR E COMPRIMIR)
-  ======================= */
   const processarImagem = (base64) => {
     const img = new Image();
     img.src = base64;
     img.onload = () => {
       const canvas = document.createElement("canvas");
-      const tamanho = 300; // Redimensiona para 300x300
+      const tamanho = 300;
       canvas.width = tamanho;
       canvas.height = tamanho;
+
       const ctx = canvas.getContext("2d");
       ctx.drawImage(img, 0, 0, tamanho, tamanho);
 
-      const fotoReduzida = canvas.toDataURL("image/jpeg", 0.5); // JPEG 50% qualidade
+      const fotoReduzida = canvas.toDataURL("image/jpeg", 0.5);
 
       try {
         localStorage.setItem(fotoKey, fotoReduzida);
         setImagem(fotoReduzida);
-      } catch (err) {
-        console.error("Erro ao salvar foto:", err);
-        alert(
-          "A foto é muito grande para salvar localmente. Tente uma imagem menor."
-        );
+      } catch {
+        alert("A foto é muito grande para salvar localmente.");
       }
     };
   };
@@ -143,8 +127,7 @@ const Configuracao = () => {
       streamRef.current = stream;
       videoRef.current.srcObject = stream;
       videoRef.current.play();
-    } catch (err) {
-      console.error("Erro ao acessar câmera:", err);
+    } catch {
       alert("Não foi possível acessar a câmera.");
       setCameraAberta(false);
     }
@@ -154,7 +137,7 @@ const Configuracao = () => {
     const canvas = canvasRef.current;
     const video = videoRef.current;
 
-    const tamanho = 300; // Reduz para 300x300
+    const tamanho = 300;
     canvas.width = tamanho;
     canvas.height = tamanho;
 
@@ -166,16 +149,15 @@ const Configuracao = () => {
     try {
       localStorage.setItem(fotoKey, fotoBase64);
       setImagem(fotoBase64);
-    } catch (err) {
-      console.error("Erro ao salvar foto:", err);
-      alert("A foto é muito grande para salvar localmente.");
+    } catch {
+      alert("A foto é muito grande.");
     }
 
     fecharCamera();
   };
 
   const fecharCamera = () => {
-    streamRef.current?.getTracks().forEach((track) => track.stop());
+    streamRef.current?.getTracks().forEach((t) => t.stop());
     setCameraAberta(false);
   };
 
@@ -196,10 +178,8 @@ const Configuracao = () => {
   return (
     <div className="config-container">
       <div className="profile-wrapper">
-        <div
-          className="profile-circle"
+        <ProfileCircle
           ref={circleRef}
-          style={{ borderColor: corBorda }}
           onClick={() => setMenuAberto(!menuAberto)}
         >
           <img
@@ -207,11 +187,10 @@ const Configuracao = () => {
             alt="Perfil"
             className={imagem ? "profile-img" : "camera-icon"}
           />
-        </div>
+        </ProfileCircle>
 
         <span className="profile-nome">{nomeUsuario}</span>
 
-        {/* COMPONENTE SEPARADO */}
         <InfoUsuario />
       </div>
 
