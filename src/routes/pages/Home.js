@@ -2,14 +2,14 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom"; // ✅ Import do navigate
 import EscolhaServicos from "../../components/Home/EscolhaServico";
 import Contratar from "../../components/Home/Contratar";
-import Trabalhar from "../../components/Home/Trabalhar";
+import Trabalhar from "../../components/Home/";
 
 const Home = () => {
   const navigate = useNavigate(); // ✅ Hook do React Router
   const [choice, setChoice] = useState(
     localStorage.getItem("userChoice") || ""
   );
-1
+
   const [servicosSelecionados, setServicosSelecionados] = useState(
     JSON.parse(localStorage.getItem("servicosSelecionados") || "[]")
   );
