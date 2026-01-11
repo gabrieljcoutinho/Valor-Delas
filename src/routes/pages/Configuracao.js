@@ -28,14 +28,6 @@ const Configuracao = () => {
     navigate("/login");
   };
 
-  const ativarPremium = () => {
-    alert(
-      userChoice === "trabalhar"
-        ? "Modo Premium Trabalhador ativado!"
-        : "Modo Premium Contratante ativado!"
-    );
-  };
-
   return (
     <div className="config-container">
       <div className="profile-wrapper">
@@ -43,7 +35,7 @@ const Configuracao = () => {
         <NomeUsuario email={userEmail} />
         <InfoUsuario />
 
-        {/* 👇 BOTÃO PREMIUM DINÂMICO */}
+        {/* 👇 BOTÃO PREMIUM (SEM AÇÃO) */}
         {userChoice && (
           <button
             className={`premium-btn ${
@@ -51,7 +43,7 @@ const Configuracao = () => {
                 ? "premium-trabalhador"
                 : "premium-contratante"
             }`}
-            onClick={ativarPremium}
+            type="button"
           >
             {userChoice === "trabalhar"
               ? "Modo Premium Trabalhador"
