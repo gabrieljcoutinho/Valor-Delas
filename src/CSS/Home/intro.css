@@ -10,7 +10,8 @@
     align-items: center;
     justify-content: center;
     font-family: Arial, sans-serif;
-    overflow: hidden; /* garante que animação não vaze */
+    overflow: hidden;
+    /* garante que animação não vaze */
 }
 
 /* Imagem de fundo */
@@ -89,7 +90,9 @@ button.trabalhar:hover {
 }
 
 .fade-background {
-    filter: brightness(0.2) !important; /* escurece mais ainda */
-    transform: scale(1.05); /* leve zoom para efeito elegante */
+    filter: brightness(0.2) !important;
+    /* escurece mais ainda */
+    transform: scale(1.05);
+    /* leve zoom para efeito elegante */
     transition: filter 0.6s ease, transform 0.6s ease;
 }
