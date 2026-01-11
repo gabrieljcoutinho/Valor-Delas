@@ -7,7 +7,7 @@ const PremiumContratante = () => {
             className="premium-btn premium-contratante"
       type="button"
     >
-      Modo Premium Contratante
+      Modo Premium Contratante ✨
     </button>
   );
 };
