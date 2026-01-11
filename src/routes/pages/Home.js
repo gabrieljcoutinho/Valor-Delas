@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom"; // ✅ Import do navigate
 import EscolhaServicos from "../../components/Home/EscolhaServico";
 import Contratar from "../../components/Home/Contratar";
-import Trabalhar from "../../components/Home/";
+import Trabalhar from "../../components/Home/Trabalhar";
 
 const Home = () => {
   const navigate = useNavigate(); // ✅ Hook do React Router
