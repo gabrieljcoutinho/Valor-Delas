@@ -10,8 +10,8 @@ import "../../CSS/Setting/preview.css";
 import "../../CSS/Setting/nomeUsuario.css";
 
 // COMPONENTES
-import InfoUsuario from "../../components/InfoUsuario";
-import BtnDeslogar from "../../components/BtnDeslogar";
+import InfoUsuario from "../../components/Settings/InfoUsuario";
+import BtnDeslogar from "../../components/Settings/BtnDeslogar";
 
 const Configuracao = () => {
   const navigate = useNavigate();
