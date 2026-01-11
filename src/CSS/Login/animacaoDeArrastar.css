@@ -1,0 +1,15 @@
+.slide-left {
+    animation: slideLeft 0.6s forwards;
+}
+
+@keyframes slideLeft {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(-120%);
+        opacity: 0;
+    }
+}
