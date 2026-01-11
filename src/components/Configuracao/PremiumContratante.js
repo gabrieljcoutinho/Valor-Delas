@@ -1,5 +1,6 @@
 
 import "../../CSS/Setting/btnPremium.css";
+import "../../CSS/Setting/btnPremiumContratante.css";
 
 const PremiumContratante = () => {
   return (
