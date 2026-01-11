@@ -79,12 +79,14 @@ const Login = () => {
             Entrar
           </button>
 
+          <br />
+
           <BtnLogarGoogle />
         </form>
 
         <p className="cadastro-texto">
           Não tem conta?{" "}
-          <span onClick={irParaCadastro}>
+          <span onClick={irParaCadastro} className="link-login">
             Cadastre-se
           </span>
         </p>
