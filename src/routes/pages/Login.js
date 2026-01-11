@@ -1,21 +1,23 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 import "../../CSS/Login/index.css";
 import "../../CSS/Login/loginContainer.css";
 import "../../CSS/Login/loginBox.css";
 import "../../CSS/Login/inputSenha.css";
 import "../../CSS/Login/btnLogar.css";
-import "../../CSS/Login/animacaoAPagarApaginaAoFazerLogim.css"
+import "../../CSS/Login/animacaoDeArrastar.css";
 
-import BtnLogarGoogle from "../../components/Login/BtnLogarGoogle"
+import BtnLogarGoogle from "../../components/Login/BtnLogarGoogle";
 
 const Login = () => {
   const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
   const [showSenha, setShowSenha] = useState(false);
-  const [fadeOut, setFadeOut] = useState(false); // <-- novo estado
+  const [slide, setSlide] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -27,19 +29,20 @@ const Login = () => {
     }
 
     localStorage.setItem("userEmail", email.toLowerCase());
+    navigate("/intro");
+  };
 
-    // Inicia a animação de fade-out
-    setFadeOut(true);
+  const irParaCadastro = () => {
+    setSlide("slide-left");
 
-    // Espera 600ms (duração da animação) e então navega
     setTimeout(() => {
-      navigate("/intro");
+      navigate("/cadastro");
     }, 600);
   };
 
   return (
-    <div className={`login-container ${fadeOut ? "fade-out" : ""}`}>
-      <div className="login-box">
+    <div className="login-container">
+      <div className={`login-box ${slide}`}>
         <h2>Login</h2>
 
         <form onSubmit={handleSubmit}>
@@ -67,26 +70,21 @@ const Login = () => {
           </div>
 
           {erro && (
-            <div
-              className="erro-mensagem"
-              style={{ color: "red", fontSize: "14px", marginBottom: "10px" }}
-            >
+            <div className="erro-mensagem">
               {erro}
             </div>
           )}
 
-          <button type="submit" className="btnEntrarLogin">Entrar</button>
-          <br />
+          <button type="submit" className="btnEntrarLogin">
+            Entrar
+          </button>
 
           <BtnLogarGoogle />
         </form>
 
         <p className="cadastro-texto">
           Não tem conta?{" "}
-          <span
-            onClick={() => navigate("/cadastro")}
-            style={{ cursor: "pointer", color: "#4ae0e0" }}
-          >
+          <span onClick={irParaCadastro}>
             Cadastre-se
           </span>
         </p>
@@ -96,3 +94,4 @@ const Login = () => {
 };
 
 export default Login;
+1
