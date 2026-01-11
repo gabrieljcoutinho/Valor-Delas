@@ -4,9 +4,12 @@ Exemplo:
 Serviço: R$ 100
 Taxa do app: 10% (R$ 10)
 Profissional recebe: R$ 90
-Mensagem limitada
-Tipo de selo
 
+Mensagem ilimitada no modo premium
+Perfil aparece primeiro
+Selo “verificada”
+Destaque visual
+Tipo de selo
 🟢 Contrata hoje
 🟢 Precisa agora
 🟢 Contratação urgente
@@ -34,10 +37,12 @@ R$ 30,00/mês
 2️⃣ Plano Premium para quem quer ser CONTRATADA
 Você mantém o app gratuito, mas oferece vantagens pagas.
 Exemplo de benefícios:
+
+
 Perfil aparece primeiro
 Destaque visual
 Selo “verificada”
-Mensagem limitada
+Mensagem ilimitada no modo premium
 Tipo de selo:
 
 
