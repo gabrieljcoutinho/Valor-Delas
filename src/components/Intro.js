@@ -7,7 +7,7 @@ const Intro = () => {
   const [fade, setFade] = useState(false); // controla animação
 
   const handleClick = (tipo) => {
-    setFade(true); // ativa fade
+    setFade(true); // ativa animação
 
     setTimeout(() => {
       // Salva escolha do usuário
