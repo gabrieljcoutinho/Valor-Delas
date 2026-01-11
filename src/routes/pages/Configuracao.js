@@ -10,8 +10,10 @@ import NomeUsuario from "../../components/Configuracao/NomeUsuario";
 import FotoPerfil from "../../components/Configuracao/FotoPerfil";
 
 // PREMIUM
-import PremiumTrabalhador from "../../components/Configuracao/PremiumContratante";
-import PremiumContratante from "../../components/Configuracao/PremiumTrabalhador";
+import PremiumTrabalhador from "../../components/Configuracao/PremiumTrabalhador";
+import PremiumContratante from "../../components/Configuracao/PremiumContratante";
+
+
 
 const Configuracao = () => {
   const navigate = useNavigate();
