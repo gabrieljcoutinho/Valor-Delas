@@ -9,7 +9,7 @@ const Home = () => {
   const [choice, setChoice] = useState(
     localStorage.getItem("userChoice") || ""
   );
-
+1
   const [servicosSelecionados, setServicosSelecionados] = useState(
     JSON.parse(localStorage.getItem("servicosSelecionados") || "[]")
   );
