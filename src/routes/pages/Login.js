@@ -7,7 +7,7 @@ import "../../CSS/Login/inputSenha.css";
 import "../../CSS/Login/btnLogar.css";
 
 
-import BtnLogarGoogle from "../../components/BtnLogarGoogle"
+import BtnLogarGoogle from "../../components/Login/BtnLogarGoogle"
 
 const Login = () => {
   const navigate = useNavigate(); // <-- HOOK
