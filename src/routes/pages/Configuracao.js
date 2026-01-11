@@ -8,11 +8,11 @@ import "../../CSS/Setting/btnDeslogar.css";
 import "../../CSS/Setting/profile.css";
 import "../../CSS/Setting/camera.css";
 import "../../CSS/Setting/preview.css";
-import "../../CSS/Setting/nomeUsuario.css";
 
 // COMPONENTES
 import InfoUsuario from "../../components/Configuracao/InfoUsuario";
 import ProfileCircle from "../../components/Configuracao/ProfileCircle";
+import NomeUsuario from "../../components/Configuracao/NomeUsuario";
 
 const Configuracao = () => {
   const navigate = useNavigate();
@@ -24,19 +24,6 @@ const Configuracao = () => {
   useEffect(() => {
     if (!userEmail) navigate("/login");
   }, [userEmail, navigate]);
-
-  /* =======================
-     NOME DO USUÁRIO
-  ======================= */
-  const gerarNome = (email) => {
-    if (!email) return "";
-    const partes = email.split("@")[0].match(/[A-Z]?[a-z]+/g);
-    return partes
-      ? partes.map((p) => p[0].toUpperCase() + p.slice(1)).join(" ")
-      : email;
-  };
-
-  const nomeUsuario = gerarNome(userEmail);
 
   /* =======================
      FOTO DE PERFIL
@@ -71,6 +58,7 @@ const Configuracao = () => {
         setMenuAberto(false);
       }
     };
+
     document.addEventListener("mousedown", fecharMenu);
     return () => document.removeEventListener("mousedown", fecharMenu);
   }, [menuAberto]);
@@ -95,6 +83,7 @@ const Configuracao = () => {
   const processarImagem = (base64) => {
     const img = new Image();
     img.src = base64;
+
     img.onload = () => {
       const canvas = document.createElement("canvas");
       const tamanho = 300;
@@ -157,7 +146,7 @@ const Configuracao = () => {
   };
 
   const fecharCamera = () => {
-    streamRef.current?.getTracks().forEach((t) => t.stop());
+    streamRef.current?.getTracks().forEach(track => track.stop());
     setCameraAberta(false);
   };
 
@@ -189,7 +178,8 @@ const Configuracao = () => {
           />
         </ProfileCircle>
 
-        <span className="profile-nome">{nomeUsuario}</span>
+        {/* 👇 NOME EXTRAÍDO PARA COMPONENTE */}
+        <NomeUsuario email={userEmail} />
 
         <InfoUsuario />
       </div>
