@@ -14,25 +14,3 @@
     box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
 }
 
-/* 🔵 Trabalhador */
-.premium-trabalhador {
-    background: linear-gradient(135deg, #FFFF00, #FFD700);
-    color: #000;
-}
-
-.premium-trabalhador:hover {
-    background: linear-gradient(135deg, #FFFF00, #FFD700);
-    color: #000;
-}
-
-/* 🟢 Contratante */
-.premium-contratante {
-    background: linear-gradient(135deg, #FFFF00, #FFD700);
-    color: #000;
-}
-
-/* 🟢 Contratante */
-.premium-contratante:hover {
-    background: linear-gradient(135deg, #FFFF00, #FFD700);
-    color: #000;
-}
