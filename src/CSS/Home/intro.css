@@ -10,6 +10,7 @@
     align-items: center;
     justify-content: center;
     font-family: Arial, sans-serif;
+    overflow: hidden; /* garante que animação não vaze */
 }
 
 /* Imagem de fundo */
@@ -20,11 +21,11 @@
     width: 100%;
     height: 100%;
     background-image: url('../../imgs/fundoInicial.jpg');
-    /* substitua pelo seu caminho */
     background-size: cover;
     background-position: center;
     filter: brightness(0.5);
     color: #fff;
+    transition: filter 0.6s ease, transform 0.6s ease;
 }
 
 /* Conteúdo por cima da imagem */
@@ -34,6 +35,7 @@
     color: #fff;
     text-align: center;
     padding: 2rem;
+    transition: opacity 0.6s ease;
 }
 
 .intro-content h1 {
@@ -58,29 +60,36 @@
 /* Botões */
 button {
     color: #ccc;
-    /* cor padrão do texto */
     background: transparent;
     border: 2px solid #fff;
     padding: 0.7rem 1.5rem;
     font-size: 16px;
     cursor: pointer;
     border-radius: 8px;
-    transition: color 0.3s ease, background 0.3s ease;
+    transition: color 0.3s ease, background 0.3s ease, transform 0.3s ease;
 }
 
 button:hover {
     color: #fff;
-    /* texto branco no hover */
     background: rgba(255, 255, 255, 0.15);
-    /* leve fundo no hover */
 }
 
 button.contratar:hover {
     background: rgba(0, 123, 255, 0.2);
-    /* cor diferente se quiser destaque */
 }
 
 button.trabalhar:hover {
     background: rgba(40, 167, 69, 0.2);
-    /* cor diferente se quiser destaque */
+}
+
+/* ===== Animação de Fade ao clicar ===== */
+.fade-out {
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.fade-background {
+    filter: brightness(0.2) !important; /* escurece mais ainda */
+    transform: scale(1.05); /* leve zoom para efeito elegante */
+    transition: filter 0.6s ease, transform 0.6s ease;
 }
