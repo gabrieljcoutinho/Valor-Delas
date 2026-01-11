@@ -8,8 +8,8 @@ import "../../CSS/Cadastro/input.css";
 import "../../CSS/Cadastro/linkLogin.css";
 import "../../CSS/Cadastro/btnEntrarCadastrar.css";
 
-import BtnCadastrarGoogle from "../../components/BtnCadastrarGoogle";
-import VideoAposCadastro from "../../components/VideoAposCadastro";
+import BtnCadastrarGoogle from "../../components/Cadastro/BtnCadastrarGoogle";
+import VideoAposCadastro from "../../components/Cadastro/VideoAposCadastro";
 
 const Cadastro = () => {
   const navigate = useNavigate();
