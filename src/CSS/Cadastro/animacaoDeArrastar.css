@@ -1,0 +1,16 @@
+/* Login -> Cadastro (direita para esquerda) */
+/* Cadastro -> Login (esquerda para direita) */
+.slide-right {
+  animation: slideRight 0.6s forwards;
+}
+
+@keyframes slideRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+}
