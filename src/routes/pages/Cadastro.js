@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 
 import "../../CSS/Cadastro/index.css";
 import "../../CSS/Cadastro/cadastroBox.css";
@@ -14,14 +14,24 @@ import VideoAposCadastro from "../../components/Cadastro/VideoAposCadastro";
 
 const Cadastro = () => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [confirmSenha, setConfirmSenha] = useState("");
   const [erro, setErro] = useState("");
-  const [slide, setSlide] = useState("");
   const [mostrarVideo, setMostrarVideo] = useState(false);
+
+  // animação inicial padrão
+  const [anim, setAnim] = useState("slide-in-right");
+
+  // garante que entra da direita quando vem do login
+  useEffect(() => {
+    if (location.state?.from === "login") {
+      setAnim("slide-in-right");
+    }
+  }, [location]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -42,11 +52,13 @@ const Cadastro = () => {
   };
 
   const voltarLogin = () => {
-    setSlide("slide-right");
+    // cadastro sai para direita
+    setAnim("slide-out-right");
 
+    // navega no meio da animação
     setTimeout(() => {
-      navigate("/login");
-    }, 600);
+      navigate("/login", { state: { from: "cadastro" } });
+    }, 300);
   };
 
   return (
@@ -54,7 +66,7 @@ const Cadastro = () => {
       {mostrarVideo ? (
         <VideoAposCadastro onClose={() => setMostrarVideo(false)} />
       ) : (
-        <div className={`cadastro-box ${slide}`}>
+        <div className={`cadastro-box ${anim}`}>
           <h2>Cadastro</h2>
 
           <form onSubmit={handleSubmit}>
