@@ -1,20 +1,20 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom"; // <-- IMPORT
+import { useNavigate } from "react-router-dom";
 import "../../CSS/Login/index.css";
 import "../../CSS/Login/loginContainer.css";
 import "../../CSS/Login/loginBox.css";
 import "../../CSS/Login/inputSenha.css";
 import "../../CSS/Login/btnLogar.css";
 
-
-import BtnLogarGoogle from "../../components/Login/BtnLogarGoogle"
+import BtnLogarGoogle from "../../components/Login/BtnLogarGoogle";
 
 const Login = () => {
-  const navigate = useNavigate(); // <-- HOOK
+  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
   const [showSenha, setShowSenha] = useState(false);
+  const [fadeOut, setFadeOut] = useState(false); // Estado para animação
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -27,12 +27,17 @@ const Login = () => {
 
     localStorage.setItem("userEmail", email.toLowerCase());
 
-    // Navega para a página Intro
-    navigate("/intro"); // <-- substitui irPara
+    // Ativa animação de fade-out
+    setFadeOut(true);
+
+    // Navega para a página Intro após a animação (800ms)
+    setTimeout(() => {
+      navigate("/intro");
+    }, 800); // tempo deve ser igual ao da transição CSS
   };
 
   return (
-    <div className="login-container">
+    <div className={`login-container ${fadeOut ? "fade-out" : ""}`}>
       <div className="login-box">
         <h2>Login</h2>
 
@@ -71,15 +76,13 @@ const Login = () => {
 
           <button type="submit" className="btnEntrarLogin">Entrar</button>
           <br />
-
-            <BtnLogarGoogle />
-
+          <BtnLogarGoogle />
         </form>
 
         <p className="cadastro-texto">
           Não tem conta?{" "}
           <span
-            onClick={() => navigate("/cadastro")} // <-- aqui também
+            onClick={() => navigate("/cadastro")}
             style={{ cursor: "pointer", color: "#4ae0e0" }}
           >
             Cadastre-se
