@@ -11,7 +11,7 @@ import "../../CSS/Setting/preview.css";
 import "../../CSS/Setting/nomeUsuario.css";
 
 // COMPONENTE SEPARADO
-import InfoUsuario from "../../components/Settings/InfoUsuario";
+import InfoUsuario from "../../components/InfoUsuario";
 
 const Configuracao = () => {
   const navigate = useNavigate();
