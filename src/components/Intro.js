@@ -1,13 +1,13 @@
-import React from "react";
+import React, { useState } from "react";
 import "../CSS/Home/intro.css";
 import { useNavigate } from "react-router-dom";
 
 const Intro = () => {
-  const navigate = useNavigate(); // Hook do React Router
+  const navigate = useNavigate();
+  const [fade, setFade] = useState(false); // controla animação
 
   const handleClick = (tipo) => {
-    // Adiciona animação ao body
-    document.body.classList.add(`anim-${tipo}`);
+    setFade(true); // ativa fade
 
     setTimeout(() => {
       // Salva escolha do usuário
@@ -15,18 +15,15 @@ const Intro = () => {
       localStorage.removeItem("confirmado");
       localStorage.removeItem("servicosSelecionados");
 
-      // Remove animação
-      document.body.classList.remove(`anim-${tipo}`);
-
       // Redireciona para Home
       navigate("/home");
-    }, 600); // duração da animação
+    }, 600); // mesma duração da transição
   };
 
   return (
-    <div className="intro-overlay">
-      <div className="intro-background"></div>
-      <div className="intro-content">
+    <div className={`intro-overlay ${fade ? "fade-active" : ""}`}>
+      <div className={`intro-background ${fade ? "fade-background" : ""}`}></div>
+      <div className={`intro-content ${fade ? "fade-out" : ""}`}>
         <h1 className="titulo">Bem-vinda ao Valor Delas!</h1>
         <p className="paragrafoPrincipal">
           Encontre trabalho ou contrate pessoas de forma rápida e segura.
