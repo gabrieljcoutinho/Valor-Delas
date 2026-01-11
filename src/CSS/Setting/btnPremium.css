@@ -16,23 +16,23 @@
 
 /* 🔵 Trabalhador */
 .premium-trabalhador {
-    background: linear-gradient(135deg, #1e90ff, #00bfff);
-    color: #fff;
+    background: linear-gradient(135deg, #FFFF00, #FFD700);
+    color: #000;
 }
 
 .premium-trabalhador:hover {
-    background: linear-gradient(135deg, #1e90ff, #00bfff);
-    color: #fff;
+    background: linear-gradient(135deg, #FFFF00, #FFD700);
+    color: #000;
 }
 
 /* 🟢 Contratante */
 .premium-contratante {
-    background: linear-gradient(135deg, #2ecc71, #27ae60);
-    color: #fff;
+    background: linear-gradient(135deg, #FFFF00, #FFD700);
+    color: #000;
 }
 
 /* 🟢 Contratante */
 .premium-contratante:hover {
-    background: linear-gradient(135deg, #2ecc71, #27ae60);
-    color: #fff;
+    background: linear-gradient(135deg, #FFFF00, #FFD700);
+    color: #000;
 }
