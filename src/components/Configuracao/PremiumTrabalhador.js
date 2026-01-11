@@ -1,5 +1,6 @@
 
 import "../../CSS/Setting/btnPremium.css";
+import "../../CSS/Setting/btnPremiumTrabalhador.css";
 
 const PremiumTrabalhador = () => {
   return (
