@@ -1,7 +1,6 @@
 import { useState } from "react";
 import "../../CSS/Setting/btnPremium.css";
 import "../../CSS/Setting/btnPremiumTrabalhador.css";
-import "../../CSS/Setting/divBeneficiosModoPremiumTrabalhador.css";
 
 const PremiumTrabalhador = () => {
   const [showPlan, setShowPlan] = useState(false);
