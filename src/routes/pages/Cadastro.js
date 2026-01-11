@@ -105,6 +105,8 @@ const Cadastro = () => {
             </button>
           </form>
 
+          <br />
+
           <BtnCadastrarGoogle onGoogleSuccess={() => setMostrarVideo(true)} />
 
           <p>
