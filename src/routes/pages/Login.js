@@ -17,7 +17,9 @@ const Login = () => {
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
   const [showSenha, setShowSenha] = useState(false);
-  const [slide, setSlide] = useState("");
+
+  // animação inicial = entrando da esquerda
+  const [anim, setAnim] = useState("slide-in-left");
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -33,16 +35,18 @@ const Login = () => {
   };
 
   const irParaCadastro = () => {
-    setSlide("slide-left");
+    // login sai para esquerda
+    setAnim("slide-out-left");
 
+    // navega NO MEIO da animação
     setTimeout(() => {
-      navigate("/cadastro");
-    }, 600);
+      navigate("/cadastro", { state: { from: "login" } });
+    }, 300);
   };
 
   return (
     <div className="login-container">
-      <div className={`login-box ${slide}`}>
+      <div className={`login-box ${anim}`}>
         <h2>Login</h2>
 
         <form onSubmit={handleSubmit}>
@@ -69,11 +73,7 @@ const Login = () => {
             </span>
           </div>
 
-          {erro && (
-            <div className="erro-mensagem">
-              {erro}
-            </div>
-          )}
+          {erro && <div className="erro-mensagem">{erro}</div>}
 
           <button type="submit" className="btnEntrarLogin">
             Entrar
@@ -94,4 +94,3 @@ const Login = () => {
 };
 
 export default Login;
-1
