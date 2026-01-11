@@ -7,7 +7,7 @@ const PremiumTrabalhador = () => {
             className="premium-btn premium-trabalhador"
       type="button"
     >
-      Modo Premium Trabalhador
+      Modo Premium Trabalhador ✨
     </button>
   );
 };
