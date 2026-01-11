@@ -7,6 +7,7 @@ import "../../CSS/Cadastro/cadastro.css";
 import "../../CSS/Cadastro/input.css";
 import "../../CSS/Cadastro/linkLogin.css";
 import "../../CSS/Cadastro/btnEntrarCadastrar.css";
+import "../../CSS/Cadastro/animacaoDeArrastar.css";
 
 import BtnCadastrarGoogle from "../../components/Cadastro/BtnCadastrarGoogle";
 import VideoAposCadastro from "../../components/Cadastro/VideoAposCadastro";
@@ -19,14 +20,12 @@ const Cadastro = () => {
   const [senha, setSenha] = useState("");
   const [confirmSenha, setConfirmSenha] = useState("");
   const [erro, setErro] = useState("");
+  const [slide, setSlide] = useState("");
   const [mostrarVideo, setMostrarVideo] = useState(false);
-
-  const iniciarFluxoVideo = () => {
-    setMostrarVideo(true);
-  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setErro("");
 
     if (!nome || !email || !senha || !confirmSenha) {
       setErro("Preencha todos os campos!");
@@ -39,7 +38,15 @@ const Cadastro = () => {
     }
 
     localStorage.setItem("userEmail", email.toLowerCase());
-    iniciarFluxoVideo();
+    setMostrarVideo(true);
+  };
+
+  const voltarLogin = () => {
+    setSlide("slide-right");
+
+    setTimeout(() => {
+      navigate("/login");
+    }, 600);
   };
 
   return (
@@ -47,7 +54,7 @@ const Cadastro = () => {
       {mostrarVideo ? (
         <VideoAposCadastro onClose={() => setMostrarVideo(false)} />
       ) : (
-        <div className="cadastro-box">
+        <div className={`cadastro-box ${slide}`}>
           <h2>Cadastro</h2>
 
           <form onSubmit={handleSubmit}>
@@ -74,7 +81,7 @@ const Cadastro = () => {
 
             <input
               type="password"
-              placeholder="Confirmar"
+              placeholder="Confirmar senha"
               value={confirmSenha}
               onChange={(e) => setConfirmSenha(e.target.value)}
             />
@@ -86,13 +93,11 @@ const Cadastro = () => {
             </button>
           </form>
 
-          <br />
-
-          <BtnCadastrarGoogle onGoogleSuccess={iniciarFluxoVideo} />
+          <BtnCadastrarGoogle onGoogleSuccess={() => setMostrarVideo(true)} />
 
           <p>
             Já tem conta?{" "}
-            <span className="link-login" onClick={() => navigate("/login")}>
+            <span className="link-login" onClick={voltarLogin}>
               Entrar
             </span>
           </p>
