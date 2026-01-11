@@ -1,5 +1,13 @@
 import React, { useState } from "react";
-import "../CSS/Intro/intro.css";
+
+
+import "../CSS/Intro/overlay.css";
+import "../CSS/Intro/background.css";
+import "../CSS/Intro/content.css";
+import "../CSS/Intro/buttons.css";
+import "../CSS/Intro/animations.css";
+
+
 import { useNavigate } from "react-router-dom";
 
 const Intro = () => {
