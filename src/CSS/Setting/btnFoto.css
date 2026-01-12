@@ -1,16 +1,21 @@
 /* Container das opções */
 .opcoes-box {
     display: flex;
-    gap: 10px;
-    /* Espaço entre os botões */
+    flex-direction: row;
+    /* garante que fiquem lado a lado */
+    gap: 15px;
+    /* espaço entre os botões */
     justify-content: center;
-    /* Centraliza os botões horizontalmente */
+    /* centraliza horizontalmente */
+    align-items: center;
+    /* centraliza verticalmente */
     padding: 15px;
     background-color: #f9f9f9;
-    /* Fundo claro */
     border-radius: 12px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     margin-top: 20px;
+    flex-wrap: nowrap;
+    /* garante que não quebrem para a linha de baixo */
 }
 
 /* Botões de foto */
@@ -25,6 +30,8 @@
     cursor: pointer;
     transition: all 0.3s ease;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+    /* impede que o texto quebre */
 }
 
 .btnDaFoto:hover {
@@ -38,14 +45,16 @@
     box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
 }
 
-/* Para dispositivos móveis: deixa os botões responsivos */
+/* Responsivo, mas mantendo lado a lado enquanto der espaço */
 @media (max-width: 480px) {
     .opcoes-box {
         flex-direction: column;
+        /* quebra para coluna só em telas pequenas */
         gap: 12px;
     }
 
     .btnDaFoto {
         width: 100%;
+        /* ocupam toda a largura disponível */
     }
 }
