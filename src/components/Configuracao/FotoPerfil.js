@@ -13,6 +13,7 @@ import ProfileCircle from "./ProfileCircle";
 import "../../CSS/Setting/profile.css";
 import "../../CSS/Setting/camera.css";
 import "../../CSS/Setting/preview.css";
+import "../../CSS/Setting/btnFoto.css";
 
 const FotoPerfil = forwardRef(({ userEmail }, circleRef) => {
   const fotoKey = `perfil_foto_${userEmail}`;
@@ -148,10 +149,10 @@ const FotoPerfil = forwardRef(({ userEmail }, circleRef) => {
 
       {menuAberto && (
         <div className="opcoes-box" ref={menuRef}>
-          <button onClick={abrirCamera}>Tirar foto</button>
-          <button onClick={escolherImagem}>Escolher foto</button>
+          <button onClick={abrirCamera} className="btnDaFoto">Tirar foto</button>
+          <button onClick={escolherImagem} className="btnDaFoto">Escolher foto</button>
           {imagem && (
-            <button className="btn-remover" onClick={removerFoto}>
+            <button className="btnDaFoto" onClick={removerFoto}>
               Remover foto
             </button>
           )}
