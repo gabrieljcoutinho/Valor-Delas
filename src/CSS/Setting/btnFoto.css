@@ -1,7 +1,51 @@
-.btnDaFoto {
-    color: #000;
-}
-
+/* Container das opções */
 .opcoes-box {
     display: flex;
+    gap: 10px;
+    /* Espaço entre os botões */
+    justify-content: center;
+    /* Centraliza os botões horizontalmente */
+    padding: 15px;
+    background-color: #f9f9f9;
+    /* Fundo claro */
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+/* Botões de foto */
+.btnDaFoto {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #fff;
+    background: linear-gradient(135deg, #6c63ff, #3f3fff);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.btnDaFoto:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg, #5a52e6, #2e2eff);
+}
+
+.btnDaFoto:active {
+    transform: translateY(1px);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Para dispositivos móveis: deixa os botões responsivos */
+@media (max-width: 480px) {
+    .opcoes-box {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .btnDaFoto {
+        width: 100%;
+    }
 }
