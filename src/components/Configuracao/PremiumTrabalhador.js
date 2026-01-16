@@ -3,6 +3,9 @@ import "../../CSS/Setting/btnPremium.css";
 import "../../CSS/Setting/btnPremiumTrabalhador.css";
 import "../../CSS/OverlayModoPremiumTrabalhador/overlayFullScreen.css";
 
+
+import CardsPremiunsTrabalho from "../../components/Configuracao/CardsPremiunsTrabalho";
+
 const PremiumTrabalhador = () => {
   const [showTela, setShowTela] = useState(false);
 
@@ -44,7 +47,7 @@ const PremiumTrabalhador = () => {
 
           </div>
 
-
+  <CardsPremiunsTrabalho />
 
         </div>
       )}
