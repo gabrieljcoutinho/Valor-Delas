@@ -19,7 +19,7 @@ const PremiumContratante = () => {
       document.body.style.overflow = "auto";
     }
 
-    return () => {''
+    return () => {
       document.body.style.overflow = "auto";
       window.removeEventListener("keydown", handleEsc);
     };
@@ -45,7 +45,10 @@ const PremiumContratante = () => {
           >
             &times;
           </button>
-          {/* Aqui você pode colocar o conteúdo do modal */}
+
+
+
+
         </div>
       )}
     </>
