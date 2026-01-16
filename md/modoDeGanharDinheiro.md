@@ -1,13 +1,9 @@
 1️⃣ Plano Premium para quem quer CONTRATAR
 🥉 PLANO BRONZE – Básico
-
 Para quem contrata ocasionalmente
-
 💰 Preço: R$ 19,90/mês
 💼 Taxa por serviço fechado: 12%
-
 Benefícios:
-
 Enviar mensagens (limite diário)
 
 Perfil ativo para contratação
