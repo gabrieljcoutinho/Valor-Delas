@@ -137,6 +137,7 @@ const CardsPremiumTrabalho = () => {
                 {/* Descontos */}
                 {plano.descontos && (
                   <div className="secao-descontos">
+                    <br />
                     <h4>💰 Descontos</h4>
                     {plano.descontos.map((desconto, idx) => (
                       <p key={idx}>{desconto}</p>
@@ -147,6 +148,7 @@ const CardsPremiumTrabalho = () => {
 
               {/* Botão */}
               <div className="card-footer">
+                <br />
                 <button className="btn-assinar">Assinar Agora</button>
               </div>
             </div>
