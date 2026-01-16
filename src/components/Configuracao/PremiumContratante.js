@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "../../CSS/Setting/btnPremium.css";
 import "../../CSS/Setting/btnPremiumContratante.css";
-import "../../CSS/Setting/modalPremium.css";
+
 
 const PremiumContratante = () => {
   // Estado para controlar se a tela (modal) está aberta
