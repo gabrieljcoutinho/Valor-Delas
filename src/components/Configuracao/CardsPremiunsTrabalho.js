@@ -1,82 +1,166 @@
+// CardsPremiumTrabalho.jsx
 import React from "react";
 import "../../CSS/Setting/cardsPremiumTrabalho.css";
 
-const CardsPremiunsTrabalho = () => {
+const CardsPremiumTrabalho = () => {
+  const planos = [
+    {
+      id: "bronze",
+      titulo: "Modo Essencial 🥉",
+      preco: "Grátis",
+      precoOpcional: "(ou R$ 9,90 opcional)",
+      descricao: "Para quem está começando ou pega poucos serviços.",
+      beneficios: [
+        "Perfil ativo no app",
+        "Pode receber propostas",
+        "Mensagens limitadas",
+        "Aparece nas buscas padrão"
+      ],
+      selos: {
+        verde: ["Serviço recorrente"],
+        amarelo: ["Cliente confiável"],
+        vermelho: ["Trabalho pausado"]
+      }
+    },
+    {
+      id: "prata",
+      titulo: "Modo Pro ⭐",
+      preco: "R$ 15,00",
+      periodo: "/mês",
+      descricao: "Para quem quer ser contratado com frequência.",
+      beneficios: [
+        "Perfil aparece primeiro",
+        "Destaque visual no perfil",
+        "Selo 'verificada'",
+        "Mensagens ilimitadas",
+        "Prioridade média no algoritmo",
+        "Pode responder primeiro às propostas"
+      ],
+      selos: {
+        verde: ["Serviço recorrente", "Poucas vagas", "Disponível a partir de amanhã", "Horário flexível"],
+        amarelo: ["Cliente confiável", "Bom trabalhador", "Contratada com frequência"],
+        vermelho: ["Não aceito serviço hoje", "Trabalho pausado"]
+      },
+      descontos: [
+        "3 meses: R$ 27,90 (R$ 9,30/mês)",
+        "6 meses: R$ 49,90 (R$ 8,30/mês)"
+      ],
+      destaque: true
+    },
+    {
+      id: "dourado",
+      titulo: "Modo Premium ⭐🏆",
+      preco: "R$ 29,90",
+      periodo: "/mês",
+      descricao: "Para quem quer lotar a agenda.",
+      beneficios: [
+        "Prioridade máxima nas buscas",
+        "Selo 'Profissional Premium'",
+        "Destaque visual avançado (borda dourada + animação)",
+        "Mensagens ilimitadas",
+        "Estatísticas avançadas (visualizações, cliques)",
+        "Notificação antecipada de novos pedidos",
+        "Profissionais aparecem em 'recomendados'"
+      ],
+      selos: {
+        verde: ["Serviço recorrente", "Poucas vagas", "Disponível a partir de amanhã", "Horário flexível"],
+        amarelo: ["Cliente confiável", "Bom trabalhador", "Contratada com frequência", "Profissional pontual", "Atendimento excelente"],
+        vermelho: ["Agenda cheia", "Voltarei em breve"]
+      }
+    }
+  ];
+
   return (
-    <div className="cards-container">
-      {/* CARD BRONZE */}
-      <div className="card card-bronze">
-        <div className="card-header">
-          <div className="card-title">Modo Essencial 🥉</div>
-          <div className="card-price">Grátis (ou R$ 9,90 opcional)</div>
-        </div>
-        <div className="card-body">
-          <p>Para quem está começando ou pega poucos serviços.</p>
-          <ul>
-            <li>Perfil ativo no app</li>
-            <li>Pode receber propostas</li>
-            <li>Mensagens limitadas</li>
-            <li>Aparece nas buscas padrão</li>
-            <li>Selos básicos:</li>
-            <li>🟢 Serviço recorrente</li>
-            <li>🟡 Cliente confiável</li>
-            <li>🔴 Trabalho pausado</li>
-          </ul>
-        </div>
-        <button className="btn-comprar">Comprar</button>
+    <div className="premium-container">
+      <div className="premium-header">
+        <h1>Escolha seu Plano</h1>
+        <p>Destaque-se e conquiste mais oportunidades</p>
       </div>
 
-      {/* CARD PRATA */}
-      <div className="card card-prata">
-        <div className="card-header">
-          <div className="card-title">Modo Pro ⭐</div>
-          <div className="card-price">R$ 15,00/mês</div>
-        </div>
-        <div className="card-body">
-          <p>Para quem quer ser contratado com frequência.</p>
-          <ul>
-            <li>Perfil aparece primeiro</li>
-            <li>Destaque visual no perfil</li>
-            <li>Selo “verificada”</li>
-            <li>Mensagens ilimitadas</li>
-            <li>Prioridade média no algoritmo</li>
-            <li>Pode responder primeiro às propostas</li>
-            <li>Selos disponíveis:</li>
-            <li>🟢 Serviço recorrente, Poucas vagas, Disponível a partir de amanhã, Horário flexível</li>
-            <li>🟡 Cliente confiável, Bom trabalhador, Contratada com frequência</li>
-            <li>🔴 Não aceito serviço hoje, Trabalho pausado</li>
-          </ul>
-          <p>Descontos: 3 meses R$ 27,90 → R$ 9,30/mês, 6 meses R$ 49,90 → R$ 8,30/mês</p>
-        </div>
-        <button className="btn-comprar">Comprar</button>
+      <div className="cards-grid">
+        {planos.map((plano) => (
+          <div key={plano.id} className={`card-wrapper ${plano.destaque ? 'destaque' : ''}`}>
+            {plano.destaque && (
+              <div className="badge-popular">Mais Popular</div>
+            )}
+
+            <div className={`card card-${plano.id}`}>
+              {/* Header */}
+              <div className="card-header">
+                <h2>{plano.titulo}</h2>
+                <div className="preco-container">
+                  <span className="preco">{plano.preco}</span>
+                  {plano.periodo && <span className="periodo">{plano.periodo}</span>}
+                </div>
+                {plano.precoOpcional && (
+                  <span className="preco-opcional">{plano.precoOpcional}</span>
+                )}
+              </div>
+
+              {/* Body */}
+              <div className="card-body">
+                <p className="descricao">{plano.descricao}</p>
+
+                {/* Benefícios */}
+                <div className="secao-beneficios">
+                  <h3>✓ Benefícios</h3>
+                  <ul>
+                    {plano.beneficios.map((beneficio, idx) => (
+                      <li key={idx}>{beneficio}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Selos */}
+                <div className="secao-selos">
+                  <h3>Selos Disponíveis</h3>
+                  {plano.selos.verde.length > 0 && (
+                    <div className="selo-linha">
+                      <span className="selo-dot verde"></span>
+                      <span>{plano.selos.verde.join(", ")}</span>
+                    </div>
+                  )}
+                  {plano.selos.amarelo.length > 0 && (
+                    <div className="selo-linha">
+                      <span className="selo-dot amarelo"></span>
+                      <span>{plano.selos.amarelo.join(", ")}</span>
+                    </div>
+                  )}
+                  {plano.selos.vermelho.length > 0 && (
+                    <div className="selo-linha">
+                      <span className="selo-dot vermelho"></span>
+                      <span>{plano.selos.vermelho.join(", ")}</span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Descontos */}
+                {plano.descontos && (
+                  <div className="secao-descontos">
+                    <h4>💰 Descontos</h4>
+                    {plano.descontos.map((desconto, idx) => (
+                      <p key={idx}>{desconto}</p>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Botão */}
+              <div className="card-footer">
+                <button className="btn-assinar">Assinar Agora</button>
+              </div>
+            </div>
+          </div>
+        ))}
       </div>
 
-      {/* CARD DOURADO */}
-      <div className="card card-dourado">
-        <div className="card-header">
-          <div className="card-title">Modo Premium ⭐🏆</div>
-          <div className="card-price">R$ 29,90/mês</div>
-        </div>
-        <div className="card-body">
-          <p>Para quem quer lotar a agenda.</p>
-          <ul>
-            <li>Prioridade máxima nas buscas</li>
-            <li>Selo “Profissional Premium”</li>
-            <li>Destaque visual avançado (borda dourada + animação)</li>
-            <li>Mensagens ilimitadas</li>
-            <li>Estatísticas avançadas (visualizações, cliques)</li>
-            <li>Notificação antecipada de novos pedidos</li>
-            <li>Profissionais aparecem em “recomendados”</li>
-            <li>Selos exclusivos do Dourado:</li>
-            <li>🟢 Serviço recorrente, Poucas vagas, Disponível a partir de amanhã, Horário flexível</li>
-            <li>🟡 Cliente confiável, Bom trabalhador, Contratada com frequência, Profissional pontual, Atendimento excelente</li>
-            <li>🔴 Agenda cheia, Voltarei em breve</li>
-          </ul>
-        </div>
-        <button className="btn-comprar">Comprar</button>
+      {/* Garantia */}
+      <div className="garantia">
+        <span className="garantia-icone">🔒</span>
+        <span>Cancele quando quiser • Sem fidelidade</span>
       </div>
     </div>
   );
 };
 
-export default CardsPremiunsTrabalho;
+export default CardsPremiumTrabalho;
