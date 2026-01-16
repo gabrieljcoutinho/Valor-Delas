@@ -2,48 +2,41 @@ import { useState } from "react";
 import "../../CSS/Setting/btnPremium.css";
 import "../../CSS/Setting/btnPremiumTrabalhador.css";
 import "../../CSS/Setting/fundoPremiumTrabalhar.css";
+import "../../CSS/Setting/modalPremiuns.css";
 
 const PremiumTrabalhador = () => {
-  const [abertoTrabalhador, setAbertoTrabalhador] = useState(false);
+  // Estado para controlar a abertura da tela cheia
+  const [showTela, setShowTela] = useState(false);
+
+  const abrirTela = () => setShowTela(true);
+  const fecharTela = () => setShowTela(false);
 
   return (
-    <>
-      {/* BOTÃO */}
+    <div>
+      {/* Botão que ativa a tela */}
       <button
         className="premium-btn premium-trabalhador"
+        onClick={abrirTela}
         type="button"
-        onClick={() => setAbertoTrabalhador(true)}
       >
-        Modos Premium Trabalhador ✨
+        Modos Premiuns Trabalhador 🛠️
       </button>
 
-      {/* TELA BRANCA FULLSCREEN */}
-      {abertoTrabalhador && (
-        <div className="premium-trabalhador-fullscreen">
-          <button
-            className="close-btn-trabalhador"
-            onClick={() => setAbertoTrabalhador(false)}
-          >
-            ✖
+      {/* Tela Branca 100% */}
+      {showTela && (
+        <div className="full-screen-white">
+          {/* Botão de Fechar no Canto Superior Direito */}
+          <button className="close-full-screen" onClick={fecharTela}>
+            &times;
           </button>
 
-          <div className="premium-trabalhador-content">
-            <h1>Modo Premium Trabalhador</h1>
-            <p>Ganhe mais visibilidade e prioridade nas contratações.</p>
-
-            <ul>
-              <li>✔ Perfil em destaque</li>
-              <li>✔ Mais propostas</li>
-              <li>✔ Prioridade nas buscas</li>
-            </ul>
-
-            <button className="assinar-btn-trabalhador">
-              Assinar Premium
-            </button>
+          <div className="conteudo-premium">
+            <h1>Premium Trabalhador</h1>
+            <p>Aqui você detalha todas as vantagens para o trabalhador...</p>
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 };
 
