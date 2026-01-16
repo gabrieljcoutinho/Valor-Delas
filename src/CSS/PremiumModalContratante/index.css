@@ -1,4 +1,4 @@
-/* Container que ocupa 100% da tela */
+/* Container Fullscreen (Fundo) */
 .fullscreen-overlay-contratante {
     position: fixed;
     top: 0;
@@ -8,14 +8,13 @@
     background-color: #ffffff;
     /* Fundo branco puro */
     z-index: 10000;
-    /* Valor muito alto para cobrir tudo */
     display: flex;
     justify-content: center;
     align-items: center;
     animation: fadeInContratante 0.3s ease;
 }
 
-/* Botão X no canto superior direito */
+/* Botão de Fechar (X) */
 .close-fullscreen-btn {
     position: absolute;
     top: 20px;
@@ -23,7 +22,6 @@
     background: none;
     border: none;
     font-size: 60px;
-    /* X bem visível */
     font-weight: 300;
     color: #333;
     cursor: pointer;
@@ -34,30 +32,7 @@
 
 .close-fullscreen-btn:hover {
     color: #007bff;
-    /* Muda para azul (cor comum para contratantes) */
     transform: scale(1.1);
-}
-
-/* Estilo do Conteúdo Central */
-.conteudo-contratante {
-    text-align: center;
-    max-width: 600px;
-    padding: 20px;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-.conteudo-contratante h2 {
-    font-size: 2.5rem;
-    color: #1a1a1a;
-    margin-bottom: 15px;
-}
-
-.info-premium-box {
-    margin-top: 30px;
-    background-color: #f9f9f9;
-    padding: 20px;
-    border-radius: 12px;
-    border: 1px solid #eee;
 }
 
 /* Animação de entrada */
@@ -71,15 +46,12 @@
     }
 }
 
-/* Ajuste para telas pequenas (celulares) */
+/* --- Media Queries (Responsividade) --- */
+
 @media (max-width: 600px) {
     .close-fullscreen-btn {
         top: 10px;
         right: 20px;
         font-size: 50px;
-    }
-
-    .conteudo-contratante h2 {
-        font-size: 1.8rem;
     }
 }

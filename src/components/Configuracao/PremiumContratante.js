@@ -42,16 +42,7 @@ const PremiumContratante = () => {
             &times;
           </button>
 
-          <div className="conteudo-contratante">
-            <h2>Tudo sobre o Premium Contratante</h2>
-            <p>Destaque suas vagas e encontre os melhores profissionais rapidamente.</p>
 
-            {/* Espaço para seus futuros cards ou informações */}
-            <div className="info-premium-box">
-              <p>✨ Benefício 1: Suas vagas no topo</p>
-              <p>✨ Benefício 2: Filtros avançados</p>
-            </div>
-          </div>
         </div>
       )}
     </>
