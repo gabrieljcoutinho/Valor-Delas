@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import "../../CSS/Setting/btnPremium.css";
 import "../../CSS/Setting/btnPremiumTrabalhador.css";
-import "../../CSS/PremiumModal/modalPremiumTrabalhador.css";
+import "../../CSS/PremiumModalTrabalhador/index.css";
 
 const PremiumTrabalhador = () => {
   const [showTela, setShowTela] = useState(false);
