@@ -3,6 +3,9 @@ import "../../CSS/Setting/btnPremium.css";
 import "../../CSS/Setting/btnPremiumContratante.css";
 import "../../CSS/OverlayModoPremiumContratante/overlayBtnPremiunsModo.css";
 
+// Importa o componente dos cards
+import CardsPremiunsContrato from "./CardsPremiunsContrato";
+
 const PremiumContratante = () => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -46,6 +49,8 @@ const PremiumContratante = () => {
             &times;
           </button>
 
+          {/* Renderiza os cards dentro do modal */}
+          <CardsPremiunsContrato />
         </div>
       )}
     </>
