@@ -1,0 +1,32 @@
+/* Tela branca fullscreen */
+.fullscreen-overlay-contratante {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #fff;
+    /* tela branca */
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Botão de fechar X */
+.close-fullscreen-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 32px;
+    font-weight: bold;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #333;
+    transition: 0.2s;
+}
+
+.close-fullscreen-btn:hover {
+    color: #000;
+}
