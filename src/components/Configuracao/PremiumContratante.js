@@ -45,10 +45,7 @@ const PremiumContratante = () => {
           >
             &times;
           </button>
-
-
-
-
+          {/* Aqui você pode colocar o conteúdo do modal */}
         </div>
       )}
     </>
