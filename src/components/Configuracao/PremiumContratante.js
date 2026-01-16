@@ -1,14 +1,16 @@
 import React, { useState, useEffect } from "react";
 import "../../CSS/Setting/btnPremium.css";
 import "../../CSS/Setting/btnPremiumContratante.css";
-
+import "../../CSS/OverlayModoPremiumContratante/overlayBtnPremiunsModo.css";
 
 const PremiumContratante = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  // Fecha com a tecla Esc e trava o scroll do fundo
+  // Fecha com Esc e trava o scroll do fundo
   useEffect(() => {
-    const handleEsc = (e) => { if (e.key === "Escape") setIsOpen(false); };
+    const handleEsc = (e) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
 
     if (isOpen) {
       document.body.style.overflow = "hidden";
@@ -25,24 +27,25 @@ const PremiumContratante = () => {
 
   return (
     <>
-      {/* Botão Principal */}
+      {/* Botão principal */}
       <button
         className="premium-btn premium-contratante"
         type="button"
         onClick={() => setIsOpen(true)}
       >
-        Modos Premiuns Contratante ✨
+        Modos Premium Contratante ✨
       </button>
 
-      {/* Tela Branca (Modal Fullscreen) */}
+      {/* Modal fullscreen */}
       {isOpen && (
         <div className="fullscreen-overlay-contratante">
-          {/* Botão de fechar no canto superior direito */}
-          <button className="close-fullscreen-btn" onClick={() => setIsOpen(false)}>
+          <button
+            className="close-fullscreen-btn"
+            onClick={() => setIsOpen(false)}
+          >
             &times;
           </button>
-
-
+          {/* Aqui você pode colocar o conteúdo do modal */}
         </div>
       )}
     </>
