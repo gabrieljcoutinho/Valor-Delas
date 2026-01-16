@@ -1,7 +1,7 @@
 import { useState } from "react";
 import "../../CSS/Setting/btnPremium.css";
 import "../../CSS/Setting/btnPremiumTrabalhador.css";
-import "../../CSS/Setting/modalPremiuns.css";
+
 
 const PremiumTrabalhador = () => {
   // Estado para controlar a abertura da tela cheia
