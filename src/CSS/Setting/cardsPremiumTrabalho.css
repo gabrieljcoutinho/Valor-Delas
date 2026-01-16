@@ -1,4 +1,4 @@
-/* Base & Layout */
+/* RESET & BASE */
 * {
     margin: 0;
     padding: 0;
@@ -8,44 +8,33 @@
 .premium-container {
     min-height: 100vh;
     background: linear-gradient(135deg, #f5f7fa, #e9ecef);
-    padding: 1.5rem 1rem 7rem;
+    padding: 1rem 0.5rem 7rem;
+    /* Reduzi padding lateral para ganhar espaço */
     width: 100%;
 }
 
-.premium-header {
-    text-align: center;
-    margin-bottom: 2rem;
-}
-
-.premium-header h1 {
-    font-size: 1.8rem;
-    color: #2d3748;
-    margin: 0 0 0.5rem;
-}
-
-.premium-header p {
-    color: #718096;
-}
-
-/* Grid */
+/* GRID MOBILE - FORÇANDO 100% */
 .cards-grid {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    max-width: 400px;
+    width: 100%;
+    /* Ocupa tudo */
+    max-width: 100%;
+    /* Remove trava de 400px no mobile */
     margin: 0 auto;
 }
 
 .card-wrapper {
-    position: relative;
     width: 100%;
+    position: relative;
 }
 
 .card-wrapper.destaque {
     order: -1;
 }
 
-/* Card Style */
+/* CARD BASE */
 .card {
     background: #fff;
     border-radius: 1.25rem;
@@ -53,8 +42,11 @@
     box-shadow: 0 8px 20px #0000001a;
     display: flex;
     flex-direction: column;
+    width: 100%;
+    /* Garante que o card preencha o wrapper */
 }
 
+/* HEADER & PREÇOS */
 .card-header {
     padding: 1.5rem;
     color: #fff;
@@ -87,13 +79,12 @@
 }
 
 .periodo,
-.preco-opcional,
-.secao-selos,
-.garantia {
-    font-size: 0.75rem;
+.preco-opcional {
+    font-size: 0.8rem;
+    opacity: 0.9;
 }
 
-/* Cores e Botões */
+/* CORES (Agrupadas para economizar código) */
 .card-bronze .card-header,
 .card-bronze .btn-assinar {
     background: linear-gradient(135deg, #92400e, #b45309);
@@ -114,22 +105,7 @@
     color: #1f2937;
 }
 
-.btn-assinar {
-    width: 100%;
-    padding: 0.85rem;
-    border: none;
-    border-radius: 0.75rem;
-    font-weight: 700;
-    cursor: pointer;
-    color: #fff;
-    box-shadow: 0 4px 12px #00000026;
-}
-
-.btn-assinar:active {
-    transform: scale(0.98);
-}
-
-/* Conteúdo Interno */
+/* CORPO */
 .card-body {
     padding: 1.25rem;
     flex-grow: 1;
@@ -158,40 +134,33 @@
     color: #374151;
     display: flex;
     gap: 0.4rem;
+    align-items: flex-start;
 }
 
 .secao-beneficios li::before {
-    content: "•";
+    content: "✓";
     color: #10b981;
     font-weight: bold;
+    margin-right: 4px;
 }
 
-.badge-popular {
-    position: absolute;
-    top: -0.6rem;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #3b82f6;
-    color: #fff;
-    padding: 0.4rem 1rem;
-    border-radius: 50px;
-    font-weight: 600;
-    z-index: 10;
+/* SELOS & DESCONTOS */
+.secao-selos {
     font-size: 0.75rem;
 }
 
 .selo-linha {
     display: flex;
-    gap: 0.4rem;
+    gap: 0.5rem;
     margin-bottom: 0.4rem;
+    align-items: center;
     color: #4b5563;
 }
 
 .selo-dot {
-    width: 0.6rem;
-    height: 0.6rem;
+    width: 0.65rem;
+    height: 0.65rem;
     border-radius: 50%;
-    margin-top: 0.25rem;
     flex-shrink: 0;
 }
 
@@ -210,41 +179,48 @@
 .secao-descontos {
     background: #eff6ff;
     border-radius: 0.5rem;
-    padding: 0.6rem;
+    padding: 0.75rem;
     color: #1e40af;
+    position: relative;
+}
+
+.secao-descontos h4 {
+    font-size: 0.75rem;
+    margin-bottom: 0.25rem;
+}
+
+.secao-descontos p {
     font-size: 0.7rem;
 }
 
+/* BOTÃO & FOOTER */
 .card-footer {
     padding: 0 1.25rem 1.25rem;
 }
 
-.garantia {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    background: #fff;
-    padding: 0.75rem 1.25rem;
-    border-radius: 50px;
-    box-shadow: 0 4px 12px #0000001a;
-    margin: 2rem auto 0;
-    color: #374151;
-    max-width: 90%;
+.btn-assinar {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: #fff;
+    box-shadow: 0 4px 12px #00000026;
 }
 
-/* Desktop */
+/* DESKTOP (PC) */
 @media (min-width: 1024px) {
     .cards-grid {
         flex-direction: row;
         justify-content: center;
-        gap: 2rem;
-        max-width: 1200px;
+        max-width: 1100px;
+        padding: 0 1rem;
     }
 
     .card-wrapper {
         flex: 1;
-        max-width: 300px;
+        max-width: 320px;
         order: 0;
     }
 }
