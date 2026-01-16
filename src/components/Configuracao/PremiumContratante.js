@@ -19,7 +19,7 @@ const PremiumContratante = () => {
       document.body.style.overflow = "auto";
     }
 
-    return () => {
+    return () => {''
       document.body.style.overflow = "auto";
       window.removeEventListener("keydown", handleEsc);
     };
