@@ -7,8 +7,8 @@ const CardsPremiumTrabalho = () => {
     {
       id: "bronze",
       titulo: "Modo Essencial 🥉",
-      preco: "Grátis",
-      precoOpcional: "(ou R$ 9,90 opcional)",
+      preco: "R$: 9, 90",
+         periodo: "/mês",
       descricao: "Para quem está começando ou pega poucos serviços.",
       beneficios: [
         "Perfil ativo no app",
