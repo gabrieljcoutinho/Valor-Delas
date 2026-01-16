@@ -1,0 +1,125 @@
+.cards-container {
+    display: flex;
+    flex-direction: column;
+    /* cards um embaixo do outro */
+    gap: 20px;
+    /* espaço entre os cards */
+    width: 350px;
+    /* largura maior para visual premium */
+    margin: 0 auto;
+    /* centraliza horizontalmente */
+    padding: 20px 0;
+    padding-bottom: 7rem;
+}
+
+/* Estilo base do card */
+.card {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    /* para o overlay e borda arredondada */
+    color: white;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+
+
+    padding-bottom: 5em;
+}
+
+.card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+/* Overlay semi-transparente para melhor contraste do texto */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    /* escurece a imagem */
+    z-index: 0;
+}
+
+/* Conteúdo do card */
+.card-title,
+.card small,
+.card .btn-comprar {
+    position: relative;
+    /* para ficar acima do overlay */
+    z-index: 1;
+}
+
+/* Card Bronze */
+.card-bronze {
+    background-image: url('../../imgs/bronze.jpg');
+    background-color: #cd7f32;
+    /* fallback */
+}
+
+/* Card Prata */
+.card-prata {
+    background-image: url('../../imgs/prata.jpg');
+    background-color: #c0c0c0;
+}
+
+/* Card Dourado */
+.card-dourado {
+    background-image: url('../../imgs/dourado.jpg');
+    background-color: #ffd700;
+}
+
+/* Título do card */
+.card-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Descrição pequena */
+.card small {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Botão de compra */
+.btn-comprar {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+    font-size: 1rem;
+}
+
+/* Efeito hover do botão */
+.btn-comprar:hover {
+    transform: scale(1.1);
+    filter: brightness(1.1);
+}
+
+/* Ajustes individuais de botão com gradiente */
+.card-bronze .btn-comprar {
+    background: linear-gradient(45deg, #b87333, #cd7f32);
+    color: white;
+}
+
+.card-prata .btn-comprar {
+    background: linear-gradient(45deg, #a9a9a9, #d3d3d3);
+    color: black;
+}
+
+.card-dourado .btn-comprar {
+    background: linear-gradient(45deg, #ffcc00, #ffd700);
+    color: black;
+}
+
+
+
