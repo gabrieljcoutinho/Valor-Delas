@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import "../../CSS/Setting/btnPremium.css";
 import "../../CSS/Setting/btnPremiumTrabalhador.css";
-
+import "../../CSS/OverlayModoPremiumTrabalhador/overlayFullScreen.css";
 
 const PremiumTrabalhador = () => {
   const [showTela, setShowTela] = useState(false);
@@ -24,13 +24,12 @@ const PremiumTrabalhador = () => {
         onClick={() => setShowTela(true)}
         type="button"
       >
-        Modos Premiuns Trabalhador 🛠️
+        Modo Premium Trabalhador 🛠️
       </button>
 
       {/* Tela Branca Sobre Tudo */}
       {showTela && (
         <div className="full-screen-white-overlay">
-
           {/* Botão de Fechar no Canto Superior Direito */}
           <button
             className="close-full-screen-btn"
@@ -44,6 +43,8 @@ const PremiumTrabalhador = () => {
           <div className="conteudo-premium-central">
 
           </div>
+
+
 
         </div>
       )}
