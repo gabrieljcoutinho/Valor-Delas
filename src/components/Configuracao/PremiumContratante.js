@@ -3,7 +3,6 @@ import "../../CSS/Setting/btnPremium.css";
 import "../../CSS/Setting/btnPremiumContratante.css";
 import "../../CSS/OverlayModoPremiumContratante/overlayBtnPremiunsModo.css";
 
-
 const PremiumContratante = () => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -46,9 +45,7 @@ const PremiumContratante = () => {
           >
             &times;
           </button>
-
-
-
+          {/* Aqui você pode colocar o conteúdo do modal */}
         </div>
       )}
     </>
