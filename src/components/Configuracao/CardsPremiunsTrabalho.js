@@ -7,7 +7,7 @@ const CardsPremiumTrabalho = () => {
     {
       id: "bronze",
       titulo: "Modo Essencial 🥉",
-      preco: "R$: 9, 90",
+      preco: "R$: 10,00",
          periodo: "/mês",
       descricao: "Para quem está começando ou pega poucos serviços.",
       beneficios: [
@@ -50,7 +50,7 @@ const CardsPremiumTrabalho = () => {
     {
       id: "dourado",
       titulo: "Modo Premium ⭐🏆",
-      preco: "R$ 29,90",
+      preco: "R$ 32,00",
       periodo: "/mês",
       descricao: "Para quem quer lotar a agenda.",
       beneficios: [
