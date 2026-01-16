@@ -73,7 +73,7 @@ const CardsPremiumTrabalho = () => {
   return (
     <div className="premium-container">
       <div className="premium-header">
-        <h1>Escolha seu Plano</h1>
+        <h1 className="h1Principal">Escolha seu Plano</h1>
         <p>Destaque-se e conquiste mais oportunidades</p>
       </div>
 
