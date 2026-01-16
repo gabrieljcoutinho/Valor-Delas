@@ -1,174 +1,192 @@
-:root {
-    --bronze: #cd7f32;
-    --prata: #9ca3af;
-    --dourado: #fbbf24;
-    --bg-card: rgba(255, 255, 255, 0.08);
+/* Reset para garantir o fundo 100% */
+* {
+    margin: 0;
+    padding: 0;
+
 }
 
 .premium-container {
-    padding: 40px 20px;
-    font-family: 'Inter', sans-serif;
-    text-align: center;
-    background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
-    color: white;
+    width: 100%;
     min-height: 100vh;
+    /* Ocupa a altura toda */
+    padding: 60px 20px;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    background-color: #0a0a0a;
+    /* Fundo sólido escuro */
+    background-image:
+        radial-gradient(circle at top right, #1a1a1a, transparent),
+        radial-gradient(circle at bottom left, #1a1a1a, transparent);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.premium-header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 10px;
-    background: linear-gradient(to right, #fff, #9ca3af);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+.premium-header {
+    margin-bottom: 40px;
+    text-align: center;
 }
 
 .cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 25px;
-    max-width: 1100px;
-    margin: 50px auto;
-    align-items: start;
+    gap: 30px;
+    max-width: 1200px;
+    width: 100%;
 }
 
-/* Estrutura do Card */
+/* Base do Card */
 .card-wrapper {
     position: relative;
-    transition: transform 0.3s ease;
-}
-
-.card-wrapper:hover {
-    transform: translateY(-10px);
+    height: 100%;
 }
 
 .card {
-    background: var(--bg-card);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 20px;
-    padding: 30px;
+    background: #161616;
+    border: 1px solid #333;
+    border-radius: 24px;
+    padding: 32px;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    height: 100%;
-    position: relative;
-    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-/* Estilo Destaque (Prata/Pro) */
-.card-wrapper.destaque .card {
-    border: 2px solid var(--prata);
-    box-shadow: 0 0 20px rgba(156, 163, 175, 0.2);
+.card:hover {
+    transform: translateY(-10px);
+    background: #1c1c1c;
 }
 
-/* Estilo Premium (Dourado) com Animação */
+/* --- FIX DA BORDA DOURADA (MODO PREMIUM) --- */
 .card-dourado {
-    border: 2px solid var(--dourado) !important;
-    box-shadow: 0 0 30px rgba(251, 191, 36, 0.15);
+    border: 2px solid transparent !important;
+    background-image: linear-gradient(#161616, #161616),
+        linear-gradient(135deg, #fbbf24, #ffed4a, #b45309);
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.2);
+    animation: glow-pulse 3s infinite alternate;
 }
 
-.card-dourado::before {
-    content: "";
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: conic-gradient(transparent, transparent, var(--dourado), transparent);
-    animation: rotate 4s linear infinite;
-    z-index: -1;
+@keyframes glow-pulse {
+    from {
+        box-shadow: 0 0 15px rgba(251, 191, 36, 0.2);
+    }
+
+    to {
+        box-shadow: 0 0 30px rgba(251, 191, 36, 0.4);
+    }
 }
 
+/* Destaque Prata */
+.card-prata {
+    border: 1px solid #9ca3af;
+}
 
-/* Internos */
-.preco-container {
-    margin: 15px 0;
+/* Títulos e Preços */
+.card-header h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
 }
 
 .preco {
-    font-size: 2rem;
-    font-weight: bold;
+    font-size: 2.2rem;
+    font-weight: 800;
+    display: block;
+}
+
+.preco-opcional {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+/* Lista de Benefícios */
+.secao-beneficios {
+    margin: 25px 0;
+    flex-grow: 1;
+    /* Faz o botão ficar sempre no pé */
+}
+
+.secao-beneficios h3 {
+    font-size: 1rem;
+    color: #aaa;
+    margin-bottom: 15px;
 }
 
 .secao-beneficios ul {
     list-style: none;
-    padding: 0;
-    text-align: left;
-    margin: 20px 0;
 }
 
 .secao-beneficios li {
-    margin-bottom: 12px;
-    font-size: 0.9rem;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: #ddd;
     display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.secao-beneficios li::before {
-    content: "✦";
-    color: var(--dourado);
+    align-items: flex-start;
+    gap: 10px;
 }
 
 /* Selos */
+.secao-selos {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
 .selo-linha {
     display: flex;
     align-items: center;
-    gap: 10px;
-    background: rgba(0, 0, 0, 0.2);
-    padding: 8px 12px;
-    border-radius: 10px;
-    margin-bottom: 5px;
+    gap: 8px;
     font-size: 0.8rem;
+    margin-top: 5px;
 }
 
 .selo-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
+    flex-shrink: 0;
 }
 
 .verde {
     background: #22c55e;
-    box-shadow: 0 0 8px #22c55e;
 }
 
 .amarelo {
     background: #eab308;
-    box-shadow: 0 0 8px #eab308;
 }
 
 .vermelho {
     background: #ef4444;
-    box-shadow: 0 0 8px #ef4444;
 }
 
-/* Botão */
+/* Botões */
 .btn-assinar {
     width: 100%;
-    padding: 15px;
-    border-radius: 12px;
+    padding: 16px;
+    border-radius: 14px;
     border: none;
     font-weight: bold;
+    font-size: 1rem;
     cursor: pointer;
+    transition: 0.2s;
     background: white;
     color: black;
-    transition: 0.3s;
+}
+
+.btn-assinar:hover {
+    filter: brightness(0.9);
+    transform: scale(1.02);
 }
 
 .card-dourado .btn-assinar {
-    background: var(--dourado);
-    color: #000;
+    background: #fbbf24;
 }
 
-.badge-popular {
-    position: absolute;
-    top: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--prata);
-    padding: 5px 15px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: bold;
-    z-index: 10;
+/* Garantia */
+.garantia {
+    margin-top: 40px;
+    color: #666;
+    font-size: 0.9rem;
 }
