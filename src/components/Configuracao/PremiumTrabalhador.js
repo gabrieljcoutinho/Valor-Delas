@@ -16,7 +16,7 @@ const PremiumTrabalhador = () => {
         type="button"
         onClick={togglePlan}
       >
-        Modo Premium Trabalhador ✨
+        Modos Premiuns Trabalhador ✨
       </button>
 
 
