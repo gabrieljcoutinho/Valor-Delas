@@ -98,6 +98,7 @@ Selos EXCLUSIVOS do Dourado:
 🔴 Voltarei em breve
 
 /------------------------------------------------------------------------------------------------------------------------------------/
+TRABALHAR
 
 🥉 PLANO BRONZE – Visibilidade Básica
 
