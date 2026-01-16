@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import "../../CSS/Setting/btnPremium.css";
 import "../../CSS/Setting/btnPremiumContratante.css";
 import "../../CSS/OverlayModoPremiumContratante/overlayBtnPremiunsModo.css";
-import "../../CSS/OverlayModoPremiumContratante/modosPremiunsDivs.css";
+
 
 const PremiumContratante = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -46,23 +46,6 @@ const PremiumContratante = () => {
           >
             &times;
           </button>
-
-
-          <div className="flexboxModosPremiuns">
-
-            <div className="div1">
-sadfas
-            </div>
-
-                        <div className="div2">
-sadfas
-            </div>
-
-                        <div className="div2">
-sadfas
-            </div>
-
-          </div>
 
 
 
