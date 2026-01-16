@@ -42,13 +42,7 @@ const PremiumTrabalhador = () => {
 
           {/* Conteúdo Centralizado */}
           <div className="conteudo-premium-central">
-            <h1>Premium Trabalhador</h1>
-            <p>Aqui você detalha todas as vantagens para o trabalhador...</p>
-            <div className="placeholder-cards">
-              {/* Exemplo de conteúdo extra */}
-              <div className="card-exemplo">Plano Mensal</div>
-              <div className="card-exemplo">Plano Anual</div>
-            </div>
+
           </div>
 
         </div>
