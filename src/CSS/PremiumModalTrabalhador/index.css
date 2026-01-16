@@ -1,34 +1,27 @@
-/* Overlay que cobre toda a janela do navegador */
+/* Overlay (Fundo Branco Fullscreen) */
 .full-screen-white-overlay {
     position: fixed;
-    /* Fixado na tela */
     top: 0;
     left: 0;
     width: 100vw;
-    /* 100% da largura da janela */
     height: 100vh;
-    /* 100% da altura da janela */
     background-color: #ffffff;
     z-index: 99999;
-    /* Valor altíssimo para cobrir menus e outros elementos */
+    /* Mantém acima de tudo */
     display: flex;
     justify-content: center;
     align-items: center;
     animation: fadeIn 0.3s ease-in-out;
-    /* Suavidade ao abrir */
 }
 
-/* Botão de Fechar (X) no Canto Superior Direito */
+/* Botão de Fechar (X) */
 .close-full-screen-btn {
     position: absolute;
     top: 20px;
-    /* Espaço do topo */
     right: 40px;
-    /* Espaço da direita */
     background: none;
     border: none;
     font-size: 60px;
-    /* Tamanho grande para o X */
     font-weight: 300;
     color: #333;
     cursor: pointer;
@@ -36,30 +29,14 @@
     padding: 10px;
     transition: color 0.2s, transform 0.2s;
     z-index: 100000;
-    /* Garante que o X esteja acima do fundo branco */
 }
 
 .close-full-screen-btn:hover {
     color: #ff0000;
-    /* Fica vermelho ao passar o mouse */
     transform: scale(1.1);
 }
 
-/* Estilização do Conteúdo Central */
-.conteudo-premium-central {
-    text-align: center;
-    max-width: 800px;
-    padding: 20px;
-    font-family: sans-serif;
-}
-
-.conteudo-premium-central h1 {
-    font-size: 2.5rem;
-    margin-bottom: 20px;
-    color: #222;
-}
-
-/* Animação simples para aparecer suave */
+/* Animação de Entrada */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -70,7 +47,8 @@
     }
 }
 
-/* Responsividade para o X em celulares */
+/* --- Media Queries (Responsividade) --- */
+
 @media (max-width: 600px) {
     .close-full-screen-btn {
         top: 10px;
