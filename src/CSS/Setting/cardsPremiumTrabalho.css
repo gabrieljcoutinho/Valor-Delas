@@ -1,0 +1,174 @@
+:root {
+    --bronze: #cd7f32;
+    --prata: #9ca3af;
+    --dourado: #fbbf24;
+    --bg-card: rgba(255, 255, 255, 0.08);
+}
+
+.premium-container {
+    padding: 40px 20px;
+    font-family: 'Inter', sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+    color: white;
+    min-height: 100vh;
+}
+
+.premium-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #fff, #9ca3af);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 50px auto;
+    align-items: start;
+}
+
+/* Estrutura do Card */
+.card-wrapper {
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.card-wrapper:hover {
+    transform: translateY(-10px);
+}
+
+.card {
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Estilo Destaque (Prata/Pro) */
+.card-wrapper.destaque .card {
+    border: 2px solid var(--prata);
+    box-shadow: 0 0 20px rgba(156, 163, 175, 0.2);
+}
+
+/* Estilo Premium (Dourado) com Animação */
+.card-dourado {
+    border: 2px solid var(--dourado) !important;
+    box-shadow: 0 0 30px rgba(251, 191, 36, 0.15);
+}
+
+.card-dourado::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(transparent, transparent, var(--dourado), transparent);
+    animation: rotate 4s linear infinite;
+    z-index: -1;
+}
+
+
+/* Internos */
+.preco-container {
+    margin: 15px 0;
+}
+
+.preco {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.secao-beneficios ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin: 20px 0;
+}
+
+.secao-beneficios li {
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.secao-beneficios li::before {
+    content: "✦";
+    color: var(--dourado);
+}
+
+/* Selos */
+.selo-linha {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin-bottom: 5px;
+    font-size: 0.8rem;
+}
+
+.selo-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.verde {
+    background: #22c55e;
+    box-shadow: 0 0 8px #22c55e;
+}
+
+.amarelo {
+    background: #eab308;
+    box-shadow: 0 0 8px #eab308;
+}
+
+.vermelho {
+    background: #ef4444;
+    box-shadow: 0 0 8px #ef4444;
+}
+
+/* Botão */
+.btn-assinar {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    background: white;
+    color: black;
+    transition: 0.3s;
+}
+
+.card-dourado .btn-assinar {
+    background: var(--dourado);
+    color: #000;
+}
+
+.badge-popular {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--prata);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    z-index: 10;
+}
