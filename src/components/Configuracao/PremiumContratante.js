@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import "../../CSS/Setting/btnPremium.css";
 import "../../CSS/Setting/btnPremiumContratante.css";
-import "../../CSS/PremiumModalContratante/index.css"
+
 
 const PremiumContratante = () => {
   const [isOpen, setIsOpen] = useState(false);
