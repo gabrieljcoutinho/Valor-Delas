@@ -66,7 +66,7 @@ const ProfissionaisDisponiveis = ({
               onChange={(e) => setTempDist(e.target.value)}
               className="slider"
             />
-            <span>{tempDist} km</span>
+            <span className="spanKM">{tempDist} km</span>
             <div className="modal-buttons">
               <button onClick={fecharModal} className="btn-cancel">Cancelar</button>
               <button onClick={confirmarDistancia} className="btn-confirm">Confirmar</button>
