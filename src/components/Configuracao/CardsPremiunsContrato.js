@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-// Importações de CSS mantidas conforme sua estrutura
+// Importações de CSS mantidas
 import "../../CSS/Setting/cardsPremiunsContrato.css";
 import "../../CSS/CardsContrato/variables.css";
 import "../../CSS/CardsContrato/reset.css";
@@ -50,18 +50,10 @@ const planos = [
 
 const CardsPremiunsContrato = () => {
   const [planoAssinado, setPlanoAssinado] = useState(null);
-  const [status, setStatus] = useState("idle"); // 'idle', 'loading', 'success'
 
   const handleAssinar = (id) => {
-    if (planoAssinado === id) return;
-
-    setStatus("loading");
+    // Clique imediato
     setPlanoAssinado(id);
-
-    // Simula processamento de 800ms antes de mostrar o sucesso
-    setTimeout(() => {
-      setStatus("success");
-    }, 800);
   };
 
   return (
@@ -73,18 +65,16 @@ const CardsPremiunsContrato = () => {
 
       <div className="cards-grid">
         {planos.map((plano) => {
-          const isSelected = planoAssinado === plano.id;
-          const isSuccess = isSelected && status === "success";
-          const isLoading = isSelected && status === "loading";
+          const isAssinado = planoAssinado === plano.id;
 
           return (
             <div key={plano.id} className={`card-wrapper ${plano.destaque ? "destaque" : ""}`}>
               {plano.destaque && <div className="badge-popular">Mais Vendido</div>}
 
-              <div className={`card card-${plano.id} ${isSuccess ? "card-assinando-efeito" : ""}`}>
+              <div className={`card card-${plano.id} ${isAssinado ? "card-ativo-flash" : ""}`}>
                 <div className="card-header">
                   <h2>{plano.titulo}</h2>
-                  <small>{plano.subtitulo}</small>
+                  <small className="sub-plano">{plano.subtitulo}</small>
                   <div className="preco-container">
                     <span className="preco">{plano.preco}</span>
                     <span className="periodo">{plano.periodo}</span>
@@ -102,7 +92,7 @@ const CardsPremiunsContrato = () => {
                   </div>
 
                   <div className="secao-selos">
-                    <h3>Selos Inclusos</h3>
+                    <h3>Selos Disponíveis</h3>
                     {Object.entries(plano.selos).map(([cor, lista]) => (
                       lista.length > 0 && (
                         <div key={cor} className="selo-linha">
@@ -116,17 +106,11 @@ const CardsPremiunsContrato = () => {
 
                 <div className="card-footer">
                   <button
-                    className={`btn-assinar ${isSuccess ? "btn-sucesso" : ""} ${isLoading ? "btn-carregando" : ""}`}
+                    className={`btn-assinar ${isAssinado ? "btn-sucesso" : ""}`}
                     onClick={() => handleAssinar(plano.id)}
-                    disabled={status === "loading" || (status === "success" && isSelected)}
+                    disabled={isAssinado}
                   >
-                    {isSuccess ? (
-                      <span className="fade-in">✓ PLANO ATIVO</span>
-                    ) : isLoading ? (
-                      <span className="spinner"></span>
-                    ) : (
-                      "Assinar Agora"
-                    )}
+                    {isAssinado ? "✓ ASSINADO" : "Assinar Agora"}
                   </button>
                 </div>
               </div>
