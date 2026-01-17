@@ -36,7 +36,8 @@ const Chat = () => {
   const [profiles, setProfiles] = useState([
     { id: "1", name: "Alice", status: "Online", messages: [] },
     { id: "2", name: "Bob", status: "Offline", messages: [] },
-    { id: "3", name: "Carol", status: "Online", messages: [] }
+    { id: "3", name: "Carol", status: "Online", messages: [] },
+    { id: "4", name: "Joao", status: "Offline", messages: [] }
   ]);
 
   const [searchTerm, setSearchTerm] = useState("");
