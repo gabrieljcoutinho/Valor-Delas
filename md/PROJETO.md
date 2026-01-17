@@ -54,29 +54,16 @@ Também haverá uma configuração para alterar o fundo do chat, sem funcionalid
 
 Configurações gerais
 Nesta seção, ambos os tipos de usuários podem:
-
 Inserir uma foto de perfil ou escolher um arquivo
-
 Editar o nome do usuário
-
 Há também um botão para adicionar informações do usuário, que ao ser clicado permite inserir:
-
 Nome
-
 Idade
-
 Telefone
-
 Preço do serviço oferecido ou solicitado
-
 Estado e cidade/UF
-
 Ao salvar essas informações, elas aparecem na seção de visualização.
-
 Outros botões disponíveis:
-
 Deslogar, que redireciona para a tela de login
-
 Modo Premium, que possui três planos (bronze, prata e outro).
-
 Cada plano possui um botão de assinatura, que no momento apenas altera o texto indicando que o usuário está assinando e adiciona uma animação de luz na div correspondente.
