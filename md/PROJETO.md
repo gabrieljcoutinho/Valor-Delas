@@ -47,12 +47,10 @@ Configurações
 Chat
 A seção de chat ainda está estática, mas a ideia é permitir a comunicação entre usuários.
 Dentro da conversa, será possível:
-
 Enviar mensagens de texto
-
 Enviar fotos e arquivos
-
 Também haverá uma configuração para alterar o fundo do chat, sem funcionalidades avançadas por enquanto, mas suficiente para diferenciar a experiência entre quem quer contratar e quem quer trabalhar.
+
 
 Configurações gerais
 Nesta seção, ambos os tipos de usuários podem:
