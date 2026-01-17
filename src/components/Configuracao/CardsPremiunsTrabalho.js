@@ -13,8 +13,8 @@ const CardsPremiumTrabalho = () => {
       descricao: "Para quem está começando ou pega poucos serviços.",
       beneficios: [
         "Perfil ativo no app",
-        "Pode receber propostas",
-        "Mensagens limitadas",
+        "Mensagens limitadas (10/dia)",
+        "Fotos e arquivos bloqueados",
         "Aparece nas buscas padrão"
       ],
       selos: {
@@ -33,7 +33,8 @@ const CardsPremiumTrabalho = () => {
         "Perfil aparece primeiro",
         "Destaque visual no perfil",
         "Selo 'verificada'",
-        "Mensagens ilimitadas",
+        "Mensagens limitadas (20/dia)",
+                "Fotos e arquivos desbloqueados",
         "Prioridade média no algoritmo",
         "Pode responder primeiro às propostas"
       ],
@@ -42,7 +43,7 @@ const CardsPremiumTrabalho = () => {
         amarelo: ["Cliente confiável", "Bom trabalhador", "Contratada com frequência"],
         vermelho: ["Não aceito serviço hoje", "Trabalho pausado"]
       },
- 
+
       destaque: true
     },
     {
@@ -56,8 +57,6 @@ const CardsPremiumTrabalho = () => {
         "Selo 'Profissional Premium'",
         "Destaque visual avançado (borda dourada + animação)",
         "Mensagens ilimitadas",
-        "Estatísticas avançadas (visualizações, cliques)",
-        "Notificação antecipada de novos pedidos",
         "Profissionais aparecem em 'recomendados'"
       ],
       selos: {
