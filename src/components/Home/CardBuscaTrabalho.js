@@ -1,6 +1,6 @@
-// src/components/CardBuscaTrabalho.jsx
-import React from "react";
+import React, { useState } from "react";
 import LocalizacaoInput from "./LocalizacaoInput";
+import "../../CSS/Contratar/cardBusca.css";
 
 const CardBuscaTrabalho = ({
   cidade,
@@ -11,6 +11,8 @@ const CardBuscaTrabalho = ({
   setDistancia,
   onBuscar
 }) => {
+  const [modalDistancia, setModalDistancia] = useState(false);
+
   return (
     <div className="card-busca">
       <h2>Encontre uma Oportunidade de Trabalho</h2>
@@ -32,12 +34,61 @@ const CardBuscaTrabalho = ({
           )}
         </div>
 
-
+        {/* Input de distância que abre modal */}
+        <div className="field-range">
+          <input
+            type="text"
+            readOnly
+            value={distancia ? `${distancia} km` : ""}
+            placeholder="Km Max"
+            onClick={() => setModalDistancia(true)}
+            className="input-distancia"
+          />
+        </div>
 
         <button className="btn-buscar" onClick={onBuscar}>
-          <i className="ri-search-line"></i>
+          <i className="ri-search-line"></i> Buscar
         </button>
       </div>
+
+      {/* MODAL MODERNO DE DISTÂNCIA */}
+      {modalDistancia && (
+        <div className="modal-overlay" onClick={() => setModalDistancia(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button
+              className="modal-close"
+              onClick={() => setModalDistancia(false)}
+            >
+              ✕
+            </button>
+            <h3>Escolha a distância máxima</h3>
+
+            <div className="circular-slider">
+              <input
+                type="range"
+                min="0"
+                max="50"
+                value={distancia}
+                onChange={(e) => setDistancia(parseInt(e.target.value))}
+                className="slider-distancia"
+              />
+              <div
+                className="slider-circle-value"
+                style={{ left: `calc(${(distancia / 50) * 100}% - 20px)` }}
+              >
+                {distancia} km
+              </div>
+            </div>
+
+            <button
+              className="confirm-btn"
+              onClick={() => setModalDistancia(false)}
+            >
+              Confirmar
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
