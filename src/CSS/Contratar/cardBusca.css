@@ -133,3 +133,23 @@
         width: 100%;
     }
 }
+
+
+
+.field-range {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 150px;
+}
+
+.input-distancia {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.slider-distancia {
+    width: 100%;
+}
