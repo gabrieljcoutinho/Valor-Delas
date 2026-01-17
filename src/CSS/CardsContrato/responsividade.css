@@ -19,3 +19,19 @@
         padding: 30px 20px;
     }
 }
+
+
+@media (max-width: 768px) {
+    .premium-container {
+        overflow-y: auto;
+        max-height: 100vh;
+        /* evita corte */
+        padding-bottom: 20px;
+        /* espaço para footer */
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
