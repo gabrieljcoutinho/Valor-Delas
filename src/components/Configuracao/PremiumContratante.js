@@ -8,6 +8,7 @@ import CardsPremiunsContrato from "./CardsPremiunsContrato";
 
 const PremiumContratante = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [animate, setAnimate] = useState(false); // Estado para animação
 
   // Fecha com Esc e trava o scroll do fundo
   useEffect(() => {
@@ -17,9 +18,11 @@ const PremiumContratante = () => {
 
     if (isOpen) {
       document.body.style.overflow = "hidden";
+      setAnimate(true); // dispara a animação
       window.addEventListener("keydown", handleEsc);
     } else {
       document.body.style.overflow = "auto";
+      setAnimate(false);
     }
 
     return () => {
@@ -39,9 +42,11 @@ const PremiumContratante = () => {
         Modos Premium Contratante ✨
       </button>
 
-      {/* Modal fullscreen */}
+      {/* Modal fullscreen com animação */}
       {isOpen && (
-        <div className="fullscreen-overlay-contratante">
+        <div
+          className={`fullscreen-overlay-contratante ${animate ? "fade-in" : ""}`}
+        >
           <button
             className="close-fullscreen-btn"
             onClick={() => setIsOpen(false)}
