@@ -15,4 +15,5 @@
 
 .imgFlor {
     width: 100px;
+    transform: scaleX(-1);
 }
