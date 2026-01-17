@@ -1,6 +1,5 @@
 // CardsPremiumTrabalho.jsx
 import React from "react";
-// import "../../CSS/Setting/cardsPremiumTrabalho.css";
 
 
 
