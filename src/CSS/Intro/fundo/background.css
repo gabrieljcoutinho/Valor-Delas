@@ -13,4 +13,6 @@
     transition: filter 0.6s ease, transform 0.6s ease;
 }
 
-.imgFlor {}
+.imgFlor {
+    width: 100px;
+}
