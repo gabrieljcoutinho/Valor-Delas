@@ -36,7 +36,7 @@ const CardsPremiunsContrato = () => {
     },
     {
       id: "prata",
-      titulo: "Plano Prata 🥈 – Profissional ⭐ (Mais vendido)",
+      titulo: "Plano Prata 🥈 – Profissional ⭐",
       preco: "R$ 20,00",
       periodo: "/mês",
       descricao: "Para quem quer ser contratada com frequência",
