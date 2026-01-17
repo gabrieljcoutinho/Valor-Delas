@@ -42,10 +42,7 @@ const CardsPremiumTrabalho = () => {
         amarelo: ["Cliente confiável", "Bom trabalhador", "Contratada com frequência"],
         vermelho: ["Não aceito serviço hoje", "Trabalho pausado"]
       },
-      descontos: [
-        "3 meses: R$ 27,90 (R$ 9,30/mês)",
-        "6 meses: R$ 49,90 (R$ 8,30/mês)"
-      ],
+ 
       destaque: true
     },
     {
