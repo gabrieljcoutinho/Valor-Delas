@@ -10,7 +10,6 @@
     font-weight: bold;
     cursor: pointer;
     transition: all 0.2s ease;
-    z-index: 10000;
 }
 
 .btn-salvar:hover {
