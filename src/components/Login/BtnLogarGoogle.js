@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useGoogleLogin } from '@react-oauth/google';
 import { useNavigate } from 'react-router-dom';
-import "../../CSS/Login/btnGoogleLogin.css";
+import "../../CSS/Login/btns/btnGoogleLogin.css";
 import iconeGoogle from "../../imgs/iconeGoogle.svg";
 
 const BtnLogarGoogle = () => {
