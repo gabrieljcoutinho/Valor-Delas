@@ -1,5 +1,39 @@
+/* ==========================
+   CONTAINER DE CONFIGURAÇÃO
+========================== */
+.config-container {
+    opacity: 1;
+    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+    transform-origin: center;
+    /* evita movimentação estranha */
+    position: relative;
+    /* mantém o layout estável */
+}
+
+/* Animação ao deslogar */
+.config-container.fade-out {
+    opacity: 0;
+    transform: scale(0.95);
+    /* leve encolhimento sem mover elementos */
+}
+
+/* ==========================
+   WRAPPER DE PERFIL
+========================== */
+.profile-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem;
+}
+
+/* ==========================
+   BOTÃO DESLOGAR FIXO
+========================== */
 .deslogar-btn {
     position: fixed;
+    /* sempre no mesmo lugar */
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
@@ -11,49 +45,13 @@
     cursor: pointer;
     font-weight: bold;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    transition: background 0.3s;
+    transition: background 0.3s ease, transform 0.3s ease;
+    z-index: 1000;
+    /* garante que fique acima do container */
 }
 
 .deslogar-btn:hover {
     background: hsl(0, 70%, 40%);
-}
-
-
-
-/* Container normal */
-.config-container {
-    opacity: 1;
-    transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
-}
-
-/* Animação ao deslogar */
-.config-container.fade-out {
-    opacity: 0;
-    transform: scale(0.95);
-    /* leve encolhimento */
-}
-
-/* Botão de deslogar */
-.deslogar-btn {
-    padding: 0.7rem 1.5rem;
-    background-color: #ff4d4f;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
-    transition: background-color 0.3s ease;
-}
-
-.deslogar-btn:hover {
-    background-color: #ff7875;
-}
-
-/* Wrapper de perfil */
-.profile-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    padding: 2rem;
+    transform: translateX(-50%) scale(1.05);
+    /* leve efeito ao passar o mouse */
 }
