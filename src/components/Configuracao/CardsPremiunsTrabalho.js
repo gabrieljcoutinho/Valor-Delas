@@ -1,12 +1,15 @@
+// CardsPremiumTrabalho.jsx
 import React from "react";
+
+
 
 const CardsPremiumTrabalho = () => {
   const planos = [
     {
       id: "bronze",
       titulo: "Modo Essencial 🥉",
-      preco: "R$ 10,00",
-      periodo: "/mês",
+      preco: "R$: 10,00",
+         periodo: "/mês",
       descricao: "Para quem está começando ou pega poucos serviços.",
       beneficios: [
         "Perfil ativo no app",
@@ -31,7 +34,7 @@ const CardsPremiumTrabalho = () => {
         "Destaque visual no perfil",
         "Selo 'verificada'",
         "Mensagens limitadas (20/dia)",
-        "Fotos e arquivos desbloqueados",
+                "Fotos e arquivos desbloqueados",
         "Prioridade média no algoritmo",
         "Pode responder primeiro às propostas"
       ],
@@ -40,6 +43,7 @@ const CardsPremiumTrabalho = () => {
         amarelo: ["Cliente confiável", "Bom trabalhador", "Contratada com frequência"],
         vermelho: ["Não aceito serviço hoje", "Trabalho pausado"]
       },
+
       destaque: true
     },
     {
@@ -63,8 +67,6 @@ const CardsPremiumTrabalho = () => {
     }
   ];
 
-  const coresSelos = ["verde", "amarelo", "vermelho"];
-
   return (
     <div className="premium-container">
       <div className="premium-header">
@@ -75,7 +77,9 @@ const CardsPremiumTrabalho = () => {
       <div className="cards-grid">
         {planos.map((plano) => (
           <div key={plano.id} className={`card-wrapper ${plano.destaque ? 'destaque' : ''}`}>
-            {plano.destaque && <div className="badge-popular">Mais Popular</div>}
+            {plano.destaque && (
+              <div className="badge-popular">Mais Popular</div>
+            )}
 
             <div className={`card card-${plano.id}`}>
               {/* Header */}
@@ -85,6 +89,9 @@ const CardsPremiumTrabalho = () => {
                   <span className="preco">{plano.preco}</span>
                   {plano.periodo && <span className="periodo">{plano.periodo}</span>}
                 </div>
+                {plano.precoOpcional && (
+                  <span className="preco-opcional">{plano.precoOpcional}</span>
+                )}
               </div>
 
               {/* Body */}
@@ -92,32 +99,54 @@ const CardsPremiumTrabalho = () => {
                 <p className="descricao">{plano.descricao}</p>
 
                 {/* Benefícios */}
-                {plano.beneficios.length > 0 && (
-                  <div className="secao-beneficios">
-                    <h3>✓ Benefícios</h3>
-                    <ul>
-                      {plano.beneficios.map((b, i) => <li key={i}>{b}</li>)}
-                    </ul>
-                  </div>
-                )}
+                <div className="secao-beneficios">
+                  <h3>✓ Benefícios</h3>
+                  <ul>
+                    {plano.beneficios.map((beneficio, idx) => (
+                      <li key={idx}>{beneficio}</li>
+                    ))}
+                  </ul>
+                </div>
 
                 {/* Selos */}
                 <div className="secao-selos">
                   <h3>Selos Disponíveis</h3>
-                  {coresSelos.map((cor) =>
-                    plano.selos[cor]?.length > 0 ? (
-                      <div className="selo-linha" key={cor}>
-                        <span className={`selo-dot ${cor}`}></span>
-                        <span>{plano.selos[cor].join(", ")}</span>
-                      </div>
-                    ) : null
+                  {plano.selos.verde.length > 0 && (
+                    <div className="selo-linha">
+                      <span className="selo-dot verde"></span>
+                      <span>{plano.selos.verde.join(", ")}</span>
+                    </div>
+                  )}
+                  {plano.selos.amarelo.length > 0 && (
+                    <div className="selo-linha">
+                      <span className="selo-dot amarelo"></span>
+                      <span>{plano.selos.amarelo.join(", ")}</span>
+                    </div>
+                  )}
+                  {plano.selos.vermelho.length > 0 && (
+                    <div className="selo-linha">
+                      <span className="selo-dot vermelho"></span>
+                      <span>{plano.selos.vermelho.join(", ")}</span>
+                    </div>
                   )}
                 </div>
+
+                {/* Descontos */}
+                {plano.descontos && (
+                  <div className="secao-descontos">
+                    <br />
+                    <h4>💰 Descontos</h4>
+                    {plano.descontos.map((desconto, idx) => (
+                      <p key={idx}>{desconto}</p>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              {/* Footer */}
+              {/* Botão */}
               <div className="card-footer">
-                <button className="btn-assinar">{plano.destaque ? "Assinar Agora ⭐" : "Assinar Agora"}</button>
+                <br />
+                <button className="btn-assinar">Assinar Agora</button>
               </div>
             </div>
           </div>
