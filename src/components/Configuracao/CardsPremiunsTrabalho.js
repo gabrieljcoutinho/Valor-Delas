@@ -12,7 +12,6 @@ const CardsPremiumTrabalho = () => {
          periodo: "/mês",
       descricao: "Para quem está começando ou pega poucos serviços.",
       beneficios: [
-        "Perfil ativo no app",
         "Mensagens limitadas (10/dia)",
         "Fotos e arquivos bloqueados",
         "Aparece nas buscas padrão"
