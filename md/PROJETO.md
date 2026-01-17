@@ -1,21 +1,84 @@
-A ideia central é desenvolver um app no qual será um meio apra mulheres quem trbalham com trabalhos informais conseguirem trabalho em sua região de um jeito masi rápido e fácil.
+A ideia central é desenvolver um aplicativo que funcione como um meio para mulheres que trabalham com serviços informais conseguirem trabalho em sua região de maneira mais rápida e prática.
 
-Bom o projeto é oseguinte:
-Ao entrar o usairo ira ter que fazer CASDATRO e ou LOGIM, anbos é possivel entrar com conta google autenticada. Ao entrar no Logi mvai apra a Intro. Ao fazer ocadastro o usairo irá apssar por uma parte de explciação do sitema atraves de u mvíde orapido e com imgs em foram de desenho apra os uriaso entenderam.
+O projeto funciona da seguinte forma:
+Cadastro e Login
+Ao entrar no aplicativo, o usuário deverá fazer cadastro ou login, sendo possível utilizar uma conta do Google autenticada.
+Quem fizer login será direcionado diretamente para a intro do aplicativo.
+Quem fizer cadastro passará por uma breve explicação do sistema, que será apresentada por meio de um vídeo curto e imagens em formato de desenho, para facilitar o entendimento.
 
-Ao fazer o logim / cadastro, ambos sera oredirecioandos para a intro onde será o filtro, nessa intro havera 2 btns um apra que mquer trabalhar e outro apra que mquer contratar
+Intro e filtro inicial
+Após o login ou cadastro, todos os usuários serão direcionados para a intro, onde haverá um filtro inicial com duas opções:
+Quero trabalhar
+Quero contratar
+Filtro de serviços
+Em seguida, haverá um segundo filtro, onde o usuário poderá escolher o serviço:
 
-Apos isso tera um segundo filtro qeu será a aprte dee escolher oserviç oessa prte que mquer trbalhar escolhe o serviç oqeu quer dazer e que mquer pedir oserviç oesoclhe oserviç oqeu quer pedir, nessa aprte há 3 trablhso, Cozinha, Limpar, Baba e um para fazer tudo ao cliar ambso serao redirecioando para a home
 
-a home essa aprte é diferente há uma home para quem quer trbalahr e para quem quer contratar, NEssa home há um fundo diferente para quem quer trbalahr e para quem quer cotratar so apra etr ua home diferente ára cada tipo.
+Quem quer trabalhar seleciona o serviço que deseja oferecer.
+Quem quer contratar escolhe o serviço que deseja solicitar.
+Os serviços disponíveis são:
+Cozinha
+Limpeza
+Babá
+Um botão “Fazer tudo” que engloba todos os serviços
 
 
-Na home essa prte o auri otem uma aprte que msotra os serviçso selcioandos, um inpu pa por a sua ciadde que sera u msitema via localizacao, do aldo o trbalho/serviço de qual ousrio solictou e do lado a klometrage ma idea é ter masi um filtro ai pode ser de 1 a 50 km de distancia.
 
-Ai tem o header tambem que essa é iagia lapra mabos, com menu burgues que tem um link pra home, chat e configuracao.
+Após escolher, ambos os usuários são direcionados para a home.
+Home personalizada
+A home é diferente para cada tipo de usuário:
+Uma home específica para quem quer trabalhar
+Outra home para quem quer contratar
+Cada home possui fundo diferente, apenas para diferenciar visualmente os tipos de usuário.
+Na home, há:
+Uma seção mostrando os serviços selecionados
+Um input para a cidade, utilizando geolocalização para identificar a localização do usuário
+Ao lado do trabalho ou serviço solicitado, aparece a distância em quilômetros.
+A ideia é permitir um filtro adicional, por exemplo, de 1 a 50 km de distância.
+Header
+O header é o mesmo para ambos os tipos de usuários, com um menu hambúrguer que contém links para:
 
-Ap arte do chat aidna ta estatico porem a idea é conevrsar entre usairo, ai dentro da conversa é posivel amdnar mesngem, madnar foto e arquivos, ha uam configuracao de chat para por u mfund ofdiferetnes mas nada demasi isso nos dsoi sabe tnato apra quem uer cotratar quanto trabalhar.
 
-Ai tem as configuracoes gerais. nessa aprte ambos tem uma img para por tanto com ofoto ou escolehr u maruqivo, o nome do suairo
 
- abaico um btn para Adionar inforamcoes do suairo, ao clair o usaurio colocara o nome, idade, telefone, preço do serviço que vai fazer ou epdir, estado qeu mroa e cidade / UF, ao salvar essa ifnroamceos aprecar na aprte que tava para adioanr as infrocaoes, tem um btn de deslogar que ao cliar va iser redireicoando para o logim e por ultimo em cada um tem um btn um com Modo Premuim TRabalahdor e Modo premium Trabalhdor que é 3 palno o bronze, prata e outro nao vou far oque tem em cada um apra na oficar grande. MAs tem btn apra asianr cada um porem n omoment oao clair so mdua otexto e fal que tta assiando e passa uma aniamcao de fache de luz na div
+Home
+Chat
+Configurações
+
+Chat
+A seção de chat ainda está estática, mas a ideia é permitir a comunicação entre usuários.
+Dentro da conversa, será possível:
+
+Enviar mensagens de texto
+
+Enviar fotos e arquivos
+
+Também haverá uma configuração para alterar o fundo do chat, sem funcionalidades avançadas por enquanto, mas suficiente para diferenciar a experiência entre quem quer contratar e quem quer trabalhar.
+
+Configurações gerais
+Nesta seção, ambos os tipos de usuários podem:
+
+Inserir uma foto de perfil ou escolher um arquivo
+
+Editar o nome do usuário
+
+Há também um botão para adicionar informações do usuário, que ao ser clicado permite inserir:
+
+Nome
+
+Idade
+
+Telefone
+
+Preço do serviço oferecido ou solicitado
+
+Estado e cidade/UF
+
+Ao salvar essas informações, elas aparecem na seção de visualização.
+
+Outros botões disponíveis:
+
+Deslogar, que redireciona para a tela de login
+
+Modo Premium, que possui três planos (bronze, prata e outro).
+
+Cada plano possui um botão de assinatura, que no momento apenas altera o texto indicando que o usuário está assinando e adiciona uma animação de luz na div correspondente.
