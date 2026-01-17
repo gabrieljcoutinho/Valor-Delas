@@ -1,5 +1,6 @@
 // CardsPremiumTrabalho.jsx
 import React, { useState } from "react";
+import "../../CSS/Setting/cardsPremiunsContrato.css"; // supondo que o CSS com o flash está aqui
 
 const CardsPremiumTrabalho = () => {
   const planos = [
@@ -63,11 +64,10 @@ const CardsPremiumTrabalho = () => {
     },
   ];
 
-  // Estado para armazenar apenas o plano atualmente assinado
   const [planoAssinado, setPlanoAssinado] = useState(null);
 
   const handleAssinar = (id) => {
-    setPlanoAssinado(id); // marca apenas o plano clicado
+    setPlanoAssinado(id);
   };
 
   return (
@@ -78,65 +78,72 @@ const CardsPremiumTrabalho = () => {
       </div>
 
       <div className="cards-grid">
-        {planos.map((plano) => (
-          <div key={plano.id} className={`card-wrapper ${plano.destaque ? "destaque" : ""}`}>
-            {plano.destaque && <div className="badge-popular">Mais Popular</div>}
+        {planos.map((plano) => {
+          const isAssinado = planoAssinado === plano.id;
 
-            <div className={`card card-${plano.id}`}>
-              <div className="card-header">
-                <h2>{plano.titulo}</h2>
-                <div className="preco-container">
-                  <span className="preco">{plano.preco}</span>
-                  {plano.periodo && <span className="periodo">{plano.periodo}</span>}
-                </div>
-              </div>
+          return (
+            <div
+              key={plano.id}
+              className={`card-wrapper ${plano.destaque ? "destaque" : ""} ${isAssinado ? "card-ativo-flash" : ""}`}
+            >
+              {plano.destaque && <div className="badge-popular">Mais Popular</div>}
 
-              <div className="card-body">
-                <p className="descricao">{plano.descricao}</p>
-
-                <div className="secao-beneficios">
-                  <h3>✓ Benefícios</h3>
-                  <ul>
-                    {plano.beneficios.map((b, idx) => (
-                      <li key={idx}>{b}</li>
-                    ))}
-                  </ul>
+              <div className={`card card-${plano.id}`}>
+                <div className="card-header">
+                  <h2>{plano.titulo}</h2>
+                  <div className="preco-container">
+                    <span className="preco">{plano.preco}</span>
+                    {plano.periodo && <span className="periodo">{plano.periodo}</span>}
+                  </div>
                 </div>
 
-                <div className="secao-selos">
-                  <h3>Selos Disponíveis</h3>
-                  {plano.selos.verde.length > 0 && (
-                    <div className="selo-linha">
-                      <span className="selo-dot verde"></span>
-                      <span>{plano.selos.verde.join(", ")}</span>
-                    </div>
-                  )}
-                  {plano.selos.amarelo.length > 0 && (
-                    <div className="selo-linha">
-                      <span className="selo-dot amarelo"></span>
-                      <span>{plano.selos.amarelo.join(", ")}</span>
-                    </div>
-                  )}
-                  {plano.selos.vermelho.length > 0 && (
-                    <div className="selo-linha">
-                      <span className="selo-dot vermelho"></span>
-                      <span>{plano.selos.vermelho.join(", ")}</span>
-                    </div>
-                  )}
-                </div>
-              </div>
+                <div className="card-body">
+                  <p className="descricao">{plano.descricao}</p>
 
-              <div className="card-footer">
-                <button
-                  className={`btn-assinar ${planoAssinado === plano.id ? "assinou" : ""}`}
-                  onClick={() => handleAssinar(plano.id)}
-                >
-                  {planoAssinado === plano.id ? "ASSINADO" : "Assinar Agora"}
-                </button>
+                  <div className="secao-beneficios">
+                    <h3>✓ Benefícios</h3>
+                    <ul>
+                      {plano.beneficios.map((b, idx) => (
+                        <li key={idx}>{b}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="secao-selos">
+                    <h3>Selos Disponíveis</h3>
+                    {plano.selos.verde.length > 0 && (
+                      <div className="selo-linha">
+                        <span className="selo-dot verde"></span>
+                        <span>{plano.selos.verde.join(", ")}</span>
+                      </div>
+                    )}
+                    {plano.selos.amarelo.length > 0 && (
+                      <div className="selo-linha">
+                        <span className="selo-dot amarelo"></span>
+                        <span>{plano.selos.amarelo.join(", ")}</span>
+                      </div>
+                    )}
+                    {plano.selos.vermelho.length > 0 && (
+                      <div className="selo-linha">
+                        <span className="selo-dot vermelho"></span>
+                        <span>{plano.selos.vermelho.join(", ")}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div className="card-footer">
+                  <button
+                    className={`btn-assinar ${isAssinado ? "btn-sucesso" : ""}`}
+                    onClick={() => handleAssinar(plano.id)}
+                  >
+                    {isAssinado ? "ASSINADO" : "Assinar Agora"}
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       <div className="garantia">
