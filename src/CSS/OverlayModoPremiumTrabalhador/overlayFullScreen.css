@@ -1,65 +1,60 @@
-/* Container do botão principal */
-.container-premium-botao {
-    position: relative;
-    z-index: 1;
-}
-
-/* Tela branca sobre tudo */
+/* 1. Tela Branca: Cobre TUDO mesmo */
 .full-screen-white-overlay {
     position: fixed;
-    inset: 0;
-    background-color: #ffffff;
-    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #000;
+    /* Valor extremo para garantir que fique sobre o cabeçalho/menu */
+    z-index: 2147483647;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    overflow-y: auto;
+    padding: 60px 20px 20px 20px;
+    /* Espaço para o botão não bater no texto */
+}
+
+/* 2. Botão de Fechar: Limpo e fixo no topo */
+.close-full-screen-btn {
+    position: fixed;
+    /* Fixado na tela, não no conteúdo */
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+
+    /* Reseta estilos que podem estar causando o "fantasma" na imagem */
+
+    border: none;
+    border-radius: 50%;
+    outline: none;
+    box-shadow: none;
+
+    /* Centralização do 'X' */
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow-y: auto;
-    /* Espaçamento interno em telas pequenas */
-}
 
-/* Botão de fechar no canto superior direito */
-.close-full-screen-btn {
-    position: fixed;
-    top: 16px;
-    right: 16px;
-    background: none;
-    border: none;
-    font-size: 32px;
-    font-weight: bold;
+    font-size: 50px;
+    line-height: 1;
+    color: red;
     cursor: pointer;
-    color: #333;
-    z-index: 10000;
-    transition: color 0.3s;
+
+    /* Um número acima da tela branca */
+    z-index: 2147483648;
+    transition: background 0.2s ease;
+
 }
 
 .close-full-screen-btn:hover {
+    background: #e0e0e0;
     color: #ff0000;
 }
 
-/* ===================== MEDIA QUERIES ===================== */
-
-/* Telas menores que 768px (tablets e mobiles) */
-@media (max-width: 768px) {
-    .full-screen-white-overlay {
-
-        align-items: flex-start;
-        /* Conteúdo inicia no topo em telas pequenas */
-    }
-
-    .close-full-screen-btn {
-        font-size: 28px;
-        top: 12px;
-        right: 12px;
-    }
-}
-
-/* Telas menores que 480px (celulares pequenos) */
-@media (max-width: 480px) {
-
-
-    .close-full-screen-btn {
-        font-size: 24px;
-        top: 8px;
-        right: 8px;
-    }
+/* 3. Garantir que o corpo da página não role por baixo */
+body.modal-open {
+    overflow: hidden;
 }
