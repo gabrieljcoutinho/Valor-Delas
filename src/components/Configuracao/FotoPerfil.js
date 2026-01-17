@@ -11,7 +11,7 @@ import ProfileCircle from "./ProfileCircle";
 
 // CSS
 import "../../CSS/Setting/Photo/profile.css";
-import "../../CSS/Setting/camera.css";
+import "../../CSS/Setting/Photo/camera.css";
 import "../../CSS/Setting/preview.css";
 import "../../CSS/Setting/btns/btnFoto.css";
 
