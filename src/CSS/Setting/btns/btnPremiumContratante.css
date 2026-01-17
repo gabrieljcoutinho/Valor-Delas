@@ -1,11 +1,22 @@
 /* 🟢 Contratante */
 .premium-contratante {
-    background: linear-gradient(135deg, #FFFF00, #FFD700);
-    color: #000;
+    background: linear-gradient(135deg, #8e2de2, #ff416c);
+    /* Roxo para rosa */
+    color: #fff;
+    /* Texto branco para contraste */
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
-/* 🟢 Contratante */
+/* Hover com leve brilho e elevação */
 .premium-contratante:hover {
-    background: linear-gradient(135deg, #FFFF00, #FFD700);
-    color: #000;
+    background: linear-gradient(135deg, #9b2dde, #ff4a7c);
+    /* Gradiente mais vivo */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
 }
