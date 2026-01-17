@@ -144,12 +144,11 @@
 
 
 
-
-/* Overlay com blur e sombra */
+/* Overlay com blur */
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.4);
+    background: rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(4px);
     display: flex;
     justify-content: center;
@@ -158,44 +157,45 @@
     animation: fadeIn 0.3s ease-in-out;
 }
 
-/* Conteúdo do modal */
+/* Modal */
 .modal-content {
-    background: linear-gradient(145deg, #ffffff, #f0f0f0);
-    padding: 2rem 1.5rem;
-    border-radius: 20px;
+    background: linear-gradient(145deg, #fefefe, #f0f0f5);
+    padding: 2rem;
+    border-radius: 24px;
     text-align: center;
-    width: 320px;
+    width: 350px;
     max-width: 90%;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
     position: relative;
     animation: slideIn 0.3s ease-out;
 }
 
-/* Botão de fechar */
+/* Fechar modal */
 .modal-close {
     position: absolute;
     top: 12px;
     right: 12px;
     background: transparent;
     border: none;
-    font-size: 1.3rem;
+    font-size: 1.4rem;
+    color: #666;
     cursor: pointer;
-    color: #888;
-    transition: color 0.2s;
+    transition: 0.2s;
 }
 
 .modal-close:hover {
     color: #333;
 }
 
+/* Título */
 .modal-content h3 {
-    margin-bottom: 1.5rem;
+    margin-bottom: 2rem;
     color: #333;
     font-weight: 600;
 }
 
-/* Slider com estilo moderno */
-.slider-wrapper {
+/* Slider circular */
+.circular-slider {
     position: relative;
     width: 100%;
     margin-bottom: 2rem;
@@ -203,24 +203,24 @@
 
 .slider-distancia {
     width: 100%;
-    height: 10px;
-    border-radius: 5px;
+    height: 12px;
+    border-radius: 8px;
     background: #ddd;
-    outline: none;
     -webkit-appearance: none;
     cursor: pointer;
+    outline: none;
 }
 
 .slider-distancia::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 28px;
-    height: 28px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
     background: #4caf50;
-    border: 3px solid #fff;
+    border: 4px solid #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     cursor: pointer;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
     transition: transform 0.2s;
 }
 
@@ -228,30 +228,31 @@
     transform: scale(1.1);
 }
 
-.slider-value {
+/* Valor dentro do círculo */
+.slider-circle-value {
     position: absolute;
-    top: -40px;
-    transform: translateX(-50%);
-    background-color: #4caf50;
+    top: -45px;
+    transform: translateX(0);
+    background: #4caf50;
     color: #fff;
-    padding: 6px 12px;
+    padding: 8px 14px;
     border-radius: 50%;
     font-weight: bold;
-    font-size: 0.9rem;
-    white-space: nowrap;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    font-size: 0.95rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: left 0.2s ease;
 }
 
-/* Botão confirmar */
+/* Confirmar */
 .confirm-btn {
-    padding: 0.6rem 1.5rem;
+    padding: 0.7rem 1.8rem;
     background: #4caf50;
     color: #fff;
     border: none;
-    border-radius: 12px;
+    border-radius: 14px;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: 0.2s;
 }
 
 .confirm-btn:hover {
