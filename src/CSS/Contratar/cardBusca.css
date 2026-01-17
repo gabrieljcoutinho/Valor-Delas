@@ -145,39 +145,138 @@
 
 
 
-
-/* Overlay */
+/* Overlay com blur e sombra */
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 999;
+    animation: fadeIn 0.3s ease-in-out;
 }
 
-/* Conteúdo do Modal */
+/* Conteúdo do modal */
 .modal-content {
-    background-color: #fff;
-    padding: 2rem;
-    border-radius: 12px;
+    background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
     text-align: center;
-    width: 300px;
+    width: 320px;
     max-width: 90%;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    position: relative;
+    animation: slideIn 0.3s ease-out;
+}
+
+/* Botão de fechar */
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: #888;
+    transition: color 0.2s;
+}
+
+.modal-close:hover {
+    color: #333;
+}
+
+.modal-content h3 {
+    margin-bottom: 1.5rem;
+    color: #333;
+    font-weight: 600;
+}
+
+/* Slider com estilo moderno */
+.slider-wrapper {
+    position: relative;
+    width: 100%;
+    margin-bottom: 2rem;
 }
 
 .slider-distancia {
     width: 100%;
-    margin: 1rem 0;
+    height: 10px;
+    border-radius: 5px;
+    background: #ddd;
+    outline: none;
+    -webkit-appearance: none;
+    cursor: pointer;
 }
 
-.modal-content button {
-    padding: 0.5rem 1rem;
+.slider-distancia::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #4caf50;
+    border: 3px solid #fff;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s;
+}
+
+.slider-distancia::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+}
+
+.slider-value {
+    position: absolute;
+    top: -40px;
+    transform: translateX(-50%);
     background-color: #4caf50;
     color: #fff;
+    padding: 6px 12px;
+    border-radius: 50%;
+    font-weight: bold;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Botão confirmar */
+.confirm-btn {
+    padding: 0.6rem 1.5rem;
+    background: #4caf50;
+    color: #fff;
     border: none;
-    border-radius: 6px;
+    border-radius: 12px;
+    font-weight: 600;
     cursor: pointer;
+    transition: background 0.2s;
+}
+
+.confirm-btn:hover {
+    background: #45a049;
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-30px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
 }
