@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import LocalizacaoInput from "../../components/Home/LocalizacaoInput";
 import "../../CSS/Contratar/cardBusca.css";
 
@@ -10,12 +10,13 @@ const ProfissionaisDisponiveis = ({
   distancia,
   setDistancia,
 }) => {
+  const [modalDistancia, setModalDistancia] = useState(false);
+
   return (
     <div className="card-busca">
       <h2>Encontre uma Oportunidade de Contratar</h2>
 
       <div className="inputs-group">
-        {/* 🔥 LOCALIZAÇÃO AUTOMÁTICA AO CLICAR */}
         <LocalizacaoInput value={cidade} onChange={setCidade} />
 
         <div className="field servicos-selecionados">
@@ -31,30 +32,15 @@ const ProfissionaisDisponiveis = ({
           )}
         </div>
 
-        {/* 🔹 Campo de distância com input e slider */}
+        {/* Input que abre modal */}
         <div className="field-range">
           <input
-            type="number"
-            min="0"
-            max="50"
-            value={distancia}
-            onChange={(e) => {
-              let val = parseInt(e.target.value) || 0;
-              if (val > 50) val = 50;
-              if (val < 0) val = 0;
-              setDistancia(val);
-            }}
+            type="text"
+            readOnly
+            value={distancia ? `${distancia} km` : ""}
             placeholder="Km Max"
+            onClick={() => setModalDistancia(true)}
             className="input-distancia"
-          />
-
-          <input
-            type="range"
-            min="0"
-            max="50"
-            value={distancia}
-            onChange={(e) => setDistancia(parseInt(e.target.value))}
-            className="slider-distancia"
           />
         </div>
 
@@ -62,6 +48,25 @@ const ProfissionaisDisponiveis = ({
           <i className="ri-search-line"></i> Buscar
         </button>
       </div>
+
+      {/* MODAL DE DISTÂNCIA */}
+      {modalDistancia && (
+        <div className="modal-overlay" onClick={() => setModalDistancia(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <h3>Escolha a distância máxima</h3>
+            <input
+              type="range"
+              min="0"
+              max="50"
+              value={distancia}
+              onChange={(e) => setDistancia(parseInt(e.target.value))}
+              className="slider-distancia"
+            />
+            <p>{distancia} km</p>
+            <button onClick={() => setModalDistancia(false)}>Confirmar</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
