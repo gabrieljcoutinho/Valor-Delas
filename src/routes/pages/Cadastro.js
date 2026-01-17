@@ -1,11 +1,12 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
-import "../../CSS/Cadastro/index/index.css";
+import "../../CSS/Cadastro/index.css";
 import "../../CSS/Cadastro/cadastroBox.css";
-import "../../CSS/Cadastro/btn/btnEntrarCadastrar.css";
+import "../../CSS/Cadastro/cadastro.css";
 import "../../CSS/Cadastro/input.css";
 import "../../CSS/Cadastro/linkLogin.css";
+import "../../CSS/Cadastro/btnEntrarCadastrar.css";
 import "../../CSS/Cadastro/animacaoDeArrastar.css";
 
 import BtnCadastrarGoogle from "../../components/Cadastro/BtnCadastrarGoogle";
