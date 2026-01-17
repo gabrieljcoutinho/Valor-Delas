@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import "../../CSS/Setting/btnPremium.css";
+import "../../CSS/Setting/btns/btnPremium.css";
 import "../../CSS/Setting/btnPremiumContratante.css";
 import "../../CSS/OverlayModoPremiumContratante/overlayBtnPremiunsModo.css";
 import "../../CSS/OverlayModoPremiumContratante/aniamcaoAbrirModoPremiuns.css";
