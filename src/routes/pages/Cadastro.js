@@ -6,7 +6,7 @@ import "../../CSS/Cadastro/cadastroBox.css";
 import "../../CSS/Cadastro/cadastro.css";
 import "../../CSS/Cadastro/input.css";
 import "../../CSS/Cadastro/linkLogin.css";
-import "../../CSS/Cadastro/btnEntrarCadastrar.css";
+import "../../CSS/Cadastro/btns/btnEntrarCadastrar.css";
 import "../../CSS/Cadastro/animation/animacaoDeArrastar.css";
 
 import BtnCadastrarGoogle from "../../components/Cadastro/BtnCadastrarGoogle";
