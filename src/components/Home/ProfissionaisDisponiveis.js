@@ -49,7 +49,7 @@ const ProfissionaisDisponiveis = ({
         </button>
       </div>
 
-      {/* MODAL MODERNO DE DISTÂNCIA */}
+      {/* MODAL MODERNO COM SLIDER CIRCULAR */}
       {modalDistancia && (
         <div className="modal-overlay" onClick={() => setModalDistancia(false)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
@@ -58,7 +58,7 @@ const ProfissionaisDisponiveis = ({
             </button>
             <h3>Escolha a distância máxima</h3>
 
-            <div className="slider-wrapper">
+            <div className="circular-slider">
               <input
                 type="range"
                 min="0"
@@ -68,8 +68,8 @@ const ProfissionaisDisponiveis = ({
                 className="slider-distancia"
               />
               <div
-                className="slider-value"
-                style={{ left: `${(distancia / 50) * 100}%` }}
+                className="slider-circle-value"
+                style={{ left: `calc(${(distancia / 50) * 100}% - 20px)` }}
               >
                 {distancia} km
               </div>
