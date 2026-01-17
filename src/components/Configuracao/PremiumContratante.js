@@ -2,28 +2,27 @@ import React, { useState, useEffect } from "react";
 import "../../CSS/Setting/btnPremium.css";
 import "../../CSS/Setting/btnPremiumContratante.css";
 import "../../CSS/OverlayModoPremiumContratante/overlayBtnPremiunsModo.css";
-import "../../CSS/OverlayModoPremiumContratante/aniamcaoAbrirModoPremiuns.css";
+import "../../CSS/OverlayModoPremiumContratante/overlayBtnPremiunsModo.css";
 
 // Importa o componente dos cards
 import CardsPremiunsContrato from "./CardsPremiunsContrato";
 
 const PremiumContratante = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [animate, setAnimate] = useState(false); // Estado para animação
+  const [isOpen, setIsOpen] = useState(false); // controla se o modal está aberto
+  const [animate, setAnimate] = useState(false); // controla animação
 
   // Fecha com Esc e trava o scroll do fundo
   useEffect(() => {
     const handleEsc = (e) => {
-      if (e.key === "Escape") setIsOpen(false);
+      if (e.key === "Escape") closeModal();
     };
 
     if (isOpen) {
       document.body.style.overflow = "hidden";
-      setAnimate(true); // dispara a animação
+      setAnimate(true); // dispara animação de entrada
       window.addEventListener("keydown", handleEsc);
     } else {
       document.body.style.overflow = "auto";
-      setAnimate(false);
     }
 
     return () => {
@@ -31,6 +30,13 @@ const PremiumContratante = () => {
       window.removeEventListener("keydown", handleEsc);
     };
   }, [isOpen]);
+
+  const closeModal = () => {
+    setAnimate(false); // dispara animação de saída
+    setTimeout(() => {
+      setIsOpen(false); // remove do DOM após animação
+    }, 400); // tempo igual ao do transition no CSS
+  };
 
   return (
     <>
@@ -46,11 +52,11 @@ const PremiumContratante = () => {
       {/* Modal fullscreen com animação */}
       {isOpen && (
         <div
-          className={`fullscreen-overlay-contratante ${animate ? "fade-in" : ""}`}
+          className={`fullscreen-overlay-contratante ${animate ? "fade-in" : "fade-out"}`}
         >
           <button
             className="close-fullscreen-btn"
-            onClick={() => setIsOpen(false)}
+            onClick={closeModal}
           >
             &times;
           </button>
