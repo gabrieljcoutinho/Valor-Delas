@@ -24,7 +24,7 @@ const CardsPremiunsContrato = () => {
       beneficios: [
         "Perfil ativo no app",
         "Pode receber propostas",
-        "Mensagens limitadas",
+        "Mensagens limitadas (10/dia)",
         "Aparece nas buscas padrão",
         "Selos básicos"
       ],
@@ -44,7 +44,7 @@ const CardsPremiunsContrato = () => {
         "Perfil aparece primeiro",
         "Destaque visual no perfil",
         "Selo 'verificada'",
-        "Mensagens ilimitadas",
+        "Mensagens limitadas (20/dia)",
         "Prioridade média no algoritmo",
         "Pode responder primeiro às propostas"
       ],
@@ -68,7 +68,7 @@ const CardsPremiunsContrato = () => {
       beneficios: [
         "Prioridade máxima nas buscas",
         "Selo 'Profissional Premium'",
-        "Destaque visual avançado (borda dourada + animação)",
+        "Destaque visual avançado (borda dourada)",
         "Mensagens ilimitadas",
         "Estatísticas avançadas (visualizações, cliques)",
         "Notificação antecipada de novos pedidos",
