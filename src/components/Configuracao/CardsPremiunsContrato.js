@@ -6,8 +6,8 @@ const CardsPremiunsContrato = () => {
     {
       id: "bronze",
       titulo: "Plano Bronze 🥉 – Visibilidade Básica",
-      preco: "Grátis",
-      precoOpcional: "ou R$ 9,90 opcional",
+      preco: "10,90",
+      periodo: "/mês",
       descricao: "Para quem está começando ou pega poucos serviços",
       beneficios: [
         "Perfil ativo no app",
@@ -25,7 +25,7 @@ const CardsPremiunsContrato = () => {
     {
       id: "prata",
       titulo: "Plano Prata 🥈 – Profissional ⭐ (Mais vendido)",
-      preco: "R$ 15,00",
+      preco: "R$ 20,00",
       periodo: "/mês",
       descricao: "Para quem quer ser contratada com frequência",
       beneficios: [
@@ -50,7 +50,7 @@ const CardsPremiunsContrato = () => {
     {
       id: "dourado",
       titulo: "Plano Dourado 🥇 – Top Profissional 🚀",
-      preco: "R$ 29,90",
+      preco: "R$ 50,00",
       periodo: "/mês",
       descricao: "Para quem quer lotar a agenda",
       beneficios: [
