@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useGoogleLogin } from "@react-oauth/google";
-import "../../CSS/Cadastro/btnGoogleCadastro.css";
+import "../../CSS/Cadastro/btn/btnGoogleCadastro.css";
 import iconeGoogle from "../../imgs/iconeGoogle.svg";
 
 const BtnCadastrarGoogle = ({ onGoogleSuccess }) => {
