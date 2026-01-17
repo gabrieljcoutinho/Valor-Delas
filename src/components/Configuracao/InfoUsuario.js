@@ -70,19 +70,26 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp, planoComprado }) => {
     fecharOverlay();
   };
 
-  // Fundo do card baseado no plano comprado, só aparece se houver dados
+  // Mapeamento de fundos por plano
   const fundosPorPlano = {
     bronze: "url('/imagens/fundo-bronze.jpg')",
     prata: "url('/imagens/fundo-prata.jpg')",
     dourado: "url('/imagens/fundo-dourado.jpg')",
   };
+
+  // Fundo do card só aparece se houver dados do usuário
   const fundoUsuario = dadosUsuario && planoComprado ? fundosPorPlano[planoComprado] : "none";
 
   return (
     <>
       <div
         className={`info-usuario-card ${dadosUsuario ? "preenchido" : "vazio"}`}
-        style={{ backgroundImage: fundoUsuario }}
+        style={{
+          backgroundImage: fundoUsuario,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
         onClick={abrirOverlay}
       >
         {fotoPerfil && (
