@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import "../../CSS/Setting/btnPremium.css";
+import "../../CSS/Setting/btns/btnPremium.css";
 import "../../CSS/Setting/btnPremiumTrabalhador.css";
 import "../../CSS/OverlayModoPremiumTrabalhador/overlayFullScreen.css";
 import "../../CSS/OverlayModoPremiumTrabalhador/aniamacaoAbrirModoPremium.css";
