@@ -1,24 +1,98 @@
-/* Animação de clique no botão */
-.animacao-assinar {
-    animation: efeitoAssinar 1s ease forwards;
+/* Efeito de brilho e borda no card ao assinar */
+.card-assinando-efeito {
+    border-color: #10b981 !important;
+    transform: scale(1.02);
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.2);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
 }
 
-@keyframes efeitoAssinar {
-    0% {
-        transform: scale(1);
-        background-color: #22c55e;
-        color: #fff;
+.card-assinando-efeito::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -100%;
+    width: 20%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(30deg);
+    animation: shine 0.8s ease-out;
+}
+
+@keyframes shine {
+    to {
+        left: 150%;
+    }
+}
+
+/* Estilos do botão em diferentes estados */
+.btn-assinar {
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+}
+
+.btn-sucesso {
+    background-color: #10b981 !important;
+    border-color: #10b981 !important;
+    color: white !important;
+    transform: scale(1.05);
+    cursor: default;
+}
+
+/* Animação simples de entrada do texto */
+.fade-in {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Spinner de carregamento */
+.btn-carregando {
+    opacity: 0.8;
+    cursor: wait;
+}
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    display: inline-block;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Pulse sutil no card destaque para atrair atenção */
+.card-wrapper.destaque {
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
     }
 
     50% {
-        transform: scale(1.2);
-        background-color: #16a34a;
-        color: #fff;
-    }
-
-    100% {
-        transform: scale(1);
-        background-color: #10b981;
-        color: #fff;
+        transform: translateY(-5px);
     }
 }
