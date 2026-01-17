@@ -1,8 +1,0 @@
-.iconVoltar img {
-    width: 30px;
-    /* Largura desejada */
-    height: 30px;
-    /* Altura desejada */
-    object-fit: contain;
-    /* Mantém a proporção da imagem */
-}
