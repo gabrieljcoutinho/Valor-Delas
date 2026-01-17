@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import LocalizacaoInput from "./LocalizacaoInput";
-import "../../CSS/Contratar/cardBusca.css";
+import "../../CSS/Contratar/card/cardBuscaTrabalho.css";
 import "../../CSS/Contratar/modalDistancia.css";
 
 const CardBuscaTrabalho = ({
