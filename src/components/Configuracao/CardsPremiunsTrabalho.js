@@ -55,7 +55,7 @@ const CardsPremiumTrabalho = () => {
       beneficios: [
         "Prioridade máxima nas buscas",
         "Selo 'Profissional Premium'",
-        "Destaque visual avançado (borda dourada + animação)",
+        "Destaque visual avançado (borda dourada)",
         "Mensagens ilimitadas",
         "Profissionais aparecem em 'recomendados'"
       ],
