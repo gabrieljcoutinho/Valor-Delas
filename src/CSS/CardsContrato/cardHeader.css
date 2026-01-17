@@ -1,0 +1,21 @@
+.card-header h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+.preco-container {
+    margin-bottom: 10px;
+}
+
+.preco {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.card-dourado .preco {
+    color: #ffcf67;
+}
+
+.card-prata .preco {
+    color: #e0e0e0;
+}
