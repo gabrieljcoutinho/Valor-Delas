@@ -73,11 +73,11 @@ const CardsPremiunsContrato = () => {
     },
   ];
 
-  // Estado para controlar qual plano foi assinado
-  const [assinados, setAssinados] = useState({});
+  // Estado para armazenar apenas o plano atualmente assinado
+  const [planoAssinado, setPlanoAssinado] = useState(null);
 
   const handleAssinar = (id) => {
-    setAssinados((prev) => ({ ...prev, [id]: true }));
+    setPlanoAssinado(id); // marca apenas o plano clicado
   };
 
   return (
@@ -141,9 +141,8 @@ const CardsPremiunsContrato = () => {
                 <button
                   className="btn-assinar"
                   onClick={() => handleAssinar(plano.id)}
-                  disabled={assinados[plano.id]} // desabilita após assinar
                 >
-                  {assinados[plano.id] ? "ASSINADO" : "Assinar Agora"}
+                  {planoAssinado === plano.id ? "ASSINADO" : "Assinar Agora"}
                 </button>
               </div>
             </div>
