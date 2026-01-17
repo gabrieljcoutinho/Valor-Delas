@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
 // CSS
-import "../../CSS/Setting/btnDeslogar.css";
+import "../../CSS/Setting/btns/btnDeslogar.css";
 
 // COMPONENTES
 import InfoUsuario from "../../components/Configuracao/InfoUsuario";
