@@ -28,3 +28,45 @@
 .close-fullscreen-btn:hover {
     color: #000;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Animação fade-in suave */
+.fullscreen-overlay-contratante {
+    overflow-y: auto;
+    /* Começa invisível */
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Classe que ativa a animação */
+.fullscreen-overlay-contratante.fade-in {
+    opacity: 1;
+    transform: scale(1);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
