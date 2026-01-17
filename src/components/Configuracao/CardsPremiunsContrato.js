@@ -63,8 +63,6 @@ const CardsPremiunsContrato = () => {
         "Selo 'Profissional Premium'",
         "Destaque visual avançado (borda dourada)",
         "Mensagens ilimitadas",
-        "Estatísticas avançadas (visualizações, cliques)",
-        "Notificação antecipada de novos pedidos",
         "Profissionais aparecem em 'recomendados'"
       ],
       selos: {
