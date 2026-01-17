@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import "../../CSS/Setting/cardsPremiunsContrato.css";
-
 import "../../CSS/CardsContrato/variables.css";
 import "../../CSS/CardsContrato/reset.css";
 import "../../CSS/CardsContrato/container.css";
@@ -11,6 +10,7 @@ import "../../CSS/CardsContrato/cardHeader.css";
 import "../../CSS/CardsContrato/cardBody.css";
 import "../../CSS/CardsContrato/buttons.css";
 import "../../CSS/CardsContrato/badgGarantia.css";
+import "../../CSS/CardsContrato/animacaoAssinado.css";
 import "../../CSS/CardsContrato/responsividade.css";
 
 const CardsPremiunsContrato = () => {
@@ -18,15 +18,10 @@ const CardsPremiunsContrato = () => {
     {
       id: "bronze",
       titulo: "Plano Bronze 🥉 – Visibilidade Básica",
-      preco: "10,00",
+      preco: "R$ 10,00",
       periodo: "/mês",
       descricao: "Para quem está começando ou pega poucos serviços",
-      beneficios: [
-        "Mensagens limitadas (10/dia)",
-        "Fotos e arquivos bloqueados",
-        "Aparece nas buscas padrão",
-        "Chat bloqueado",
-      ],
+      beneficios: ["Mensagens limitadas (10/dia)", "Fotos e arquivos bloqueados", "Aparece nas buscas padrão", "Chat bloqueado"],
       selos: {
         verde: ["Serviço recorrente"],
         amarelo: ["Cliente confiável"],
@@ -39,13 +34,7 @@ const CardsPremiunsContrato = () => {
       preco: "R$ 20,00",
       periodo: "/mês",
       descricao: "Para quem quer ser contratada com frequência",
-      beneficios: [
-        "Perfil aparece primeiro",
-        "Destaque visual no perfil",
-        "Selo 'verificada'",
-        "Mensagens limitadas (20/dia)",
-        "Fotos e arquivos desbloqueados",
-      ],
+      beneficios: ["Perfil aparece primeiro", "Destaque visual no perfil", "Selo 'verificada'", "Mensagens limitadas (20/dia)", "Fotos e arquivos desbloqueados"],
       selos: {
         verde: ["Serviço recorrente", "Poucas vagas", "Disponível a partir de amanhã", "Horário flexível"],
         amarelo: ["Cliente confiável", "Bom trabalhador", "Contratada com frequência"],
@@ -58,13 +47,7 @@ const CardsPremiunsContrato = () => {
       preco: "R$ 50,00",
       periodo: "/mês",
       descricao: "Para quem quer lotar a agenda",
-      beneficios: [
-        "Prioridade máxima nas buscas",
-        "Selo 'Profissional Premium'",
-        "Destaque visual avançado (borda dourada)",
-        "Mensagens ilimitadas",
-        "Profissionais aparecem em 'recomendados'",
-      ],
+      beneficios: ["Prioridade máxima nas buscas", "Selo 'Profissional Premium'", "Destaque visual avançado (borda dourada)", "Mensagens ilimitadas", "Profissionais aparecem em 'recomendados'"],
       selos: {
         verde: ["Serviço recorrente", "Poucas vagas", "Disponível a partir de amanhã", "Horário flexível"],
         amarelo: ["Cliente confiável", "Bom trabalhador", "Contratada com frequência", "Profissional pontual", "Atendimento excelente"],
@@ -73,11 +56,13 @@ const CardsPremiunsContrato = () => {
     },
   ];
 
-  // Estado para armazenar apenas o plano atualmente assinado
   const [planoAssinado, setPlanoAssinado] = useState(null);
+  const [animando, setAnimando] = useState(null); // estado para animação
 
   const handleAssinar = (id) => {
-    setPlanoAssinado(id); // marca apenas o plano clicado
+    setPlanoAssinado(id);
+    setAnimando(id);
+    setTimeout(() => setAnimando(null), 1000); // duração da animação
   };
 
   return (
@@ -92,13 +77,12 @@ const CardsPremiunsContrato = () => {
           <div key={plano.id} className={`card-wrapper ${plano.destaque ? "destaque" : ""}`}>
             {plano.destaque && <div className="badge-popular">Mais Vendido</div>}
 
-            <div className={`card card-${plano.id}`}>
+            <div className={`card card-${plano.id} ${animando === plano.id ? "assinando" : ""}`}>
               <div className="card-header">
                 <h2>{plano.titulo}</h2>
                 <div className="preco-container">
                   <span className="preco">{plano.preco}</span>
                   {plano.periodo && <span className="periodo">{plano.periodo}</span>}
-                  {plano.precoOpcional && <span className="preco-opcional"> ({plano.precoOpcional})</span>}
                 </div>
               </div>
 
@@ -139,7 +123,7 @@ const CardsPremiunsContrato = () => {
 
               <div className="card-footer">
                 <button
-                  className="btn-assinar"
+                  className={`btn-assinar ${animando === plano.id ? "animacao-assinar" : ""}`}
                   onClick={() => handleAssinar(plano.id)}
                 >
                   {planoAssinado === plano.id ? "ASSINADO" : "Assinar Agora"}
