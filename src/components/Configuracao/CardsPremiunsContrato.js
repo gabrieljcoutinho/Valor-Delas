@@ -1,6 +1,18 @@
 import React from "react";
 import "../../CSS/Setting/cardsPremiunsContrato.css";
 
+import "../../CSS/CardsContrato/variables.css"
+import "../../CSS/CardsContrato/reset.css"
+import "../../CSS/CardsContrato/container.css"
+import "../../CSS/CardsContrato/header.css"
+import "../../CSS/CardsContrato/gridCards.css"
+import "../../CSS/CardsContrato/card.css"
+import "../../CSS/CardsContrato/cardHeader.css"
+import "../../CSS/CardsContrato/cardBody.css"
+import "../../CSS/CardsContrato/buttons.css"
+import "../../CSS/CardsContrato/badgGarantia.css"
+import "../../CSS/CardsContrato/responsividade.css"
+
 const CardsPremiunsContrato = () => {
   const planos = [
     {
