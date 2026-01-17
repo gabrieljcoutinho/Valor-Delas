@@ -2,9 +2,8 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import "../../CSS/Login/index/index.css";
-import "../../CSS/Login/loginContainer.css";
-import "../../CSS/Login/loginBox.css";
-
+import "../../CSS/Login/areaLogin/loginContainer.css";
+import "../../CSS/Login/areaLogin/loginBox.css";
 import "../../CSS/Login/btns/btnLogar.css";
 import "../../CSS/Login/animacao/animacaoDeArrastar.css";
 
