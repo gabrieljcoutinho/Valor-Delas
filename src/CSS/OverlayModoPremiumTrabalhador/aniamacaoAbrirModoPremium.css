@@ -1,0 +1,18 @@
+.full-screen-white-overlay {
+
+    overflow-y: auto;
+
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.full-screen-white-overlay.fade-in {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.full-screen-white-overlay.fade-out {
+    opacity: 0;
+    transform: scale(0.95);
+}
