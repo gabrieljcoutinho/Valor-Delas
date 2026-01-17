@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import "../../CSS/Cadastro/video/videoAposCadastro.css";
+import "../../CSS/Cadastro/videoAposCadastro.css";
 
 const VideoAposCadastro = ({ onClose }) => {
   const videoRef = useRef(null);
