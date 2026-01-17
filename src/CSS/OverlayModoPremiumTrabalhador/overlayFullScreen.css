@@ -27,7 +27,6 @@
     height: 40px;
 
     /* Reseta estilos que podem estar causando o "fantasma" na imagem */
-
     border: none;
     border-radius: 50%;
     outline: none;
@@ -46,6 +45,9 @@
     /* Um número acima da tela branca */
     z-index: 2147483648;
     transition: background 0.2s ease;
+
+
+    padding: 10px;
 
 }
 
