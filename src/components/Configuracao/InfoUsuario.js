@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
 
-import "../../CSS/InformacoesUsuario/botao.css";
-import "../../CSS/InformacoesUsuario/CardUsuario.css";
-import "../../CSS/InformacoesUsuario/FotoPerfil.css";
-import "../../CSS/InformacoesUsuario/InputsUsuario.css";
-import "../../CSS/InformacoesUsuario/OverlayUsuario.css";
+import "../../CSS/InformacoesUsuario/btn/botao.css";
+import "../../CSS/InformacoesUsuario/card/CardUsuario.css";
+import "../../CSS/InformacoesUsuario/photo/FotoPerfil.css";
+import "../../CSS/InformacoesUsuario/inputs/InputsUsuario.css";
+import "../../CSS/InformacoesUsuario/overlay/OverlayUsuario.css";
 
 const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [abrir, setAbrir] = useState(false);
