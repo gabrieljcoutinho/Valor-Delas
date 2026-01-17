@@ -1,16 +1,15 @@
 import React, { useState, useEffect } from "react";
+
 import "../../CSS/InformacoesUsuario/btn/botao.css";
 import "../../CSS/InformacoesUsuario/card/CardUsuario.css";
 import "../../CSS/InformacoesUsuario/photo/FotoPerfil.css";
 import "../../CSS/InformacoesUsuario/inputs/InputsUsuario.css";
 import "../../CSS/InformacoesUsuario/overlay/OverlayUsuario.css";
 
-const InfoUsuario = ({ fotoPerfil: fotoPerfilProp, planoComprado }) => {
+const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [abrir, setAbrir] = useState(false);
   const [animacao, setAnimacao] = useState("");
-  const [dadosUsuario, setDadosUsuario] = useState(null);
 
-  const [fotoPerfil, setFotoPerfil] = useState(fotoPerfilProp || null);
   const [nome, setNome] = useState("");
   const [idade, setIdade] = useState("");
   const [telefone, setTelefone] = useState("");
@@ -18,6 +17,8 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp, planoComprado }) => {
   const [estado, setEstado] = useState("");
   const [uf, setUf] = useState("");
 
+  const [fotoPerfil, setFotoPerfil] = useState(fotoPerfilProp || null);
+  const [dadosUsuario, setDadosUsuario] = useState(null);
   const [erros, setErros] = useState({});
 
   useEffect(() => {
@@ -40,13 +41,16 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp, planoComprado }) => {
   const formatarTelefone = (numero) => {
     const numeros = numero.replace(/\D/g, "");
     if (numeros.length <= 2) return numeros;
+
     const ddd = numeros.slice(0, 2);
     const corpo = numeros.slice(2);
+
     return `(${ddd}) ${corpo.slice(0, corpo.length - 4)}-${corpo.slice(-4)}`;
   };
 
   const salvarInformacoes = () => {
     const novosErros = {};
+
     if (!nome) novosErros.nome = "Informe seu nome";
     if (!idade) novosErros.idade = "Informe sua idade";
     if (!telefone) novosErros.telefone = "Informe seu telefone";
@@ -66,30 +70,16 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp, planoComprado }) => {
       uf,
     };
 
-    setDadosUsuario(dados);
+    setDadosUsuario(dados); // 👈 APENAS ESTADO
     fecharOverlay();
   };
-
-  // Mapeamento de fundos por plano
-  const fundosPorPlano = {
-    bronze: "url('/imagens/fundo-bronze.jpg')",
-    prata: "url('/imagens/fundo-prata.jpg')",
-    dourado: "url('/imagens/fundo-dourado.jpg')",
-  };
-
-  // Fundo do card só aparece se houver dados do usuário
-  const fundoUsuario = dadosUsuario && planoComprado ? fundosPorPlano[planoComprado] : "none";
 
   return (
     <>
       <div
-        className={`info-usuario-card ${dadosUsuario ? "preenchido" : "vazio"}`}
-        style={{
-          backgroundImage: fundoUsuario,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-        }}
+        className={`info-usuario-card ${
+          dadosUsuario ? "preenchido" : "vazio"
+        }`}
         onClick={abrirOverlay}
       >
         {fotoPerfil && (
@@ -110,7 +100,9 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp, planoComprado }) => {
               <div className="linha-preco">R$ {dadosUsuario.preco}</div>
             </>
           ) : (
-            <span className="texto-vazio">➕ Adicionar informações do usuário</span>
+            <span className="texto-vazio">
+              ➕ Adicionar informações do usuário
+            </span>
           )}
         </div>
       </div>
@@ -139,11 +131,17 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp, planoComprado }) => {
                   placeholder={placeholder}
                   maxLength={campo === "uf" ? 2 : undefined}
                   onChange={(e) =>
-                    setter(campo === "uf" ? e.target.value.toUpperCase() : e.target.value)
+                    setter(
+                      campo === "uf"
+                        ? e.target.value.toUpperCase()
+                        : e.target.value
+                    )
                   }
                   className={erros[campo] ? "input-erro" : ""}
                 />
-                {erros[campo] && <span className="erro">{erros[campo]}</span>}
+                {erros[campo] && (
+                  <span className="erro">{erros[campo]}</span>
+                )}
               </div>
             ))}
 
