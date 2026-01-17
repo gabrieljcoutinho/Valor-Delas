@@ -13,7 +13,7 @@
     transition: filter 0.6s ease, transform 0.6s ease;
 }
 
-.imgFlor {
+.imgFlor1 {
     width: 140px;
     transform: rotate(270deg) translate(280px, 150px);
 }
