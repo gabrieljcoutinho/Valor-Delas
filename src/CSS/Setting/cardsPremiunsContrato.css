@@ -1,4 +1,4 @@
-/* Mesma base do outro CSS */
+/* ================= VARIÁVEIS ================= */
 :root {
     --gold: linear-gradient(135deg, #ffcf67 0%, #d3a131 100%);
     --silver: linear-gradient(135deg, #e0e0e0 0%, #909090 100%);
@@ -6,25 +6,36 @@
     --dark-bg: #0a0a0c;
 }
 
-body,
-* {
+/* ================= RESET ================= */
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--dark-bg);
+    color: #fff;
+    overflow-y: auto;
+    /* garante scroll vertical */
+}
+
+/* ================= CONTAINER PRINCIPAL ================= */
 .premium-container {
     width: 100%;
     min-height: 100vh;
-    background: var(--dark-bg);
     padding: 60px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    color: #fff;
-    font-family: 'Inter', sans-serif;
+    overflow-y: auto;
+    /* scroll se conteúdo maior que a tela */
 }
 
+/* ================= HEADER ================= */
 .premium-header {
     text-align: center;
     margin-bottom: 50px;
@@ -38,6 +49,13 @@ body,
     -webkit-text-fill-color: transparent;
 }
 
+.premium-header p {
+    margin-top: 10px;
+    color: #a1a1aa;
+    font-size: 1rem;
+}
+
+/* ================= GRID DE CARDS ================= */
 .cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -46,6 +64,7 @@ body,
     max-width: 1200px;
 }
 
+/* ================= CARD WRAPPER ================= */
 .card-wrapper {
     position: relative;
     border-radius: 24px;
@@ -57,6 +76,7 @@ body,
     transform: translateY(-10px);
 }
 
+/* ================= CARD ================= */
 .card {
     background: #121214;
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -64,10 +84,12 @@ body,
     padding: 40px 30px;
     display: flex;
     flex-direction: column;
-    height: 100%;
+    height: auto;
+    /* altura automática */
     backdrop-filter: blur(10px);
 }
 
+/* Card Dourado com animação */
 .card-dourado {
     border: 3px solid transparent;
     background-clip: padding-box;
@@ -85,6 +107,7 @@ body,
     }
 }
 
+/* ================= CARD HEADER ================= */
 .card-header h2 {
     font-size: 1.5rem;
     margin-bottom: 15px;
@@ -92,6 +115,9 @@ body,
 
 .preco-container {
     margin-bottom: 10px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
 }
 
 .preco {
@@ -107,12 +133,14 @@ body,
     color: #e0e0e0;
 }
 
+/* ================= CARD BODY ================= */
 .descricao {
     color: #a1a1aa;
     font-size: 0.95rem;
     margin-bottom: 25px;
 }
 
+/* Benefícios */
 .secao-beneficios h3 {
     font-size: 0.9rem;
     text-transform: uppercase;
@@ -138,6 +166,7 @@ body,
     font-weight: bold;
 }
 
+/* Selos */
 .secao-selos {
     margin-top: 20px;
     padding-top: 20px;
@@ -173,6 +202,23 @@ body,
     background: #ef4444;
 }
 
+/* Descontos */
+.secao-descontos h4 {
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+    color: #71717a;
+}
+
+.secao-descontos p {
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+}
+
+/* ================= CARD FOOTER ================= */
+.card-footer {
+    margin-top: auto;
+}
+
 .btn-assinar {
     width: 100%;
     padding: 16px;
@@ -181,7 +227,7 @@ body,
     font-weight: 700;
     font-size: 1rem;
     cursor: pointer;
-    margin-top: auto;
+    margin-top: 20px;
     transition: 0.3s;
     background: #fff;
     color: #000;
@@ -197,6 +243,7 @@ body,
     transform: scale(1.02);
 }
 
+/* ================= BADGE ================= */
 .badge-popular {
     position: absolute;
     top: -15px;
@@ -211,16 +258,7 @@ body,
     z-index: 10;
 }
 
-@media (max-width:768px) {
-    .premium-header h1 {
-        font-size: 2rem;
-    }
-
-    .cards-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
+/* ================= GARANTIA ================= */
 .garantia {
     margin-top: 40px;
     color: #71717a;
@@ -228,4 +266,39 @@ body,
     display: flex;
     align-items: center;
     gap: 10px;
+}
+
+/* ================= MEDIA QUERIES ================= */
+@media (max-width: 768px) {
+    .premium-header h1 {
+        font-size: 2rem;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .card {
+        padding: 30px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .premium-header h1 {
+        font-size: 1.6rem;
+    }
+
+    .descricao {
+        font-size: 0.9rem;
+    }
+
+    .preco {
+        font-size: 2rem;
+    }
+
+    .btn-assinar {
+        padding: 14px;
+        font-size: 0.95rem;
+    }
 }
