@@ -1,6 +1,8 @@
 // CardsPremiumTrabalho.jsx
 import React from "react";
-import "../../CSS/Setting/cardsPremiumTrabalho.css";
+// import "../../CSS/Setting/cardsPremiumTrabalho.css";
+
+
 
 const CardsPremiumTrabalho = () => {
   const planos = [
