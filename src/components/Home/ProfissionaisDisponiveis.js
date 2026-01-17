@@ -11,7 +11,7 @@ const ProfissionaisDisponiveis = ({
   setDistancia,
 }) => {
   const [modalOpen, setModalOpen] = useState(false);
-  const [tempDist, setTempDist] = useState(distancia || 10); // valor inicial do slider
+  const [tempDist, setTempDist] = useState(distancia || 10);
 
   const abrirModal = () => setModalOpen(true);
   const fecharModal = () => setModalOpen(false);
@@ -68,8 +68,12 @@ const ProfissionaisDisponiveis = ({
             />
             <span className="spanKM">{tempDist} km</span>
             <div className="modal-buttons">
-              <button onClick={fecharModal} className="btn-cancel">Cancelar</button>
-              <button onClick={confirmarDistancia} className="btn-confirm">Confirmar</button>
+              <button onClick={fecharModal} className="btn-cancel">
+                Cancelar
+              </button>
+              <button onClick={confirmarDistancia} className="btn-confirm">
+                Confirmar
+              </button>
             </div>
           </div>
         </div>
