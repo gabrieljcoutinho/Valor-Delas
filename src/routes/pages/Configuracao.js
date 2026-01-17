@@ -13,8 +13,6 @@ import FotoPerfil from "../../components/Configuracao/FotoPerfil";
 import PremiumTrabalhador from "../../components/Configuracao/PremiumTrabalhador";
 import PremiumContratante from "../../components/Configuracao/PremiumContratante";
 
-
-
 const Configuracao = () => {
   const navigate = useNavigate();
   const userEmail = localStorage.getItem("userEmail");
@@ -28,9 +26,18 @@ const Configuracao = () => {
     if (!userEmail) navigate("/login");
   }, [userEmail, navigate]);
 
+  /* =======================
+     FUNÇÃO DESLOGAR COM ANIMAÇÃO
+  ======================= */
   const deslogar = () => {
-    localStorage.removeItem("userEmail");
-    navigate("/login");
+    const container = document.querySelector(".config-container");
+    container.classList.add("fade-out");
+
+    // Espera animação antes de limpar localStorage e navegar
+    setTimeout(() => {
+      localStorage.removeItem("userEmail");
+      navigate("/login");
+    }, 500); // 500ms → deve ser igual à duração da animação no CSS
   };
 
   return (
@@ -40,7 +47,7 @@ const Configuracao = () => {
         <NomeUsuario email={userEmail} />
         <InfoUsuario />
 
-        {/* 👇 BOTÃO PREMIUM COMO COMPONENTE */}
+        {/* BOTÃO PREMIUM */}
         {userChoice === "trabalhar" && <PremiumTrabalhador />}
         {userChoice === "contratar" && <PremiumContratante />}
       </div>
