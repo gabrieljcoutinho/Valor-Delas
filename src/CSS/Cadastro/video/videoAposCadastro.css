@@ -1,0 +1,76 @@
+/* Container do vídeo */
+.video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    background: black;
+    z-index: 9999;
+    overflow: hidden;
+}
+
+/* Vídeo em tela cheia */
+.video-full {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Botão X para fechar o vídeo */
+.btn-fechar-video {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 50%;
+    border: none;
+
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+
+    font-size: 24px;
+    font-weight: bold;
+
+    cursor: pointer;
+    z-index: 10000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn-fechar-video:hover {
+    background: rgba(0, 0, 0, 0.85);
+    transform: scale(1.1);
+}
+
+.btn-fechar-video:active {
+    transform: scale(0.95);
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .btn-fechar-video {
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+        top: 12px;
+        right: 12px;
+    }
+}
+
+/* Corrige altura real no mobile */
+@supports (height: 100dvh) {
+    .video-container {
+        height: 100dvh;
+    }
+}
