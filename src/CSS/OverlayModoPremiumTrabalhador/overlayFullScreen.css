@@ -4,7 +4,6 @@
     z-index: 1;
 }
 
-
 /* Tela branca sobre tudo */
 .full-screen-white-overlay {
     position: fixed;
@@ -15,6 +14,7 @@
     justify-content: center;
     align-items: center;
     overflow-y: auto;
+    /* Espaçamento interno em telas pequenas */
 }
 
 /* Botão de fechar no canto superior direito */
@@ -34,4 +34,32 @@
 
 .close-full-screen-btn:hover {
     color: #ff0000;
+}
+
+/* ===================== MEDIA QUERIES ===================== */
+
+/* Telas menores que 768px (tablets e mobiles) */
+@media (max-width: 768px) {
+    .full-screen-white-overlay {
+
+        align-items: flex-start;
+        /* Conteúdo inicia no topo em telas pequenas */
+    }
+
+    .close-full-screen-btn {
+        font-size: 28px;
+        top: 12px;
+        right: 12px;
+    }
+}
+
+/* Telas menores que 480px (celulares pequenos) */
+@media (max-width: 480px) {
+
+
+    .close-full-screen-btn {
+        font-size: 24px;
+        top: 8px;
+        right: 8px;
+    }
 }
