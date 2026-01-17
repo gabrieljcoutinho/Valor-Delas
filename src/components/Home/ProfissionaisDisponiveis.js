@@ -1,8 +1,6 @@
 import React from "react";
 import LocalizacaoInput from "../../components/Home/LocalizacaoInput";
 import "../../CSS/Contratar/cardBusca.css";
-// import "../../src/CSS/Contratar/btnBusca.css";
-// import "../../src/CSS/Contratar/inputDistancia.css";
 
 const ProfissionaisDisponiveis = ({
   servicos,
@@ -33,14 +31,20 @@ const ProfissionaisDisponiveis = ({
           )}
         </div>
 
+        {/* 🔹 Campo de distância ao lado do botão */}
         <div className="field-range">
-
-
-
+          <input
+            type="number"
+            min="0"
+            value={distancia}
+            onChange={(e) => setDistancia(e.target.value)}
+            placeholder="Km Max"
+            className="input-distancia"
+          />
         </div>
 
         <button className="btn-buscar">
-          <i className="ri-search-line"></i>
+          <i className="ri-search-line"></i> Buscar
         </button>
       </div>
     </div>
