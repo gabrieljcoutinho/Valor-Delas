@@ -7,32 +7,26 @@
 }
 
 /* ================= RESET ================= */
-*,
-*::before,
-*::after {
+body,
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-body {
-    font-family: 'Inter', sans-serif;
-    background: var(--dark-bg);
-    color: #fff;
-    overflow-y: auto;
-    /* garante scroll vertical */
 }
 
 /* ================= CONTAINER PRINCIPAL ================= */
 .premium-container {
     width: 100%;
     min-height: 100vh;
+    background: var(--dark-bg);
     padding: 60px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
     overflow-y: auto;
-    /* scroll se conteúdo maior que a tela */
+    /* ← permite scroll vertical */
 }
 
 /* ================= HEADER ================= */
@@ -47,12 +41,6 @@ body {
     background: linear-gradient(to right, #fff, #888);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-}
-
-.premium-header p {
-    margin-top: 10px;
-    color: #a1a1aa;
-    font-size: 1rem;
 }
 
 /* ================= GRID DE CARDS ================= */
@@ -85,11 +73,10 @@ body {
     display: flex;
     flex-direction: column;
     height: auto;
-    /* altura automática */
+    /* ← altura automática para scroll */
     backdrop-filter: blur(10px);
 }
 
-/* Card Dourado com animação */
 .card-dourado {
     border: 3px solid transparent;
     background-clip: padding-box;
@@ -115,9 +102,6 @@ body {
 
 .preco-container {
     margin-bottom: 10px;
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
 }
 
 .preco {
@@ -202,23 +186,7 @@ body {
     background: #ef4444;
 }
 
-/* Descontos */
-.secao-descontos h4 {
-    font-size: 0.85rem;
-    margin-bottom: 8px;
-    color: #71717a;
-}
-
-.secao-descontos p {
-    font-size: 0.8rem;
-    margin-bottom: 5px;
-}
-
-/* ================= CARD FOOTER ================= */
-.card-footer {
-    margin-top: auto;
-}
-
+/* ================= BOTÕES ================= */
 .btn-assinar {
     width: 100%;
     padding: 16px;
@@ -227,7 +195,7 @@ body {
     font-weight: 700;
     font-size: 1rem;
     cursor: pointer;
-    margin-top: 20px;
+    margin-top: auto;
     transition: 0.3s;
     background: #fff;
     color: #000;
@@ -281,24 +249,5 @@ body {
 
     .card {
         padding: 30px 20px;
-    }
-}
-
-@media (max-width: 480px) {
-    .premium-header h1 {
-        font-size: 1.6rem;
-    }
-
-    .descricao {
-        font-size: 0.9rem;
-    }
-
-    .preco {
-        font-size: 2rem;
-    }
-
-    .btn-assinar {
-        padding: 14px;
-        font-size: 0.95rem;
     }
 }
