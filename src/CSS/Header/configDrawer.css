@@ -12,6 +12,12 @@
     font-size: 1rem;
     width: 100%;
     text-align: left;
+    transition: color 0.3s ease;
+}
+
+.config-link:hover {
+    color: #ccc;
+    /* Feedback visual no link */
 }
 
 .config-link .config-icon {
@@ -25,11 +31,14 @@
 .config-modal {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.7);
+    /* Escureci um pouco mais para dar destaque */
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 9998;
+    backdrop-filter: blur(4px);
+    /* Efeito de desfoque no fundo */
 }
 
 /* =========================
@@ -40,23 +49,46 @@
     background: #fff;
     width: 100%;
     height: 100%;
-    padding: 20px;
+    padding: 60px 20px 20px;
+    /* Aumentei o padding superior para o botão não sobrepor textos */
     overflow-y: auto;
     z-index: 9999;
 }
 
 /* =========================
-   BOTÃO FECHAR
+   BOTÃO FECHAR (CORRIGIDO)
    ========================= */
 .config-close {
     position: absolute;
     top: 20px;
     right: 20px;
-    font-size: 2rem;
-    background: none;
+    font-size: 2.5rem;
+    /* Um pouco maior para facilitar o clique */
+    background: transparent;
     border: none;
     cursor: pointer;
     color: #252525;
-    transition: transform 0.2s ease, opacity 0.2s ease;
-    z-index: 10000;
+    z-index: 10001;
+    /* Garante que está acima de TODO o conteúdo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    line-height: 0;
+    /* Removido opacity da transição para evitar que desapareça */
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.config-close:hover {
+    transform: scale(1.1);
+    /* Aumenta levemente */
+    color: red;
+    /* Muda para vermelho em vez de sumir */
+    opacity: 1 !important;
+    /* Força a visibilidade máxima */
+}
+
+.config-close i {
+    pointer-events: none;
+    /* Garante que o clique seja registrado no botão, não apenas no ícone */
 }
