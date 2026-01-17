@@ -3,7 +3,7 @@ import EscolhaServicos from "../Home/EscolhaServico";
 import CardBuscaTrabalho from "../Home/CardBuscaTrabalho";
 
 // import "../../src/CSS/Contratar/index.css";
-import "../../CSS/Contratar/cardBuscaTrabalho.css";
+import "../../CSS/Contratar/card/cardBuscaTrabalho.css";
 
 const Trabalhar = ({ servicosIniciais }) => {
   const [servicos, setServicos] = useState(servicosIniciais || []);
