@@ -18,15 +18,14 @@ const CardsPremiunsContrato = () => {
     {
       id: "bronze",
       titulo: "Plano Bronze 🥉 – Visibilidade Básica",
-      preco: "10,90",
+      preco: "10,00",
       periodo: "/mês",
       descricao: "Para quem está começando ou pega poucos serviços",
       beneficios: [
-        "Perfil ativo no app",
-        "Pode receber propostas",
         "Mensagens limitadas (10/dia)",
+        "Fotos e arquivos bloqueados",
         "Aparece nas buscas padrão",
-        "Selos básicos"
+        "Chat bloqueado"
       ],
       selos: {
         verde: ["Serviço recorrente"],
@@ -45,19 +44,13 @@ const CardsPremiunsContrato = () => {
         "Destaque visual no perfil",
         "Selo 'verificada'",
         "Mensagens limitadas (20/dia)",
-        "Prioridade média no algoritmo",
-        "Pode responder primeiro às propostas"
+        "Fotos e arquivos desbloqueados",
       ],
       selos: {
         verde: ["Serviço recorrente", "Poucas vagas", "Disponível a partir de amanhã", "Horário flexível"],
         amarelo: ["Cliente confiável", "Bom trabalhador", "Contratada com frequência"],
         vermelho: ["Não aceito serviço hoje", "Trabalho pausado"]
       },
-      descontos: [
-        "3 meses: R$ 27,90 → R$ 9,30/mês",
-        "6 meses: R$ 49,90 → R$ 8,30/mês"
-      ],
-      destaque: true
     },
     {
       id: "dourado",
