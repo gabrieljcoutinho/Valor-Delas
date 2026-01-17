@@ -49,21 +49,35 @@ const ProfissionaisDisponiveis = ({
         </button>
       </div>
 
-      {/* MODAL DE DISTÂNCIA */}
+      {/* MODAL MODERNO DE DISTÂNCIA */}
       {modalDistancia && (
         <div className="modal-overlay" onClick={() => setModalDistancia(false)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={() => setModalDistancia(false)}>
+              ✕
+            </button>
             <h3>Escolha a distância máxima</h3>
-            <input
-              type="range"
-              min="0"
-              max="50"
-              value={distancia}
-              onChange={(e) => setDistancia(parseInt(e.target.value))}
-              className="slider-distancia"
-            />
-            <p>{distancia} km</p>
-            <button onClick={() => setModalDistancia(false)}>Confirmar</button>
+
+            <div className="slider-wrapper">
+              <input
+                type="range"
+                min="0"
+                max="50"
+                value={distancia}
+                onChange={(e) => setDistancia(parseInt(e.target.value))}
+                className="slider-distancia"
+              />
+              <div
+                className="slider-value"
+                style={{ left: `${(distancia / 50) * 100}%` }}
+              >
+                {distancia} km
+              </div>
+            </div>
+
+            <button className="confirm-btn" onClick={() => setModalDistancia(false)}>
+              Confirmar
+            </button>
           </div>
         </div>
       )}
