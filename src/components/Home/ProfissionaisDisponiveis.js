@@ -31,15 +31,30 @@ const ProfissionaisDisponiveis = ({
           )}
         </div>
 
-        {/* 🔹 Campo de distância ao lado do botão */}
+        {/* 🔹 Campo de distância com input e slider */}
         <div className="field-range">
           <input
             type="number"
             min="0"
+            max="50"
             value={distancia}
-            onChange={(e) => setDistancia(e.target.value)}
+            onChange={(e) => {
+              let val = parseInt(e.target.value) || 0;
+              if (val > 50) val = 50;
+              if (val < 0) val = 0;
+              setDistancia(val);
+            }}
             placeholder="Km Max"
             className="input-distancia"
+          />
+
+          <input
+            type="range"
+            min="0"
+            max="50"
+            value={distancia}
+            onChange={(e) => setDistancia(parseInt(e.target.value))}
+            className="slider-distancia"
           />
         </div>
 
