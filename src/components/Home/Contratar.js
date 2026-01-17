@@ -4,10 +4,10 @@ import ProfissionaisDisponiveis from "../Home/ProfissionaisDisponiveis";
 
 import "../../CSS/Contratar/index.css";
 import "../../CSS/Contratar/headerImg.css";
-import "../../CSS/Contratar/filtroServico.css";
+import "../../CSS/Contratar/filtro/filtroServico.css";
 import "../../CSS/Contratar/mediaScrenn.css";
 import "../../CSS/Contratar/banner/bannerParaTrocarTrabalho.css";
-import "../../CSS/Contratar/btnBusca.css";
+import "../../CSS/Contratar/btn/btnBusca.css";
 
 const Contratar = () => {
   const [servicos, setServicos] = useState([]);
