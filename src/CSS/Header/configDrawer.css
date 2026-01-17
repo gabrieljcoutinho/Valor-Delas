@@ -60,7 +60,3 @@
     transition: transform 0.2s ease, opacity 0.2s ease;
     z-index: 10000;
 }
-
-.config-close:hover {
-    transform: scale(1.1);
-}
