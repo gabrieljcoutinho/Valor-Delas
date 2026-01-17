@@ -133,3 +133,113 @@
         width: 100%;
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Overlay full screen */
+.overlay-modal {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* Modal central */
+.modal-content {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    color: #000000;
+    /* TODO o texto em preto */
+    font-weight: 500;
+}
+
+.modal-content h3,
+.modal-content span,
+.modal-content p {
+    color: #000000;
+    /* força texto preto em títulos e spans */
+}
+
+/* Slider */
+.slider {
+    width: 100%;
+    margin: 1rem 0;
+}
+
+/* Botões */
+.modal-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+    gap: 10px;
+}
+
+.btn-cancel {
+    flex: 1;
+    padding: 10px 16px;
+    background-color: #e74c3c;
+    /* vermelho */
+    color: white;
+    /* texto branco no botão */
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-cancel:hover {
+    background-color: #c0392b;
+}
+
+.btn-confirm {
+    flex: 1;
+    padding: 10px 16px;
+    background-color: #007bff;
+    color: white;
+    /* texto branco no botão */
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-confirm:hover {
+    background-color: #0056b3;
+}
