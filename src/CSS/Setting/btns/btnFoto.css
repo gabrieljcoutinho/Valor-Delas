@@ -1,0 +1,63 @@
+/* Container das opções */
+.opcoes-box {
+    display: flex;
+    flex-direction: row;
+    /* mantém lado a lado */
+    gap: 10px;
+    /* espaço entre os botões */
+    justify-content: center;
+    /* centraliza horizontalmente */
+    align-items: center;
+    /* centraliza verticalmente */
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+    overflow-x: auto;
+    /* permite scroll horizontal se não couber */
+    -webkit-overflow-scrolling: touch;
+    /* suaviza scroll no mobile */
+}
+
+/* Botões de foto */
+.btnDaFoto {
+    flex: 0 0 auto;
+    /* impede que encolham demais */
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    background: linear-gradient(135deg, #6c63ff, #3f3fff);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+    /* texto não quebra */
+}
+
+.btnDaFoto:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg, #5a52e6, #2e2eff);
+}
+
+.btnDaFoto:active {
+    transform: translateY(1px);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Remove qualquer quebra de layout no mobile */
+@media (max-width: 400px) {
+    .opcoes-box {
+        gap: 8px;
+        padding: 8px;
+    }
+
+    .btnDaFoto {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+}
