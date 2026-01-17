@@ -1,0 +1,13 @@
+.premium-container {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--dark-bg);
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    overflow-y: auto;
+    /* ← permite scroll vertical */
+}
