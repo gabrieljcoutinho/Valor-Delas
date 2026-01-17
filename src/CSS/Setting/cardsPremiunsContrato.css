@@ -26,7 +26,6 @@ body,
     color: #fff;
     font-family: 'Inter', sans-serif;
     overflow-y: auto;
-    /* ← permite scroll vertical */
 }
 
 /* ================= HEADER ================= */
@@ -73,10 +72,10 @@ body,
     display: flex;
     flex-direction: column;
     height: auto;
-    /* ← altura automática para scroll */
     backdrop-filter: blur(10px);
 }
 
+/* ================= CARDS DOURADO ================= */
 .card-dourado {
     border: 3px solid transparent;
     background-clip: padding-box;
@@ -85,13 +84,80 @@ body,
 .card-wrapper:has(.card-dourado) {
     background: linear-gradient(90deg, #d3a131, #ffcf67, #d3a131);
     background-size: 200% auto;
-    animation: borderGlow 3s linear infinite;
+    animation: borderGlowDourado 3s linear infinite;
 }
 
-@keyframes borderGlow {
+@keyframes borderGlowDourado {
     to {
         background-position: 200% center;
     }
+}
+
+.card-dourado .preco {
+    color: #ffcf67;
+}
+
+.card-dourado .btn-assinar {
+    background: var(--gold);
+    color: #000;
+}
+
+/* ================= CARDS PRATA ================= */
+.card-prata {
+    border: 3px solid transparent;
+    background-clip: padding-box;
+}
+
+.card-wrapper:has(.card-prata) {
+    background: linear-gradient(90deg, #e0e0e0, #909090, #e0e0e0);
+    background-size: 200% auto;
+    animation: borderGlowPrata 3s linear infinite;
+}
+
+@keyframes borderGlowPrata {
+    to {
+        background-position: 200% center;
+    }
+}
+
+.card-prata .preco {
+    color: #e0e0e0;
+}
+
+.card-prata .btn-assinar {
+    background: var(--silver);
+    color: #000;
+}
+
+/* ================= CARDS BRONZE ================= */
+/* ================= CARD BRONZE ALTURA ================= */
+.card-bronze {
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    min-height: 500px;
+    /* Aumenta a altura mínima do card bronze */
+}
+
+
+.card-wrapper:has(.card-bronze) {
+    background: linear-gradient(90deg, #cd7f32, #8b4513, #cd7f32);
+    background-size: 200% auto;
+    animation: borderGlowBronze 3s linear infinite;
+}
+
+@keyframes borderGlowBronze {
+    to {
+        background-position: 200% center;
+    }
+}
+
+.card-bronze .preco {
+    color: #cd7f32;
+}
+
+.card-bronze .btn-assinar {
+    background: var(--bronze);
+    color: #fff;
 }
 
 /* ================= CARD HEADER ================= */
@@ -107,14 +173,6 @@ body,
 .preco {
     font-size: 2.5rem;
     font-weight: 800;
-}
-
-.card-dourado .preco {
-    color: #ffcf67;
-}
-
-.card-prata .preco {
-    color: #e0e0e0;
 }
 
 /* ================= CARD BODY ================= */
@@ -197,13 +255,6 @@ body,
     cursor: pointer;
     margin-top: auto;
     transition: 0.3s;
-    background: #fff;
-    color: #000;
-}
-
-.card-dourado .btn-assinar {
-    background: var(--gold);
-    color: #000;
 }
 
 .btn-assinar:hover {
