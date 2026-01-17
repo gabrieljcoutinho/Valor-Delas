@@ -1,0 +1,23 @@
+.btn-assinar {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    border: none;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: auto;
+    transition: 0.3s;
+    background: #fff;
+    color: #000;
+}
+
+.card-dourado .btn-assinar {
+    background: var(--gold);
+    color: #000;
+}
+
+.btn-assinar:hover {
+    filter: brightness(1.1);
+    transform: scale(1.02);
+}
