@@ -1,7 +1,5 @@
 // CardsPremiumTrabalho.jsx
-import React from "react";
-
-
+import React, { useState } from "react";
 
 const CardsPremiumTrabalho = () => {
   const planos = [
@@ -9,18 +7,18 @@ const CardsPremiumTrabalho = () => {
       id: "bronze",
       titulo: "Modo Essencial 🥉",
       preco: "R$: 10,00",
-         periodo: "/mês",
+      periodo: "/mês",
       descricao: "Para quem está começando ou pega poucos serviços.",
       beneficios: [
         "Mensagens limitadas (10/dia)",
         "Fotos e arquivos bloqueados",
-        "Aparece nas buscas padrão"
+        "Aparece nas buscas padrão",
       ],
       selos: {
         verde: ["Serviço recorrente"],
         amarelo: ["Cliente confiável"],
-        vermelho: ["Trabalho pausado"]
-      }
+        vermelho: ["Trabalho pausado"],
+      },
     },
     {
       id: "prata",
@@ -33,17 +31,16 @@ const CardsPremiumTrabalho = () => {
         "Destaque visual no perfil",
         "Selo 'verificada'",
         "Mensagens limitadas (20/dia)",
-                "Fotos e arquivos desbloqueados",
+        "Fotos e arquivos desbloqueados",
         "Prioridade média no algoritmo",
-        "Pode responder primeiro às propostas"
+        "Pode responder primeiro às propostas",
       ],
       selos: {
         verde: ["Serviço recorrente", "Poucas vagas", "Disponível a partir de amanhã", "Horário flexível"],
         amarelo: ["Cliente confiável", "Bom trabalhador", "Contratada com frequência"],
-        vermelho: ["Não aceito serviço hoje", "Trabalho pausado"]
+        vermelho: ["Não aceito serviço hoje", "Trabalho pausado"],
       },
-
-      destaque: true
+      destaque: true,
     },
     {
       id: "dourado",
@@ -56,15 +53,22 @@ const CardsPremiumTrabalho = () => {
         "Selo 'Profissional Premium'",
         "Destaque visual avançado (borda dourada)",
         "Mensagens ilimitadas",
-        "Profissionais aparecem em 'recomendados'"
+        "Profissionais aparecem em 'recomendados'",
       ],
       selos: {
         verde: ["Serviço recorrente", "Poucas vagas", "Disponível a partir de amanhã", "Horário flexível"],
         amarelo: ["Cliente confiável", "Bom trabalhador", "Contratada com frequência", "Profissional pontual", "Atendimento excelente"],
-        vermelho: ["Agenda cheia", "Voltarei em breve"]
-      }
-    }
+        vermelho: ["Agenda cheia", "Voltarei em breve"],
+      },
+    },
   ];
+
+  // Estado para armazenar apenas o plano atualmente assinado
+  const [planoAssinado, setPlanoAssinado] = useState(null);
+
+  const handleAssinar = (id) => {
+    setPlanoAssinado(id); // marca apenas o plano clicado
+  };
 
   return (
     <div className="premium-container">
@@ -75,39 +79,30 @@ const CardsPremiumTrabalho = () => {
 
       <div className="cards-grid">
         {planos.map((plano) => (
-          <div key={plano.id} className={`card-wrapper ${plano.destaque ? 'destaque' : ''}`}>
-            {plano.destaque && (
-              <div className="badge-popular">Mais Popular</div>
-            )}
+          <div key={plano.id} className={`card-wrapper ${plano.destaque ? "destaque" : ""}`}>
+            {plano.destaque && <div className="badge-popular">Mais Popular</div>}
 
             <div className={`card card-${plano.id}`}>
-              {/* Header */}
               <div className="card-header">
                 <h2>{plano.titulo}</h2>
                 <div className="preco-container">
                   <span className="preco">{plano.preco}</span>
                   {plano.periodo && <span className="periodo">{plano.periodo}</span>}
                 </div>
-                {plano.precoOpcional && (
-                  <span className="preco-opcional">{plano.precoOpcional}</span>
-                )}
               </div>
 
-              {/* Body */}
               <div className="card-body">
                 <p className="descricao">{plano.descricao}</p>
 
-                {/* Benefícios */}
                 <div className="secao-beneficios">
                   <h3>✓ Benefícios</h3>
                   <ul>
-                    {plano.beneficios.map((beneficio, idx) => (
-                      <li key={idx}>{beneficio}</li>
+                    {plano.beneficios.map((b, idx) => (
+                      <li key={idx}>{b}</li>
                     ))}
                   </ul>
                 </div>
 
-                {/* Selos */}
                 <div className="secao-selos">
                   <h3>Selos Disponíveis</h3>
                   {plano.selos.verde.length > 0 && (
@@ -129,30 +124,21 @@ const CardsPremiumTrabalho = () => {
                     </div>
                   )}
                 </div>
-
-                {/* Descontos */}
-                {plano.descontos && (
-                  <div className="secao-descontos">
-                    <br />
-                    <h4>💰 Descontos</h4>
-                    {plano.descontos.map((desconto, idx) => (
-                      <p key={idx}>{desconto}</p>
-                    ))}
-                  </div>
-                )}
               </div>
 
-              {/* Botão */}
               <div className="card-footer">
-                <br />
-                <button className="btn-assinar">Assinar Agora</button>
+                <button
+                  className={`btn-assinar ${planoAssinado === plano.id ? "assinou" : ""}`}
+                  onClick={() => handleAssinar(plano.id)}
+                >
+                  {planoAssinado === plano.id ? "ASSINADO" : "Assinar Agora"}
+                </button>
               </div>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Garantia */}
       <div className="garantia">
         <span className="garantia-icone">🔒</span>
         <span>Cancele quando quiser • Sem fidelidade</span>
