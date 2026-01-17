@@ -5,7 +5,7 @@ import "../../CSS/Login/index.css";
 import "../../CSS/Login/loginContainer.css";
 import "../../CSS/Login/loginBox.css";
 import "../../CSS/Login/inputSenha.css";
-import "../../CSS/Login/btnLogar.css";
+import "../../CSS/Login/btns/btnLogar.css";
 import "../../CSS/Login/animacao/animacaoDeArrastar.css";
 
 import BtnLogarGoogle from "../../components/Login/BtnLogarGoogle";
