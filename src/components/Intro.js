@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 
 
-import "../CSS/Intro/overlay.css";
-import "../CSS/Intro/background.css";
-import "../CSS/Intro/content.css";
-import "../CSS/Intro/buttons.css";
-import "../CSS/Intro/animations.css";
+import "../CSS/Intro/overlay/overlay.css";
+import "../CSS/Intro/fundo/background.css";
+import "../CSS/Intro/content/content.css";
+import "../CSS/Intro/btns/buttons.css";
+import "../CSS/Intro/animacao/animations.css";
 
 
 import { useNavigate } from "react-router-dom";
