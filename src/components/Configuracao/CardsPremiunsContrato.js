@@ -22,8 +22,9 @@ const planos = [
     preco: "R$ 10,00",
     periodo: "/mês",
     descricao: "Para quem está começando ou pega poucos serviços",
-    beneficios: ["10 Mensagens/dia", "Buscas padrão", "Perfil simples"],
+    beneficios: ["10 Mensagens/dia", "Buscas padrão", "Perfil simples","Medalha de Bronze no perfil"],
     selos: { verde: ["Serviço recorrente"], amarelo: ["Cliente confiável"], vermelho: ["Trabalho pausado"] },
+
   },
   {
     id: "prata",
@@ -33,7 +34,7 @@ const planos = [
     preco: "R$ 20,00",
     periodo: "/mês",
     descricao: "Para quem quer ser contratada com frequência",
-    beneficios: ["Aparece primeiro", "Selo 'Verificada'", "Fotos desbloqueadas"],
+    beneficios: ["Aparece primeiro", "Selo 'Verificada'", "Fotos desbloqueadas",  "Medalha de Prata no perfil"],
     selos: { verde: ["Poucas vagas", "Horário flexível"], amarelo: ["Contratada com frequência"], vermelho: ["Trabalho pausado"] },
   },
   {
@@ -43,7 +44,7 @@ const planos = [
     preco: "R$ 50,00",
     periodo: "/mês",
     descricao: "Para quem quer lotar a agenda",
-    beneficios: ["Prioridade máxima", "Recomendados", "Mensagens ilimitadas"],
+    beneficios: ["Prioridade máxima", "Recomendados", "Mensagens ilimitadas", "Medalha de Ouro no perfil"],
     selos: { verde: ["Disponível amanhã"], amarelo: ["Atendimento excelente"], vermelho: ["Agenda cheia"] },
   },
 ];
