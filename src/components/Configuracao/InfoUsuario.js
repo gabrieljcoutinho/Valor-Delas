@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from "react";
 
 // ===== CSS =====
-import "../../CSS/InformacoesUsuario/btn/botao.css";
+import "../../CSS/InformacoesUsuario/btn/botaoSalvar.css";
 import "../../CSS/InformacoesUsuario/card/CardUsuario.css";
 import "../../CSS/InformacoesUsuario/photo/FotoPerfil.css";
 import "../../CSS/InformacoesUsuario/inputs/InputsUsuario.css";
 import "../../CSS/InformacoesUsuario/overlay/OverlayUsuario.css";
-import "../../CSS/InformacoesUsuario/mostrarFundos.css"; // NOVO IMPORT
+import "../../CSS/InformacoesUsuario/mostrarFundos.css";
+import "../../CSS/InformacoesUsuario/btnSalvarFundo.css";
 
 // ===== IMAGENS IMPORTADAS =====
 import fundo1 from "../../imgs/FundoInfoUser/arvores.webp";
