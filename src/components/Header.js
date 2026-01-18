@@ -5,15 +5,9 @@ import { Link, useLocation } from "react-router-dom";
 import "../CSS/Header/header.css";
 import "../CSS/Header/nav.css";
 import "../CSS/Header/mediaScreen.css";
-
-
 import "../CSS/Header/configContent.css";
-
 import "../CSS/Header/configLink.css";
 import "../CSS/Header/configModal.css";
-
-
-
 import "../CSS/Header/configCloser.css"
 
 
