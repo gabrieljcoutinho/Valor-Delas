@@ -27,6 +27,7 @@ import fundo13 from "../../imgs/FundoInfoUser/trigo.jpg";
 import fundo14 from "../../imgs/FundoInfoUser/espaco.jpg";
 import fundo15 from "../../imgs/FundoInfoUser/ceuEstrelado.jpg";
 import fundo16 from "../../imgs/FundoInfoUser/cidade.jpg";
+import fundo17 from "../../imgs/FundoInfoUser/cidadeNoite.jpg";
 
 const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   // Estados do Modal Principal
@@ -56,7 +57,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const fundos = [
     fundo1, fundo2, fundo3, fundo4, fundo5, fundo6, fundo7,
     fundo8, fundo9, fundo10, fundo11, fundo12, fundo13, fundo14,
-    fundo15, fundo16
+    fundo15, fundo16, fundo17
   ];
 
   useEffect(() => {
