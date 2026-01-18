@@ -9,19 +9,13 @@ const Chat = () => {
   ];
 
   return (
-    <div className="chat-container">
-      <div className="chat-header">
-        <h2>Conversas</h2>
-      </div>
-
-      <div className="lista-perfis">
-        {perfis.map((perfil) => (
-          <div key={perfil.id} className="perfil">
-            <span className="nome">{perfil.nome}</span>
-            <span className="status">{perfil.status}</span>
-          </div>
-        ))}
-      </div>
+    <div className="chat-root">
+      {perfis.map((perfil) => (
+        <div key={perfil.id} className="perfil">
+          <span className="nome">{perfil.nome}</span>
+          <span className="status">{perfil.status}</span>
+        </div>
+      ))}
     </div>
   );
 };
