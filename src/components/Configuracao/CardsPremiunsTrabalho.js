@@ -1,6 +1,6 @@
-// CardsPremiumTrabalho.jsx
 import React, { useState } from "react";
-
+// Certifique-se de criar este arquivo CSS específico
+import "../../CSS/CardsTrabalho/CardsPremiumTrabalho.css";
 
 const CardsPremiumTrabalho = () => {
   const planos = [
@@ -34,14 +34,12 @@ const CardsPremiumTrabalho = () => {
         "Selo 'verificada'",
         "Mensagens limitadas (20/dia)",
         "Fotos e arquivos desbloqueados",
-        "Prioridade média no algoritmo",
-        "Pode responder primeiro às propostas",
-            "Medalha de Prata no perfil"
+        "Medalha de Prata no perfil"
       ],
       selos: {
-        verde: ["Serviço recorrente", "Poucas vagas", "Disponível a partir de amanhã", "Horário flexível"],
-        amarelo: ["Cliente confiável", "Bom trabalhador", "Contratada com frequência"],
-        vermelho: ["Não aceito serviço hoje", "Trabalho pausado"],
+        verde: ["Serviço recorrente", "Horário flexível"],
+        amarelo: ["Bom trabalhador", "Contratada com frequência"],
+        vermelho: ["Trabalho pausado"],
       },
       destaque: true,
     },
@@ -54,56 +52,51 @@ const CardsPremiumTrabalho = () => {
       beneficios: [
         "Prioridade máxima nas buscas",
         "Selo 'Profissional Premium'",
-        "Destaque visual avançado (borda dourada)",
+        "Destaque visual avançado",
         "Mensagens ilimitadas",
-        "Profissionais aparecem em 'recomendados'",
-            "Medalha de Ouro no perfil"
+        "Medalha de Ouro no perfil"
       ],
       selos: {
-        verde: ["Serviço recorrente", "Poucas vagas", "Disponível a partir de amanhã", "Horário flexível"],
-        amarelo: ["Cliente confiável", "Bom trabalhador", "Contratada com frequência", "Profissional pontual", "Atendimento excelente"],
-        vermelho: ["Agenda cheia", "Voltarei em breve"],
+        verde: ["Disponível amanhã", "Horário flexível"],
+        amarelo: ["Profissional pontual", "Atendimento excelente"],
+        vermelho: ["Agenda cheia"],
       },
     },
   ];
 
   const [planoAssinado, setPlanoAssinado] = useState(null);
 
-  const handleAssinar = (id) => {
-    setPlanoAssinado(id);
-  };
-
   return (
-    <div className="premium-container">
-      <div className="premium-header">
+    <div className="trabalhador-premium-container">
+      <div className="trabalhador-premium-header">
         <h1>Escolha seu Plano</h1>
         <p>Destaque-se e conquiste mais oportunidades</p>
       </div>
 
-      <div className="cards-grid">
+      <div className="trabalhador-cards-grid">
         {planos.map((plano) => {
           const isAssinado = planoAssinado === plano.id;
 
           return (
             <div
               key={plano.id}
-              className={`card-wrapper ${plano.destaque ? "destaque" : ""} ${isAssinado ? "card-ativo-flash" : ""}`}
+              className={`trabalhador-card-wrapper ${plano.destaque ? "trabalhador-destaque" : ""}`}
             >
-              {plano.destaque && <div className="badge-popular">Mais Popular</div>}
+              {plano.destaque && <div className="trabalhador-badge-popular">Mais Popular</div>}
 
-              <div className={`card card-${plano.id}`}>
-                <div className="card-header">
+              <div className={`trabalhador-card trabalhador-card-${plano.id} ${isAssinado ? "trabalhador-ativo-flash" : ""}`}>
+                <div className="trabalhador-card-header">
                   <h2>{plano.titulo}</h2>
-                  <div className="preco-container">
-                    <span className="preco">{plano.preco}</span>
-                    {plano.periodo && <span className="periodo">{plano.periodo}</span>}
+                  <div className="trabalhador-preco-container">
+                    <span className="trabalhador-preco">{plano.preco}</span>
+                    <span className="trabalhador-periodo">{plano.periodo}</span>
                   </div>
                 </div>
 
-                <div className="card-body">
-                  <p className="descricao">{plano.descricao}</p>
+                <div className="trabalhador-card-body">
+                  <p className="trabalhador-descricao">{plano.descricao}</p>
 
-                  <div className="secao-beneficios">
+                  <div className="trabalhador-secao-beneficios">
                     <h3>✓ Benefícios</h3>
                     <ul>
                       {plano.beneficios.map((b, idx) => (
@@ -112,33 +105,24 @@ const CardsPremiumTrabalho = () => {
                     </ul>
                   </div>
 
-                  <div className="secao-selos">
+                  <div className="trabalhador-secao-selos">
                     <h3>Selos Disponíveis</h3>
-                    {plano.selos.verde.length > 0 && (
-                      <div className="selo-linha">
-                        <span className="selo-dot verde"></span>
-                        <span>{plano.selos.verde.join(", ")}</span>
-                      </div>
-                    )}
-                    {plano.selos.amarelo.length > 0 && (
-                      <div className="selo-linha">
-                        <span className="selo-dot amarelo"></span>
-                        <span>{plano.selos.amarelo.join(", ")}</span>
-                      </div>
-                    )}
-                    {plano.selos.vermelho.length > 0 && (
-                      <div className="selo-linha">
-                        <span className="selo-dot vermelho"></span>
-                        <span>{plano.selos.vermelho.join(", ")}</span>
-                      </div>
-                    )}
+                    {Object.entries(plano.selos).map(([cor, lista]) => (
+                      lista.length > 0 && (
+                        <div key={cor} className="trabalhador-selo-linha">
+                          <span className={`trabalhador-selo-dot trabalhador-dot-${cor}`}></span>
+                          <span>{lista.join(", ")}</span>
+                        </div>
+                      )
+                    ))}
                   </div>
                 </div>
 
-                <div className="card-footer">
+                <div className="trabalhador-card-footer">
                   <button
-                    className={`btn-assinar ${isAssinado ? "btn-sucesso" : ""}`}
-                    onClick={() => handleAssinar(plano.id)}
+                    className={`trabalhador-btn-assinar ${isAssinado ? "trabalhador-btn-sucesso" : ""}`}
+                    onClick={() => setPlanoAssinado(plano.id)}
+                    disabled={isAssinado}
                   >
                     {isAssinado ? "ASSINADO" : "Assinar Agora"}
                   </button>
@@ -149,9 +133,8 @@ const CardsPremiumTrabalho = () => {
         })}
       </div>
 
-      <div className="garantia">
-        <span className="garantia-icone">🔒</span>
-        <span>Cancele quando quiser • Sem fidelidade</span>
+      <div className="trabalhador-garantia">
+        <span>🔒 Cancele quando quiser • Sem fidelidade</span>
       </div>
     </div>
   );
