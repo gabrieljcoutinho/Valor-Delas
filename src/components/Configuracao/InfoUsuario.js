@@ -37,6 +37,10 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [estado, setEstado] = useState("");
   const [uf, setUf] = useState("");
 
+  // ESTADOS PARA COR DA LETRA
+  const [corSelecionada, setCorSelecionada] = useState("#000000"); // Cor no overlay
+  const [corSalva, setCorSalva] = useState("#000000"); // Cor aplicada ao card
+
   const [fotoPerfil, setFotoPerfil] = useState(fotoPerfilProp || null);
   const [dadosUsuario, setDadosUsuario] = useState(null);
   const [erros, setErros] = useState({});
@@ -79,12 +83,15 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
     setErros(novosErros);
     if (Object.keys(novosErros).length > 0) return;
 
+    // Salva a cor escolhida junto com os dados
+    setCorSalva(corSelecionada);
     setDadosUsuario({ nome, idade, telefone, preco, estado, uf });
     fecharOverlay();
   };
 
   return (
     <>
+      {/* CARD PRINCIPAL */}
       <div
         className={`info-usuario-card ${dadosUsuario ? "preenchido" : "vazio"}`}
         onClick={abrirOverlay}
@@ -92,6 +99,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
           backgroundImage: fundoCard ? `url(${fundoCard})` : "none",
           backgroundSize: "cover",
           backgroundPosition: "center",
+          color: corSalva // APLICA A COR SALVA
         }}
       >
         {fotoPerfil && (
@@ -104,7 +112,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
         <div className="info-resumo">
           {dadosUsuario ? (
             <>
-              <strong>{dadosUsuario.nome}</strong>
+              <strong style={{ color: corSalva }}>{dadosUsuario.nome}</strong>
               <div>{dadosUsuario.idade} anos • {dadosUsuario.telefone}</div>
               <div>{dadosUsuario.estado} ({dadosUsuario.uf})</div>
               <div>R$ {dadosUsuario.preco}</div>
@@ -115,6 +123,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
         </div>
       </div>
 
+      {/* OVERLAY DE EDIÇÃO */}
       {abrir && (
         <div className={`info-overlay ${animacao}`}>
           <div className="info-overlay-header">
@@ -135,33 +144,65 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                 <input
                   value={valor}
                   placeholder={placeholder}
+                  className={erros[campo] ? "input-erro" : ""}
                   maxLength={campo === "uf" ? 2 : undefined}
                   onChange={(e) =>
                     setter(campo === "uf" ? e.target.value.toUpperCase() : e.target.value)
                   }
                 />
 
+                {/* ABAIXO DO CAMPO UF APARECEM AS OPÇÕES DE COR E FUNDO */}
                 {campo === "uf" && (
-                  <div className="wrapper-botao-fundo">
-                    <button
-                      className="btn-fundo-card"
-                      onClick={() => setMostrarFundos(!mostrarFundos)}
-                    >
-                      Fundo Card
-                    </button>
+                  <div className="controles-estilo-container">
 
-                    {mostrarFundos && (
-                      <div className="container-selecao-fundos">
-                        {fundos.map((img, index) => (
-                          <div
-                            key={index}
-                            onClick={() => setFundoCard(img)}
-                            className={`fundo-opcao ${fundoCard === img ? "selecionado" : ""}`}
-                            style={{ backgroundImage: `url(${img})` }}
-                          />
-                        ))}
+                    {/* SELETOR DE COR DA LETRA */}
+                    <div className="seletor-cor-letra">
+                      <p>Cor da Letra:</p>
+                      <div className="circulos-cores">
+                        <div
+                          className={`circulo-cor preto ${corSelecionada === "#000000" ? "ativo" : ""}`}
+                          onClick={() => setCorSelecionada("#000000")}
+                          style={{
+                            backgroundColor: "#000000",
+                            width: "30px", height: "30px", borderRadius: "50%",
+                            cursor: "pointer", border: corSelecionada === "#000000" ? "3px solid #007bff" : "1px solid #ccc"
+                          }}
+                        />
+                        <div
+                          className={`circulo-cor branco ${corSelecionada === "#ffffff" ? "ativo" : ""}`}
+                          onClick={() => setCorSelecionada("#ffffff")}
+                          style={{
+                            backgroundColor: "#ffffff",
+                            width: "30px", height: "30px", borderRadius: "50%",
+                            cursor: "pointer", border: corSelecionada === "#ffffff" ? "3px solid #007bff" : "1px solid #ccc"
+                          }}
+                        />
                       </div>
-                    )}
+                    </div>
+
+                    {/* SELETOR DE FUNDO (CÓDIGO ORIGINAL) */}
+                    <div className="wrapper-botao-fundo">
+                      <button
+                        className="btn-fundo-card"
+                        onClick={() => setMostrarFundos(!mostrarFundos)}
+                      >
+                        Fundo Card
+                      </button>
+
+                      {mostrarFundos && (
+                        <div className="container-selecao-fundos">
+                          {fundos.map((img, index) => (
+                            <div
+                              key={index}
+                              onClick={() => setFundoCard(img)}
+                              className={`fundo-opcao ${fundoCard === img ? "selecionado" : ""}`}
+                              style={{ backgroundImage: `url(${img})` }}
+                            />
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
                   </div>
                 )}
               </div>
