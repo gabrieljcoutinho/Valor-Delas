@@ -48,7 +48,7 @@ const Chat = () => {
               <div className="perfil-info">
                 <span className="perfil-nome">{perfil.nome}</span>
                 <span className={`perfil-status ${isOnline ? "online" : "offline"}`}>
-                  {isOnline ? "Online agora" : "Offline"}
+                  {isOnline ? "Online" : "Offline"}
                 </span>
               </div>
             </div>
