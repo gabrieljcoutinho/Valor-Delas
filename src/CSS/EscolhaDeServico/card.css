@@ -30,7 +30,7 @@
 }
 
 .card-opcao#limpar:hover:not(.active) {
-    background-image: url("../../imgs/limpar.jpg");
+    background-image: url("../../imgs/Intro//limpar.jpg");
     color: rgba(255, 255, 255, 0.9);
 }
 
@@ -59,7 +59,7 @@
 }
 
 .card-opcao#limpar.active {
-    background-image: url("../../imgs/limpar.jpg");
+    background-image: url("../../imgs/Intro/limpar.jpg");
 }
 
 .card-opcao#baba.active {
