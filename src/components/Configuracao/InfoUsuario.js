@@ -1,10 +1,21 @@
 import React, { useState, useEffect } from "react";
 
+// ===== CSS =====
 import "../../CSS/InformacoesUsuario/btn/botao.css";
 import "../../CSS/InformacoesUsuario/card/CardUsuario.css";
 import "../../CSS/InformacoesUsuario/photo/FotoPerfil.css";
 import "../../CSS/InformacoesUsuario/inputs/InputsUsuario.css";
 import "../../CSS/InformacoesUsuario/overlay/OverlayUsuario.css";
+
+// ===== IMAGENS IMPORTADAS (OBRIGATÓRIO NO REACT) =====
+import fundo1 from "../../imgs/FundoInfoUser/arvores.webp";
+import fundo2 from "../../imgs/FundoInfoUser/campo.jpg";
+import fundo3 from "../../imgs/FundoInfoUser/cidade.jpg";
+import fundo4 from "../../imgs/FundoInfoUser/montanha.jpg";
+import fundo5 from "../../imgs/FundoInfoUser/praia.jpg";
+import fundo6 from "../../imgs/FundoInfoUser/floresta.jpg";
+import fundo7 from "../../imgs/FundoInfoUser/noite.jpg";
+import fundo8 from "../../imgs/FundoInfoUser/lago.jpg";
 
 const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [abrir, setAbrir] = useState(false);
@@ -23,22 +34,18 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
 
   // 👉 FUNDO DO CARD
   const [fundoCard, setFundoCard] = useState(null);
+  const [mostrarFundos, setMostrarFundos] = useState(false);
 
-  // 👉 IMAGENS DISPONÍVEIS
+  // 👉 LISTA DE FUNDOS
   const fundos = [
-    "../../imgs/FundoInfoUser/arvores.webp",
-    "../../imgs/FundoInfoUser/campo.jpg",
-    "../../imgs/FundoInfoUser/",
-        "../../imgs/FundoInfoUser/",
-    "../../imgs/FundoInfoUser/",
-    "../../imgs/FundoInfoUser/",
-        "../../imgs/FundoInfoUser/",
-    "../../imgs/FundoInfoUser/",
-    "../../imgs/FundoInfoUser/",
-        "../../imgs/FundoInfoUser/",
-    "../../imgs/FundoInfoUser/",
-    "../../imgs/FundoInfoUser/",
-        "../../imgs/FundoInfoUser/",
+    fundo1,
+    fundo2,
+    fundo3,
+    fundo4,
+    fundo5,
+    fundo6,
+    fundo7,
+    fundo8,
   ];
 
   useEffect(() => {
@@ -58,16 +65,6 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
     }, 300);
   };
 
-  const formatarTelefone = (numero) => {
-    const numeros = numero.replace(/\D/g, "");
-    if (numeros.length <= 2) return numeros;
-
-    const ddd = numeros.slice(0, 2);
-    const corpo = numeros.slice(2);
-
-    return `(${ddd}) ${corpo.slice(0, corpo.length - 4)}-${corpo.slice(-4)}`;
-  };
-
   const salvarInformacoes = () => {
     const novosErros = {};
 
@@ -84,8 +81,8 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
     setDadosUsuario({
       nome,
       idade,
-      telefone: formatarTelefone(telefone),
-      preco: preco.includes(",") ? preco : `${preco},00`,
+      telefone,
+      preco,
       estado,
       uf,
     });
@@ -102,7 +99,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
         }`}
         onClick={abrirOverlay}
         style={{
-          backgroundImage: fundoCard ? `url(${fundoCard})` : undefined,
+          backgroundImage: fundoCard ? `url(${fundoCard})` : "none",
           backgroundSize: "cover",
           backgroundPosition: "center",
         }}
@@ -118,16 +115,14 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
           {dadosUsuario ? (
             <>
               <strong>{dadosUsuario.nome}</strong>
-              <div className="linha-detalhe">
-                {dadosUsuario.idade} anos • {dadosUsuario.telefone} •{" "}
-                {dadosUsuario.estado} ({dadosUsuario.uf})
+              <div>
+                {dadosUsuario.idade} anos • {dadosUsuario.telefone}
               </div>
-              <div className="linha-preco">R$ {dadosUsuario.preco}</div>
+              <div>{dadosUsuario.estado} ({dadosUsuario.uf})</div>
+              <div>R$ {dadosUsuario.preco}</div>
             </>
           ) : (
-            <span className="texto-vazio">
-              ➕ Adicionar informações do usuário
-            </span>
+            <span>➕ Adicionar informações do usuário</span>
           )}
         </div>
       </div>
@@ -137,17 +132,15 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
         <div className={`info-overlay ${animacao}`}>
           <div className="info-overlay-header">
             <h2>Informações do Usuário</h2>
-            <button className="btn-fechar" onClick={fecharOverlay}>
-              ✕
-            </button>
+            <button onClick={fecharOverlay}>✕</button>
           </div>
 
           <div className="info-overlay-conteudo">
             {[
-              ["nome", nome, setNome, "Nome completo"],
+              ["nome", nome, setNome, "Nome"],
               ["idade", idade, setIdade, "Idade"],
-              ["telefone", telefone, setTelefone, "Telefone / WhatsApp"],
-              ["preco", preco, setPreco, "Preço do serviço (R$)"],
+              ["telefone", telefone, setTelefone, "Telefone"],
+              ["preco", preco, setPreco, "Preço"],
               ["estado", estado, setEstado, "Estado"],
               ["uf", uf, setUf, "UF"],
             ].map(([campo, valor, setter, placeholder]) => (
@@ -163,45 +156,51 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                         : e.target.value
                     )
                   }
-                  className={erros[campo] ? "input-erro" : ""}
                 />
 
-                {erros[campo] && (
-                  <span className="erro">{erros[campo]}</span>
-                )}
-
-                {/* 👉 FUNDO DO CARD ABAIXO DO UF */}
+                {/* 👉 BOTÃO FUNDO CARD ABAIXO DO UF */}
                 {campo === "uf" && (
-                  <div style={{ marginTop: "14px" }}>
-                    <strong>Fundo do card</strong>
-
-                    <div
-                      style={{
-                        display: "flex",
-                        gap: "10px",
-                        marginTop: "8px",
-                      }}
+                  <div style={{ marginTop: "16px" }}>
+                    <button
+                      className="btn-fundo-card"
+                      onClick={() => setMostrarFundos(!mostrarFundos)}
                     >
-                      {fundos.map((img, index) => (
-                        <div
-                          key={index}
-                          onClick={() => setFundoCard(img)}
-                          style={{
-                            width: "70px",
-                            height: "50px",
-                            backgroundImage: `url(${img})`,
-                            backgroundSize: "cover",
-                            backgroundPosition: "center",
-                            borderRadius: "8px",
-                            cursor: "pointer",
-                            border:
-                              fundoCard === img
-                                ? "2px solid red"
-                                : "1px solid #000",
-                          }}
-                        />
-                      ))}
-                    </div>
+                      Fundo Card
+                    </button>
+
+                    {mostrarFundos && (
+                      <div
+                        style={{
+                          marginTop: "12px",
+                          background: "#fff",
+                          padding: "12px",
+                          borderRadius: "10px",
+                          display: "grid",
+                          gridTemplateColumns: "repeat(4, 1fr)",
+                          gap: "10px",
+                        }}
+                      >
+                        {fundos.map((img, index) => (
+                          <div
+                            key={index}
+                            onClick={() => setFundoCard(img)}
+                            style={{
+                              width: "100%",
+                              height: "60px",
+                              backgroundImage: `url(${img})`,
+                              backgroundSize: "cover",
+                              backgroundPosition: "center",
+                              borderRadius: "8px",
+                              cursor: "pointer",
+                              border:
+                                fundoCard === img
+                                  ? "3px solid #ff0055"
+                                  : "1px solid #ccc",
+                            }}
+                          />
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
