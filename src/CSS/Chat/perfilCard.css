@@ -1,0 +1,36 @@
+/* PERFIL CARD */
+
+.perfil-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid #252525;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.perfil-card:hover {
+    background: #f9fafb;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* INFO PERFIL */
+.perfil-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.perfil-nome {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.perfil-status {
+    font-size: 13px;
+    margin-top: 3px;
+}
