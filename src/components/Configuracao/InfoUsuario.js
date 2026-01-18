@@ -6,9 +6,9 @@ import "../../CSS/InformacoesUsuario/card/CardUsuario.css";
 import "../../CSS/InformacoesUsuario/photo/FotoPerfil.css";
 import "../../CSS/InformacoesUsuario/inputs/InputsUsuario.css";
 import "../../CSS/InformacoesUsuario/overlay/OverlayUsuario.css";
-
 import "../../CSS/InformacoesUsuario/btnSalvarFundo.css";
 import "../../CSS/InformacoesUsuario/seletorCores.css";
+import "../../CSS/InformacoesUsuario/overlayEscolherFundo.css"
 
 // ===== IMAGENS IMPORTADAS =====
 import fundo1 from "../../imgs/FundoInfoUser/arvores.webp";
@@ -24,13 +24,15 @@ import fundo10 from "../../imgs/FundoInfoUser/neve.jpg";
 import fundo11 from "../../imgs/FundoInfoUser/nuvens.avif";
 import fundo12 from "../../imgs/FundoInfoUser/praia.jpg";
 import fundo13 from "../../imgs/FundoInfoUser/trigo.jpg";
-import fundo14 from "../../imgs/FundoInfoUser/espaco.jpg" ;
-import fundo15 from "../../imgs/FundoInfoUser/ceuEstrelado.jpg" ;
+import fundo14 from "../../imgs/FundoInfoUser/espaco.jpg";
+import fundo15 from "../../imgs/FundoInfoUser/ceuEstrelado.jpg";
 
 const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
+  // Estados do Modal Principal
   const [abrir, setAbrir] = useState(false);
   const [animacao, setAnimacao] = useState("");
 
+  // Estados dos Dados
   const [nome, setNome] = useState("");
   const [idade, setIdade] = useState("");
   const [telefone, setTelefone] = useState("");
@@ -38,20 +40,21 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [estado, setEstado] = useState("");
   const [uf, setUf] = useState("");
 
+  // Estados de Estilo
   const [corSelecionada, setCorSelecionada] = useState("#000000");
   const [corSalva, setCorSalva] = useState("#000000");
+  const [fundoCard, setFundoCard] = useState(null);
+
+  // Controle da Galeria Tela Cheia
+  const [mostrarGaleria, setMostrarGaleria] = useState(false);
 
   const [fotoPerfil, setFotoPerfil] = useState(fotoPerfilProp || null);
   const [dadosUsuario, setDadosUsuario] = useState(null);
   const [erros, setErros] = useState({});
 
-  const [fundoCard, setFundoCard] = useState(null);
-  const [mostrarFundos, setMostrarFundos] = useState(false);
-
   const fundos = [
     fundo1, fundo2, fundo3, fundo4, fundo5, fundo6, fundo7,
-    fundo8, fundo9, fundo10, fundo11, fundo12, fundo13, fundo14,
-    fundo15
+    fundo8, fundo9, fundo10, fundo11, fundo12, fundo13, fundo14, fundo15
   ];
 
   useEffect(() => {
@@ -90,6 +93,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
 
   return (
     <>
+      {/* CARD PRINCIPAL (O que aparece na tela antes de clicar) */}
       <div
         className={`info-usuario-card ${dadosUsuario ? "preenchido" : "vazio"}`}
         onClick={abrirOverlay}
@@ -121,6 +125,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
         </div>
       </div>
 
+      {/* MODAL DE FORMULÁRIO */}
       {abrir && (
         <div className={`info-overlay ${animacao}`}>
           <div className="info-overlay-header">
@@ -148,9 +153,9 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                   }
                 />
 
+                {/* Seção de Estilo acoplada ao último campo para manter seu design */}
                 {campo === "uf" && (
                   <div className="container-opcoes-estilo">
-                    {/* SELETOR DE CORES USANDO AS CLASSES DO CSS NOVO */}
                     <div className="linha-seletor-cor">
                       <span className="label-cor">Cor da Letra:</span>
                       <div className="container-circulos">
@@ -171,24 +176,12 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
 
                     <div className="wrapper-botao-fundo">
                       <button
+                        type="button"
                         className="btn-fundo-card"
-                        onClick={() => setMostrarFundos(!mostrarFundos)}
+                        onClick={() => setMostrarGaleria(true)}
                       >
-                        Fundo Card
+                        Mudar Fundo do Card
                       </button>
-
-                      {mostrarFundos && (
-                        <div className="container-selecao-fundos">
-                          {fundos.map((img, index) => (
-                            <div
-                              key={index}
-                              onClick={() => setFundoCard(img)}
-                              className={`fundo-opcao ${fundoCard === img ? "selecionado" : ""}`}
-                              style={{ backgroundImage: `url(${img})` }}
-                            />
-                          ))}
-                        </div>
-                      )}
                     </div>
                   </div>
                 )}
@@ -198,6 +191,33 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
             <button className="btn-salvar" onClick={salvarInformacoes}>
               Salvar informações
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* GALERIA TELA CHEIA (OVERLAY SOBRE TUDO) */}
+      {mostrarGaleria && (
+        <div className="overlay-galeria-full">
+          <div className="galeria-content">
+            <div className="galeria-header">
+              <h3>Selecione uma imagem de fundo</h3>
+              <button className="btn-confirmar-galeria" onClick={() => setMostrarGaleria(false)}>
+                Confirmar Seleção
+              </button>
+            </div>
+
+            <div className="galeria-grid">
+              {fundos.map((img, index) => (
+                <div
+                  key={index}
+                  className={`fundo-item-galeria ${fundoCard === img ? "ativo" : ""}`}
+                  style={{ backgroundImage: `url(${img})` }}
+                  onClick={() => setFundoCard(img)}
+                >
+                  {fundoCard === img && <div className="badge-selecionado">✓</div>}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       )}
