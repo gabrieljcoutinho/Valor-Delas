@@ -1,18 +1,10 @@
 import React, { useState, useEffect } from "react";
 
-// ===== CSS =====
 import "../../CSS/InformacoesUsuario/btn/botao.css";
 import "../../CSS/InformacoesUsuario/card/CardUsuario.css";
 import "../../CSS/InformacoesUsuario/photo/FotoPerfil.css";
 import "../../CSS/InformacoesUsuario/inputs/InputsUsuario.css";
 import "../../CSS/InformacoesUsuario/overlay/OverlayUsuario.css";
-import "../../CSS/InformacoesUsuario/overlay/escolhaDeFundo.css";
-
-// ===== FUNDOS =====
-import fundo1 from "../../imgs/FundoInfoUser/entrada.png";
-
-
-const planosDeFundo = [fundo1];
 
 const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [abrir, setAbrir] = useState(false);
@@ -26,8 +18,6 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [uf, setUf] = useState("");
 
   const [fotoPerfil, setFotoPerfil] = useState(fotoPerfilProp || null);
-  const [fundoSelecionado, setFundoSelecionado] = useState(null);
-
   const [dadosUsuario, setDadosUsuario] = useState(null);
   const [erros, setErros] = useState({});
 
@@ -78,27 +68,19 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
       preco: preco.includes(",") ? preco : `${preco},00`,
       estado,
       uf,
-      fundo: fundoSelecionado,
     };
 
-    setDadosUsuario(dados);
+    setDadosUsuario(dados); // 👈 APENAS ESTADO
     fecharOverlay();
   };
 
   return (
     <>
-      {/* ===== CARD ===== */}
       <div
         className={`info-usuario-card ${
           dadosUsuario ? "preenchido" : "vazio"
         }`}
         onClick={abrirOverlay}
-        indicates
-        style={{
-          backgroundImage: dadosUsuario?.fundo
-            ? `url(${dadosUsuario.fundo})`
-            : "none",
-        }}
       >
         {fotoPerfil && (
           <div
@@ -125,7 +107,6 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
         </div>
       </div>
 
-      {/* ===== OVERLAY ===== */}
       {abrir && (
         <div className={`info-overlay ${animacao}`}>
           <div className="info-overlay-header">
@@ -163,24 +144,6 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                 )}
               </div>
             ))}
-
-            {/* ===== SELETOR DE FUNDO ===== */}
-            <div className="seletor-fundos">
-              <p className="titulo-fundos">Escolha um plano de fundo</p>
-
-              <div className="lista-fundos">
-                {planosDeFundo.map((img, index) => (
-                  <div
-                    key={index}
-                    className={`fundo-opcao ${
-                      fundoSelecionado === img ? "ativo" : ""
-                    }`}
-                    style={{ backgroundImage: `url(${img})` }}
-                    onClick={() => setFundoSelecionado(img)}
-                  />
-                ))}
-              </div>
-            </div>
 
             <button className="btn-salvar" onClick={salvarInformacoes}>
               Salvar informações
