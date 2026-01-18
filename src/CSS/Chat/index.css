@@ -1,6 +1,6 @@
 * {
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: "Segoe UI", Arial, sans-serif;
 }
 
 /* container */
@@ -13,61 +13,86 @@
 .input-container {
     position: relative;
     width: 100%;
-    margin-bottom: 15px;
+    margin-bottom: 18px;
 }
 
-/* INPUT */
+/* INPUT DE BUSCA */
 .input-busca {
     width: 100%;
-    padding: 12px 40px 12px 12px;
-    /* espaço para o ícone */
-    border-radius: 6px;
-    border: 1px solid #ccc;
+    padding: 14px 44px 14px 16px;
+    border-radius: 14px;
+    border: 1px solid transparent;
     font-size: 15px;
+    background: #f1f3f5;
+    color: #333;
     outline: none;
+    transition:
+        border 0.25s ease,
+        box-shadow 0.25s ease,
+        background 0.25s ease;
 }
 
+/* Placeholder mais suave */
+.input-busca::placeholder {
+    color: #9aa0a6;
+    font-weight: 500;
+}
+
+/* FOCUS E HOVER */
 .input-busca:focus {
+    background: #ffffff;
     border-color: #4caf50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
 }
 
 /* ÍCONE DENTRO DO INPUT */
 .icon-input {
     position: absolute;
-    right: 12px;
+    right: 14px;
     top: 50%;
     transform: translateY(-50%);
-    width: 20px;
-    height: 20px;
-    opacity: 0.6;
+    width: 18px;
+    height: 18px;
+    opacity: 0.55;
+    transition: opacity 0.2s ease, transform 0.2s ease;
     pointer-events: none;
-    /* não bloqueia o clique no input */
+}
+
+/* ÍCONE REAGE AO FOCO */
+.input-busca:focus+.icon-input {
+    opacity: 0.9;
+    transform: translateY(-50%) scale(1.1);
 }
 
 /* PERFIL */
 .perfil {
-    border: 1px solid #999;
-    padding: 10px;
+    border: 1px solid #252525;
+    padding: 12px;
     margin-bottom: 10px;
-    border-radius: 6px;
+    border-radius: 10px;
     cursor: pointer;
-    transition: background 0.2s;
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
 }
 
 .perfil:hover {
-    background: #f5f5f5;
+    background: #f9f9f9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
 }
 
 /* Nome */
 .nome {
-    font-weight: bold;
+    font-weight: 600;
     font-size: 16px;
 }
 
 /* Status */
 .status {
     font-size: 13px;
-    color: #666;
+    color: #777;
     display: block;
 }
 
