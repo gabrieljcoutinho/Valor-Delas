@@ -42,9 +42,6 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [fundoCard, setFundoCard] = useState(null);
   const [mostrarFundos, setMostrarFundos] = useState(false);
 
-  // Mudei para iniciar como preto ("black") para aparecer no card vazio
-  const [corLetra, setCorLetra] = useState("black");
-
   const fundos = [
     fundo1, fundo2, fundo3, fundo4, fundo5, fundo6, fundo7,
     fundo8, fundo9, fundo10, fundo11, fundo12, fundo13
@@ -92,7 +89,6 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
           backgroundImage: fundoCard ? `url(${fundoCard})` : "none",
           backgroundSize: "cover",
           backgroundPosition: "center",
-          color: corLetra, // Controla a cor de tudo que estiver lá dentro
         }}
       >
         {fotoPerfil && (
@@ -102,18 +98,16 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
           />
         )}
 
-        <div className="info-resumo" style={{ color: corLetra }}>
+        <div className="info-resumo">
           {dadosUsuario ? (
             <>
-              <strong style={{ color: "inherit" }}>{dadosUsuario.nome}</strong>
-              <div style={{ color: "inherit" }}>{dadosUsuario.idade} anos • {dadosUsuario.telefone}</div>
-              <div style={{ color: "inherit" }}>{dadosUsuario.estado} ({dadosUsuario.uf})</div>
-              <div style={{ color: "inherit" }}>R$ {dadosUsuario.preco}</div>
+              <strong>{dadosUsuario.nome}</strong>
+              <div>{dadosUsuario.idade} anos • {dadosUsuario.telefone}</div>
+              <div>{dadosUsuario.estado} ({dadosUsuario.uf})</div>
+              <div>R$ {dadosUsuario.preco}</div>
             </>
           ) : (
-            <span style={{ color: "inherit", fontWeight: "bold" }}>
-              ➕ Adicionar informações do usuário
-            </span>
+            <span>➕ Adicionar informações do usuário</span>
           )}
         </div>
       </div>
@@ -145,49 +139,26 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                 />
 
                 {campo === "uf" && (
-                  <div style={{ marginTop: "15px" }}>
+                  <div className="wrapper-botao-fundo">
+                    <button
+                      className="btn-fundo-card"
+                      onClick={() => setMostrarFundos(!mostrarFundos)}
+                    >
+                      Fundo Card
+                    </button>
 
-                    {/* SELETOR DE COR DA LETRA - EXATAMENTE ABAIXO DO UF */}
-                    <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "15px" }}>
-                      <span style={{ fontWeight: "bold", fontSize: "14px", color: "#333" }}>Cor da Letra:</span>
-                      <div
-                        onClick={() => setCorLetra("white")}
-                        style={{
-                          width: "25px", height: "25px", borderRadius: "50%", backgroundColor: "white",
-                          border: corLetra === "white" ? "2px solid #007bff" : "1px solid #ccc", cursor: "pointer"
-                        }}
-                      />
-                      <div
-                        onClick={() => setCorLetra("black")}
-                        style={{
-                          width: "25px", height: "25px", borderRadius: "50%", backgroundColor: "black",
-                          border: corLetra === "black" ? "2px solid #007bff" : "1px solid #ccc", cursor: "pointer"
-                        }}
-                      />
-                    </div>
-
-                    <div className="wrapper-botao-fundo">
-                      <button
-                        type="button"
-                        className="btn-fundo-card"
-                        onClick={() => setMostrarFundos(!mostrarFundos)}
-                      >
-                        Fundo Card
-                      </button>
-
-                      {mostrarFundos && (
-                        <div className="container-selecao-fundos">
-                          {fundos.map((img, index) => (
-                            <div
-                              key={index}
-                              onClick={() => setFundoCard(img)}
-                              className={`fundo-opcao ${fundoCard === img ? "selecionado" : ""}`}
-                              style={{ backgroundImage: `url(${img})` }}
-                            />
-                          ))}
-                        </div>
-                      )}
-                    </div>
+                    {mostrarFundos && (
+                      <div className="container-selecao-fundos">
+                        {fundos.map((img, index) => (
+                          <div
+                            key={index}
+                            onClick={() => setFundoCard(img)}
+                            className={`fundo-opcao ${fundoCard === img ? "selecionado" : ""}`}
+                            style={{ backgroundImage: `url(${img})` }}
+                          />
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
