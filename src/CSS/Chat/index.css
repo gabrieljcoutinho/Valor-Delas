@@ -3,21 +3,25 @@
     font-family: Arial, sans-serif;
 }
 
-/* NÃO TEM FUNDO */
+/* container sem fundo */
 .chat-root {
     padding: 10px;
 }
 
-/* Perfil só texto */
+/* PERFIL COM RETÂNGULO */
 .perfil {
+    border: 1px solid #999;
+    /* contorno */
+    padding: 10px;
     margin-bottom: 10px;
+    border-radius: 4px;
+    /* pode tirar se quiser 100% reto */
 }
 
 /* Nome */
 .nome {
     font-weight: bold;
     font-size: 16px;
-    color: inherit;
 }
 
 /* Status */
