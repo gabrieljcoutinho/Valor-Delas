@@ -1,5 +1,5 @@
 import React from "react";
-import "./chat.css";
+import "../../CSS/Chat/index.css";
 
 const Chat = () => {
   const mensagens = [
