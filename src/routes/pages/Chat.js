@@ -64,9 +64,14 @@ const Chat = () => {
           );
         })}
 
-        {perfisFiltrados.length === 0 && (
-          <p className="nenhum-resultado">Nenhuma conversa encontrada</p>
-        )}
+       {perfisFiltrados.length === 0 && (
+  <div className="nenhum-resultado">
+    <span>🔍</span>
+    <p>Nenhuma conversa encontrada</p>
+    <small>Tente buscar por outro nome</small>
+  </div>
+)}
+
       </div>
 
     </div>
