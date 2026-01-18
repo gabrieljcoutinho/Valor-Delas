@@ -46,7 +46,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [erros, setErros] = useState({});
 
   const [fundoCard, setFundoCard] = useState(null);
-  const [mostrarFundos, setMostrarFundos] = useState(false);
+  const [mostrarFundos, setMostrarFundos] = useState(false); // Esse controla a tela cheia agora
 
   const fundos = [
     fundo1, fundo2, fundo3, fundo4, fundo5, fundo6, fundo7,
@@ -150,7 +150,6 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
 
                 {campo === "uf" && (
                   <div className="container-opcoes-estilo">
-                    {/* SELETOR DE CORES USANDO AS CLASSES DO CSS NOVO */}
                     <div className="linha-seletor-cor">
                       <span className="label-cor">Cor da Letra:</span>
                       <div className="container-circulos">
@@ -172,23 +171,11 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                     <div className="wrapper-botao-fundo">
                       <button
                         className="btn-fundo-card"
-                        onClick={() => setMostrarFundos(!mostrarFundos)}
+                        type="button"
+                        onClick={() => setMostrarFundos(true)}
                       >
                         Fundo Card
                       </button>
-
-                      {mostrarFundos && (
-                        <div className="container-selecao-fundos">
-                          {fundos.map((img, index) => (
-                            <div
-                              key={index}
-                              onClick={() => setFundoCard(img)}
-                              className={`fundo-opcao ${fundoCard === img ? "selecionado" : ""}`}
-                              style={{ backgroundImage: `url(${img})` }}
-                            />
-                          ))}
-                        </div>
-                      )}
                     </div>
                   </div>
                 )}
@@ -198,6 +185,63 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
             <button className="btn-salvar" onClick={salvarInformacoes}>
               Salvar informações
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* TELA CHEIA PARA ESCOLHER O FUNDO (SÓ ABRE SE MOSTRARFUNDOS FOR TRUE) */}
+      {mostrarFundos && (
+        <div style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          width: "100%",
+          height: "100%",
+          backgroundColor: "#ffffff",
+          zIndex: 99999,
+          padding: "40px",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          boxSizing: "border-box"
+        }}>
+          <div style={{ width: "100%", maxWidth: "1200px", display: "flex", justifyContent: "space-between", marginBottom: "20px" }}>
+            <h1 style={{ color: "#333", margin: 0 }}>Escolha uma imagem de fundo</h1>
+            <button
+              onClick={() => setMostrarFundos(false)}
+              style={{ padding: "10px 20px", cursor: "pointer", background: "#333", color: "#fff", border: "none", borderRadius: "5px" }}
+            >
+              FECHAR [X]
+            </button>
+          </div>
+
+          <div style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))",
+            gap: "20px",
+            width: "100%",
+            maxWidth: "1200px",
+            overflowY: "auto"
+          }}>
+            {fundos.map((img, index) => (
+              <div
+                key={index}
+                onClick={() => {
+                  setFundoCard(img);
+                  setMostrarFundos(false);
+                }}
+                className={`fundo-opcao ${fundoCard === img ? "selecionado" : ""}`}
+                style={{
+                  backgroundImage: `url(${img})`,
+                  height: "180px",
+                  backgroundSize: "cover",
+                  backgroundPosition: "center",
+                  borderRadius: "10px",
+                  cursor: "pointer",
+                  border: fundoCard === img ? "4px solid #007bff" : "2px solid #eee"
+                }}
+              />
+            ))}
           </div>
         </div>
       )}
