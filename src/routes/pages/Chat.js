@@ -9,7 +9,6 @@ const Chat = () => {
     { id: 1, nome: "João", status: "Online" },
     { id: 2, nome: "Maria", status: "Offline" },
     { id: 3, nome: "Ana", status: "Offline..." },
-        { id: 4, nome: "Gabriel", status: "Offline..." },
   ];
 
   const perfisFiltrados = perfis.filter((perfil) =>
