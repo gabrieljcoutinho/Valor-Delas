@@ -82,7 +82,7 @@
 
 .fundo-item-galeria.ativo {
     border-color: #2ecc71;
-    box-shadow: 0 0 15px rgba(46, 204, 113, 0.4);
+    box-shadow: 0 0 15px rgba(31, 81, 255, 0.7);
 }
 
 .badge-selecionado {
