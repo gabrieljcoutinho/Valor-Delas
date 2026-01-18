@@ -4,7 +4,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import "../../CSS/Cadastro/index/index.css";
 import "../../CSS/Cadastro/cadastroBox/cadastroBox.css";
 import "../../CSS/Cadastro/cadastroBox/cadastro.css";
-import "../../CSS/Cadastro/input.css";
+import "../../CSS/Cadastro/Input/input.css";
 import "../../CSS/Cadastro/LinkLogim/linkLogin.css";
 import "../../CSS/Cadastro/btns/btnEntrarCadastrar.css";
 import "../../CSS/Cadastro/animation/animacaoDeArrastar.css";
