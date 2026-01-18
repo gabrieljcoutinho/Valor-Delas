@@ -10,7 +10,6 @@
 
 /* Diminui o tamanho das medalhas */
 .medalha-img {
-    width: 60px;
     /* Ajuste aqui para o tamanho desejado */
     height: auto;
     object-fit: contain;
