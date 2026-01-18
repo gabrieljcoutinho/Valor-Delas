@@ -8,14 +8,19 @@ import "../../CSS/InformacoesUsuario/inputs/InputsUsuario.css";
 import "../../CSS/InformacoesUsuario/overlay/OverlayUsuario.css";
 
 // ===== IMAGENS IMPORTADAS (OBRIGATÓRIO NO REACT) =====
-import fundo1 from "../../imgs/FundoInfoUser/arvores.webp";
-import fundo2 from "../../imgs/FundoInfoUser/campo.jpg";
-import fundo3 from "../../imgs/FundoInfoUser/cidade.jpg";
-import fundo4 from "../../imgs/FundoInfoUser/montanha.jpg";
-import fundo5 from "../../imgs/FundoInfoUser/praia.jpg";
-import fundo6 from "../../imgs/FundoInfoUser/floresta.jpg";
-import fundo7 from "../../imgs/FundoInfoUser/noite.jpg";
-import fundo8 from "../../imgs/FundoInfoUser/lago.jpg";
+import fundo1 from "../../imgs/FundoInfoUser/";
+import fundo2 from "../../imgs/FundoInfoUser/";
+import fundo3 from "../../imgs/FundoInfoUser/";
+import fundo4 from "../../imgs/FundoInfoUser/";
+import fundo5 from "../../imgs/FundoInfoUser/";
+import fundo6 from "../../imgs/FundoInfoUser/";
+import fundo7 from "../../imgs/FundoInfoUser/";
+import fundo8 from "../../imgs/FundoInfoUser/";
+import fundo9 from "../../imgs/FundoInfoUser/";
+import fundo10 from "../../imgs/FundoInfoUse/r";
+import fundo11 from "../../imgs/FundoInfoUser/";
+import fundo12 from "../../imgs/FundoInfoUser/";
+import fundo13 from "../../imgs/FundoInfoUser/";
 
 const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [abrir, setAbrir] = useState(false);
@@ -46,6 +51,12 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
     fundo6,
     fundo7,
     fundo8,
+    fundo9,
+    fundo10,
+    fundo11,
+    fundo12,
+     fundo13
+
   ];
 
   useEffect(() => {
