@@ -38,25 +38,25 @@ const Cadastro = () => {
     e.preventDefault();
     setErro("");
 
+    // Validação de campos vazios
     if (!nome || !email || !senha || !confirmSenha) {
       setErro("Preencha todos os campos!");
       return;
     }
 
+    // Validação de senhas iguais
     if (senha !== confirmSenha) {
-      setErro("As senhas não coincidem");
+      setErro("As senhas não coincidem!");
       return;
     }
 
+    // Se passar nas validações
     localStorage.setItem("userEmail", email.toLowerCase());
     setMostrarVideo(true);
   };
 
   const voltarLogin = () => {
-    // cadastro sai para direita
     setAnim("slide-out-right");
-
-    // navega no meio da animação
     setTimeout(() => {
       navigate("/login", { state: { from: "cadastro" } });
     }, 300);
@@ -99,6 +99,7 @@ const Cadastro = () => {
               onChange={(e) => setConfirmSenha(e.target.value)}
             />
 
+            {/* MENSAGEM DE ERRO ESTILIZADA PELO CSS */}
             {erro && <div className="erro">{erro}</div>}
 
             <button type="submit" className="btnEntrarCadastrar">
