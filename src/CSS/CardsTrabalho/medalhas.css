@@ -1,0 +1,45 @@
+/* Container para alinhar a medalha no topo do card */
+.medalha-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+    height: 80px;
+    /* Mantém o alinhamento mesmo se a img variar */
+}
+
+/* Diminui o tamanho das medalhas */
+.medalha-img {
+    width: 60px;
+    /* Ajuste aqui para o tamanho desejado */
+    height: auto;
+    object-fit: contain;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    filter: grayscale(0.3) opacity(0.8);
+    /* Fica mais apagadinha se não estiver ativa */
+}
+
+/* Efeito quando o plano está ativo */
+.medalha-img.ativa {
+    width: 75px;
+    /* Aumenta levemente quando ativa */
+    filter: grayscale(0) opacity(1) drop-shadow(0 0 8px rgba(255, 215, 0, 0.5));
+    transform: translateY(-5px);
+}
+
+/* Animação de pulso para a medalha ativa */
+.medalha-ativa {
+    animation: pulseMedalha 2s infinite ease-in-out;
+}
+
+@keyframes pulseMedalha {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
