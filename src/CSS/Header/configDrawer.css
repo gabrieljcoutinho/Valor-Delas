@@ -1,22 +1,6 @@
 
 
 /* =========================
-   MODAL CONFIG
-   ========================= */
-.config-modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.7);
-    /* Escureci um pouco mais para dar destaque */
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9998;
-    backdrop-filter: blur(4px);
-    /* Efeito de desfoque no fundo */
-}
-
-/* =========================
    CONTEÚDO MODAL
    ========================= */
 .config-content {
