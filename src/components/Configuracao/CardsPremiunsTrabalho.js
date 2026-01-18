@@ -1,6 +1,6 @@
 // CardsPremiumTrabalho.jsx
 import React, { useState } from "react";
-import "../../CSS/Setting/cardsPremiunsContrato.css"; // supondo que o CSS com o flash está aqui
+
 
 const CardsPremiumTrabalho = () => {
   const planos = [
