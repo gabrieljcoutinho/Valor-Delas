@@ -96,9 +96,9 @@ const CardsPremiumTrabalho = () => {
 
   // ===== POSIÇÕES DIFERENTES PARA CADA IMAGEM =====
   const posicoesImagem = {
-    bronze: { top: "50px", left: "50px" },
-    prata: { top: "50px", right: "50px" },
-    dourado: { bottom: "50px", left: "50%" , transform: "translateX(-50%)"},
+    bronze: { top: "240px", left: "850px" },
+    prata: { top: "240px", left: "1250px" },
+    dourado: { top: "240px", left: "1700px" },
   };
 
   return (
@@ -117,7 +117,7 @@ const CardsPremiumTrabalho = () => {
           className="plano-imagem"
           style={{
             position: "absolute",
-            width: "120px",
+            width: "100px",
             height: "120px",
             ...posicoesImagem[planoAssinado],
             transition: "all 0.4s ease",
