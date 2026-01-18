@@ -14,13 +14,12 @@ import "../../CSS/CardsTrabalho/badgGarantia.css";
 import "../../CSS/CardsTrabalho/animacaoAssinado.css";
 import "../../CSS/CardsTrabalho/responsividade.css";
 
-// ===== IMAGENS DOS PLANOS (1 POR PLANO) =====
+// ===== IMAGENS DOS PLANOS =====
 import imgBronze from "../../imgs/Medalhas/medalhaBronze.png";
 import imgPrata from "../../imgs/Medalhas/medalhaPrata.png";
 import imgDourado from "../../imgs/Medalhas/medalhaOuro.png";
 
 const CardsPremiumTrabalho = () => {
-  // ===== PLANOS =====
   const planos = [
     {
       id: "bronze",
@@ -85,18 +84,21 @@ const CardsPremiumTrabalho = () => {
     },
   ];
 
-  // ===== MAPA DE IMAGENS =====
   const imagensPlano = {
     bronze: imgBronze,
     prata: imgPrata,
     dourado: imgDourado,
   };
 
-  // ===== ESTADO =====
   const [planoAssinado, setPlanoAssinado] = useState(null);
 
-  const handleAssinar = (id) => {
-    setPlanoAssinado(id);
+  const handleAssinar = (id) => setPlanoAssinado(id);
+
+  // ===== POSIÇÕES DIFERENTES PARA CADA IMAGEM =====
+  const posicoesImagem = {
+    bronze: { top: "50px", left: "50px" },
+    prata: { top: "50px", right: "50px" },
+    dourado: { bottom: "50px", left: "50%" , transform: "translateX(-50%)"},
   };
 
   return (
@@ -109,13 +111,19 @@ const CardsPremiumTrabalho = () => {
 
       {/* ===== IMAGEM DO PLANO ATIVO (APENAS UMA) ===== */}
       {planoAssinado && (
-        <div className="plano-imagem-container">
-          <img
-            src={imagensPlano[planoAssinado]}
-            alt={`Plano ${planoAssinado}`}
-            className="plano-imagem"
-          />
-        </div>
+        <img
+          src={imagensPlano[planoAssinado]}
+          alt={`Plano ${planoAssinado}`}
+          className="plano-imagem"
+          style={{
+            position: "absolute",
+            width: "120px",
+            height: "120px",
+            ...posicoesImagem[planoAssinado],
+            transition: "all 0.4s ease",
+            zIndex: 999,
+          }}
+        />
       )}
 
       {/* ===== CARDS ===== */}
@@ -128,9 +136,7 @@ const CardsPremiumTrabalho = () => {
               key={plano.id}
               className={`card-wrapper ${plano.destaque ? "destaque" : ""}`}
             >
-              {plano.destaque && (
-                <div className="badge-popular">Destaque</div>
-              )}
+              {plano.destaque && <div className="badge-popular">Destaque</div>}
 
               <div
                 className={`card card-${plano.id} ${
@@ -140,7 +146,6 @@ const CardsPremiumTrabalho = () => {
                 <div className="card-header">
                   <h2>{plano.titulo}</h2>
                   <small className="sub-plano">{plano.subtitulo}</small>
-
                   <div className="preco-container">
                     <span className="preco">{plano.preco}</span>
                     <span className="periodo">{plano.periodo}</span>
@@ -149,7 +154,6 @@ const CardsPremiumTrabalho = () => {
 
                 <div className="card-body">
                   <p className="descricao">{plano.descricao}</p>
-
                   <div className="secao-beneficios">
                     <h3>✓ Vantagens</h3>
                     <ul>
