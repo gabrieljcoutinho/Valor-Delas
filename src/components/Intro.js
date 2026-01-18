@@ -7,7 +7,6 @@ import "../CSS/Intro/content/content.css";
 import "../CSS/Intro/btns/buttons.css";
 import "../CSS/Intro/animacao/animations.css";
 
-import flor1 from "../imgs/flor.png"
 
 
 import { useNavigate } from "react-router-dom";
@@ -34,7 +33,6 @@ const Intro = () => {
     <div className={`intro-overlay ${fade ? "fade-active" : ""}`}>
       <div className={`intro-background ${fade ? "fade-background" : ""}`}></div>
       <div className={`intro-content ${fade ? "fade-out" : ""}`}>
-        <img src={flor1} alt="" className="imgFlor1" />
         <h1 className="titulo">Bem-vinda ao Valor Delas!</h1>
         <p className="paragrafoPrincipal">
           Encontre trabalho ou contrate pessoas de forma rápida e segura.
