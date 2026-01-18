@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 // Importações de CSS mantidas
-import "../../CSS/Setting/cardsPremiunsContrato.css";
+
+
+
 import "../../CSS/CardsContrato/variables.css";
 import "../../CSS/CardsContrato/reset.css";
 import "../../CSS/CardsContrato/container.css";
