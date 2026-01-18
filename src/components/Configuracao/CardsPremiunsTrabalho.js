@@ -14,6 +14,7 @@ const CardsPremiumTrabalho = () => {
         "Mensagens limitadas (10/dia)",
         "Fotos e arquivos bloqueados",
         "Aparece nas buscas padrão",
+        "Medalha de Bronze no perfil"
       ],
       selos: {
         verde: ["Serviço recorrente"],
@@ -35,6 +36,7 @@ const CardsPremiumTrabalho = () => {
         "Fotos e arquivos desbloqueados",
         "Prioridade média no algoritmo",
         "Pode responder primeiro às propostas",
+            "Medalha de Prata no perfil"
       ],
       selos: {
         verde: ["Serviço recorrente", "Poucas vagas", "Disponível a partir de amanhã", "Horário flexível"],
@@ -55,6 +57,7 @@ const CardsPremiumTrabalho = () => {
         "Destaque visual avançado (borda dourada)",
         "Mensagens ilimitadas",
         "Profissionais aparecem em 'recomendados'",
+            "Medalha de Ouro no perfil"
       ],
       selos: {
         verde: ["Serviço recorrente", "Poucas vagas", "Disponível a partir de amanhã", "Horário flexível"],
