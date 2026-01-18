@@ -23,6 +23,7 @@ const CardsPremiumTrabalho = () => {
   const planos = [
     {
       id: "bronze",
+      imagem: imgBronze,
       titulo: "Modo Essencial 🥉",
       subtitulo: "Início Rápido",
       preco: "R$ 10,00",
@@ -42,6 +43,7 @@ const CardsPremiumTrabalho = () => {
     },
     {
       id: "prata",
+      imagem: imgPrata,
       titulo: "Modo Pro ⭐",
       subtitulo: "Mais Contratações",
       preco: "R$ 15,00",
@@ -64,6 +66,7 @@ const CardsPremiumTrabalho = () => {
     },
     {
       id: "dourado",
+      imagem: imgDourado,
       titulo: "Modo Premium ⭐🏆",
       subtitulo: "Agenda Lotada",
       preco: "R$ 32,00",
@@ -84,22 +87,9 @@ const CardsPremiumTrabalho = () => {
     },
   ];
 
-  const imagensPlano = {
-    bronze: imgBronze,
-    prata: imgPrata,
-    dourado: imgDourado,
-  };
-
   const [planoAssinado, setPlanoAssinado] = useState(null);
 
   const handleAssinar = (id) => setPlanoAssinado(id);
-
-  // ===== POSIÇÕES DIFERENTES PARA CADA IMAGEM =====
-  const posicoesImagem = {
-    bronze: { top: "240px", left: "850px" },
-    prata: { top: "240px", left: "1250px" },
-    dourado: { top: "240px", left: "1700px" },
-  };
 
   return (
     <div className="premium-container" id="trabalho-scope">
@@ -108,23 +98,6 @@ const CardsPremiumTrabalho = () => {
         <h1>Escolha seu Plano de Trabalho</h1>
         <p>Aumente sua visibilidade e ganhe mais clientes</p>
       </div>
-
-      {/* ===== IMAGEM DO PLANO ATIVO (APENAS UMA) ===== */}
-      {planoAssinado && (
-        <img
-          src={imagensPlano[planoAssinado]}
-          alt={`Plano ${planoAssinado}`}
-          className="plano-imagem"
-          style={{
-            position: "absolute",
-            width: "100px",
-            height: "120px",
-            ...posicoesImagem[planoAssinado],
-            transition: "all 0.4s ease",
-            zIndex: 999,
-          }}
-        />
-      )}
 
       {/* ===== CARDS ===== */}
       <div className="cards-grid">
@@ -143,6 +116,25 @@ const CardsPremiumTrabalho = () => {
                   isAssinado ? "card-ativo-flash" : ""
                 }`}
               >
+                {/* MEDALHA FIXA DENTRO DO CARD */}
+                <div style={{
+                    display: 'flex',
+                    justifyContent: 'center',
+                    padding: '20px 0 10px 0'
+                }}>
+                  <img
+                    src={plano.imagem}
+                    alt={`Medalha ${plano.id}`}
+                    style={{
+                      width: "80px",
+                      height: "auto",
+                      filter: "drop-shadow(0px 4px 6px rgba(0,0,0,0.1))",
+                      transition: "transform 0.3s ease"
+                    }}
+                    className="medalha-fixa"
+                  />
+                </div>
+
                 <div className="card-header">
                   <h2>{plano.titulo}</h2>
                   <small className="sub-plano">{plano.subtitulo}</small>
