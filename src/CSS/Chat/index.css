@@ -3,53 +3,26 @@
     font-family: Arial, sans-serif;
 }
 
-.chat-container {
-    width: 100%;
-    max-width: 360px;
-    height: 500px;
-    margin: 40px auto;
-    background: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-    overflow: hidden;
+/* NÃO TEM FUNDO */
+.chat-root {
+    padding: 10px;
 }
 
-/* Header */
-.chat-header {
-    background: #075e54;
-    color: white;
-    padding: 16px;
-}
-
-.chat-header h2 {
-    margin: 0;
-    font-size: 18px;
-}
-
-/* Lista */
-.lista-perfis {
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-/* Perfil (APENAS TEXTO) */
+/* Perfil só texto */
 .perfil {
-    display: flex;
-    flex-direction: column;
-    cursor: pointer;
+    margin-bottom: 10px;
 }
 
 /* Nome */
 .nome {
     font-weight: bold;
     font-size: 16px;
-    color: #000;
+    color: inherit;
 }
 
 /* Status */
 .status {
     font-size: 13px;
     color: #666;
+    display: block;
 }
