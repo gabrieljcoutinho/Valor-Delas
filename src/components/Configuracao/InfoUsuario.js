@@ -21,6 +21,16 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [dadosUsuario, setDadosUsuario] = useState(null);
   const [erros, setErros] = useState({});
 
+  // 👉 NOVO: fundo escolhido
+  const [fundoCard, setFundoCard] = useState(null);
+
+  // 👉 lista simples de imagens
+  const fundos = [
+    "/imgs/fundos/fundo1.jpg",
+    "/imgs/fundos/fundo2.jpg",
+    "/imgs/fundos/fundo3.jpg",
+  ];
+
   useEffect(() => {
     if (fotoPerfilProp) setFotoPerfil(fotoPerfilProp);
   }, [fotoPerfilProp]);
@@ -61,26 +71,31 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
     setErros(novosErros);
     if (Object.keys(novosErros).length > 0) return;
 
-    const dados = {
+    setDadosUsuario({
       nome,
       idade,
       telefone: formatarTelefone(telefone),
       preco: preco.includes(",") ? preco : `${preco},00`,
       estado,
       uf,
-    };
+    });
 
-    setDadosUsuario(dados); // 👈 APENAS ESTADO
     fecharOverlay();
   };
 
   return (
     <>
+      {/* ===== CARD ===== */}
       <div
         className={`info-usuario-card ${
           dadosUsuario ? "preenchido" : "vazio"
         }`}
         onClick={abrirOverlay}
+        style={{
+          backgroundImage: fundoCard ? `url(${fundoCard})` : undefined,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
       >
         {fotoPerfil && (
           <div
@@ -107,6 +122,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
         </div>
       </div>
 
+      {/* ===== OVERLAY ===== */}
       {abrir && (
         <div className={`info-overlay ${animacao}`}>
           <div className="info-overlay-header">
@@ -117,6 +133,33 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
           </div>
 
           <div className="info-overlay-conteudo">
+            {/* 👉 ESCOLHA DE FUNDO (SEM CSS NOVO) */}
+            <div style={{ marginBottom: "16px" }}>
+              <strong>Fundo do card</strong>
+              <div style={{ display: "flex", gap: "10px", marginTop: "8px" }}>
+                {fundos.map((img, index) => (
+                  <div
+                    key={index}
+                    onClick={() => setFundoCard(img)}
+                    style={{
+                      width: "70px",
+                      height: "50px",
+                      backgroundImage: `url(${img})`,
+                      backgroundSize: "cover",
+                      backgroundPosition: "center",
+                      borderRadius: "8px",
+                      cursor: "pointer",
+                      border:
+                        fundoCard === img
+                          ? "2px solid red"
+                          : "1px solid #000",
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* ===== INPUTS ===== */}
             {[
               ["nome", nome, setNome, "Nome completo"],
               ["idade", idade, setIdade, "Idade"],
