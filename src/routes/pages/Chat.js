@@ -7,8 +7,8 @@ const Chat = () => {
 
   const perfis = [
     { id: 1, nome: "João", status: "Online" },
-    { id: 2, nome: "Maria", status: "Visto por último há 5 min" },
-    { id: 3, nome: "Ana", status: "Digitando..." }
+    { id: 2, nome: "Maria", status: "Offline" },
+    { id: 3, nome: "Ana", status: "Offline..." }
   ];
 
   const perfisFiltrados = perfis.filter((perfil) =>
