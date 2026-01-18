@@ -1,0 +1,26 @@
+/* =========================
+   CONFIG LINK
+   ========================= */
+.config-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+    font-size: 1rem;
+    width: 100%;
+    text-align: left;
+    transition: color 0.3s ease;
+}
+
+.config-link:hover {
+    color: #ccc;
+    /* Feedback visual no link */
+}
+
+.config-link .config-icon {
+    color: #fff;
+    font-size: 1.2rem;
+}
