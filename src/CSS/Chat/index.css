@@ -6,14 +6,21 @@
 /* container */
 .chat-root {
     padding: 10px;
-    padding-top: 8rem;
+    padding-top: 13rem;
 }
 
-/* INPUT DE BUSCA */
+/* CONTAINER DO INPUT */
+.input-container {
+    position: relative;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+/* INPUT */
 .input-busca {
     width: 100%;
-    padding: 12px;
-    margin-bottom: 15px;
+    padding: 12px 40px 12px 12px;
+    /* espaço para o ícone */
     border-radius: 6px;
     border: 1px solid #ccc;
     font-size: 15px;
@@ -22,6 +29,19 @@
 
 .input-busca:focus {
     border-color: #4caf50;
+}
+
+/* ÍCONE DENTRO DO INPUT */
+.icon-input {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    opacity: 0.6;
+    pointer-events: none;
+    /* não bloqueia o clique no input */
 }
 
 /* PERFIL */
