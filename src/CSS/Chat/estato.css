@@ -1,0 +1,25 @@
+/* ESTADOS */
+
+.avatar.online::after {
+    background: #22c55e;
+}
+
+.avatar.offline::after {
+    background: #ef4444;
+}
+
+.perfil-status.online {
+    color: #22c55e;
+}
+
+.perfil-status.offline {
+    color: #ef4444;
+}
+
+/* VAZIO */
+.nenhum-resultado {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 14px;
+    color: red;
+}
