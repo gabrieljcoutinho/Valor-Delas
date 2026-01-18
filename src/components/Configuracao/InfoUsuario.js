@@ -23,6 +23,7 @@ import fundo10 from "../../imgs/FundoInfoUser/neve.jpg";
 import fundo11 from "../../imgs/FundoInfoUser/nuvens.avif";
 import fundo12 from "../../imgs/FundoInfoUser/praia.jpg";
 import fundo13 from "../../imgs/FundoInfoUser/trigo.jpg";
+import fundo14 from "../../imgs/FundoInfoUser/espaco.jpg" ;
 
 const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [abrir, setAbrir] = useState(false);
@@ -44,7 +45,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
 
   const fundos = [
     fundo1, fundo2, fundo3, fundo4, fundo5, fundo6, fundo7,
-    fundo8, fundo9, fundo10, fundo11, fundo12, fundo13
+    fundo8, fundo9, fundo10, fundo11, fundo12, fundo13, fundo14
   ];
 
   useEffect(() => {
