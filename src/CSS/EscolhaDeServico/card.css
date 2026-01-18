@@ -40,7 +40,7 @@
 }
 
 .card-opcao#faz-tudo:hover:not(.active) {
-    background-image: url("../../imgs/fazTudo.png");
+    background-image: url("../../imgs/Intro/fazTudo.png");
     color: rgba(255, 255, 255, 0.9);
 }
 
@@ -67,5 +67,5 @@
 }
 
 .card-opcao#faz-tudo.active {
-    background-image: url("../../imgs/fazTudo.png");
+    background-image: url("../../imgs/Intro/fazTudo.png");
 }
