@@ -81,7 +81,7 @@
 }
 
 .fundo-item-galeria.ativo {
-    border-color: #2ecc71;
+    border-color: #61dafb;
     box-shadow: 0 0 15px rgba(31, 81, 255, 0.7);
 }
 
@@ -89,7 +89,7 @@
     position: absolute;
     top: 8px;
     right: 8px;
-    background: #2ecc71;
+    background: #61dafb;
     color: white;
     width: 25px;
     height: 25px;
