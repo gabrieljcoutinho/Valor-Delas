@@ -1,8 +1,6 @@
 import React, { useState } from "react";
-// Importações de CSS mantidas
 
-
-
+// CSS
 import "../../CSS/CardsContrato/variables.css";
 import "../../CSS/CardsContrato/reset.css";
 import "../../CSS/CardsContrato/container.css";
@@ -15,6 +13,12 @@ import "../../CSS/CardsContrato/buttons.css";
 import "../../CSS/CardsContrato/badgGarantia.css";
 import "../../CSS/CardsContrato/animacaoAssinado.css";
 import "../../CSS/CardsContrato/responsividade.css";
+import "../../CSS/CardsContrato/medalhas.css"; // Importando o CSS das medalhas
+
+// IMAGENS (Certifique-se de que o caminho está correto)
+import imgBronze from "../../imgs/Medalhas/medalhaBronze.png";
+import imgPrata from "../../imgs/Medalhas/medalhaPrata.png";
+import imgDourado from "../../imgs/Medalhas/medalhaOuro.png";
 
 const planos = [
   {
@@ -23,10 +27,10 @@ const planos = [
     subtitulo: "Visibilidade Básica",
     preco: "R$ 10,00",
     periodo: "/mês",
+    img: imgBronze,
     descricao: "Para quem está começando ou pega poucos serviços",
-    beneficios: ["10 Mensagens/dia", "Buscas padrão", "Perfil simples","Medalha de Bronze no perfil"],
+    beneficios: ["10 Mensagens/dia", "Buscas padrão", "Perfil simples", "Medalha de Bronze"],
     selos: { verde: ["Serviço recorrente"], amarelo: ["Cliente confiável"], vermelho: ["Trabalho pausado"] },
-
   },
   {
     id: "prata",
@@ -35,8 +39,9 @@ const planos = [
     destaque: true,
     preco: "R$ 20,00",
     periodo: "/mês",
+    img: imgPrata,
     descricao: "Para quem quer ser contratada com frequência",
-    beneficios: ["Aparece primeiro", "Selo 'Verificada'", "Fotos desbloqueadas",  "Medalha de Prata no perfil"],
+    beneficios: ["Aparece primeiro", "Selo 'Verificada'", "Fotos desbloqueadas", "Medalha de Prata"],
     selos: { verde: ["Poucas vagas", "Horário flexível"], amarelo: ["Contratada com frequência"], vermelho: ["Trabalho pausado"] },
   },
   {
@@ -45,19 +50,15 @@ const planos = [
     subtitulo: "Top Profissional 🚀",
     preco: "R$ 50,00",
     periodo: "/mês",
+    img: imgDourado,
     descricao: "Para quem quer lotar a agenda",
-    beneficios: ["Prioridade máxima", "Recomendados", "Mensagens ilimitadas", "Medalha de Ouro no perfil"],
+    beneficios: ["Prioridade máxima", "Recomendados", "Mensagens ilimitadas", "Medalha de Ouro"],
     selos: { verde: ["Disponível amanhã"], amarelo: ["Atendimento excelente"], vermelho: ["Agenda cheia"] },
   },
 ];
 
 const CardsPremiunsContrato = () => {
   const [planoAssinado, setPlanoAssinado] = useState(null);
-
-  const handleAssinar = (id) => {
-    // Clique imediato
-    setPlanoAssinado(id);
-  };
 
   return (
     <div className="premium-container">
@@ -71,8 +72,19 @@ const CardsPremiunsContrato = () => {
           const isAssinado = planoAssinado === plano.id;
 
           return (
-            <div key={plano.id} className={`card-wrapper ${plano.destaque ? "destaque" : ""}`}>
+            <div
+              key={plano.id}
+              className={`card-wrapper ${plano.destaque ? "destaque" : ""}`}
+              style={{ position: 'relative' }} // Essencial para a medalha não fugir
+            >
               {plano.destaque && <div className="badge-popular">Mais Vendido</div>}
+
+              {/* MEDALHA FIXA: Aparece apenas no card que foi assinado */}
+              {isAssinado && (
+                <div className="medalha-container-fixo">
+                  <img src={plano.img} alt="Medalha" className="medalha-img-animada" />
+                </div>
+              )}
 
               <div className={`card card-${plano.id} ${isAssinado ? "card-ativo-flash" : ""}`}>
                 <div className="card-header">
@@ -86,7 +98,6 @@ const CardsPremiunsContrato = () => {
 
                 <div className="card-body">
                   <p className="descricao">{plano.descricao}</p>
-
                   <div className="secao-beneficios">
                     <h3>✓ Benefícios</h3>
                     <ul>
@@ -110,7 +121,7 @@ const CardsPremiunsContrato = () => {
                 <div className="card-footer">
                   <button
                     className={`btn-assinar ${isAssinado ? "btn-sucesso" : ""}`}
-                    onClick={() => handleAssinar(plano.id)}
+                    onClick={() => setPlanoAssinado(plano.id)}
                     disabled={isAssinado}
                   >
                     {isAssinado ? "✓ ASSINADO" : "Assinar Agora"}
