@@ -8,6 +8,7 @@ import "../../CSS/InformacoesUsuario/inputs/InputsUsuario.css";
 import "../../CSS/InformacoesUsuario/overlay/OverlayUsuario.css";
 import "../../CSS/InformacoesUsuario/mostrarFundos.css";
 import "../../CSS/InformacoesUsuario/btnSalvarFundo.css";
+import "../../CSS/InformacoesUsuario/seletorCores.css"; // NOVO IMPORT
 
 // ===== IMAGENS IMPORTADAS =====
 import fundo1 from "../../imgs/FundoInfoUser/arvores.webp";
@@ -37,7 +38,6 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [estado, setEstado] = useState("");
   const [uf, setUf] = useState("");
 
-  // ESTADOS PARA COR DA LETRA
   const [corSelecionada, setCorSelecionada] = useState("#000000");
   const [corSalva, setCorSalva] = useState("#000000");
 
@@ -90,7 +90,6 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
 
   return (
     <>
-      {/* CARD PRINCIPAL COM A COR APLICADA */}
       <div
         className={`info-usuario-card ${dadosUsuario ? "preenchido" : "vazio"}`}
         onClick={abrirOverlay}
@@ -122,7 +121,6 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
         </div>
       </div>
 
-      {/* OVERLAY DE EDIÇÃO */}
       {abrir && (
         <div className={`info-overlay ${animacao}`}>
           <div className="info-overlay-header">
@@ -151,51 +149,26 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                 />
 
                 {campo === "uf" && (
-                  <div className="container-opcoes-estilo" style={{ marginTop: "20px" }}>
-
-                    {/* LINHA DA COR DA LETRA */}
-                    <div style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "15px",
-                      marginBottom: "20px"
-                    }}>
-                      <span style={{ fontWeight: "bold", fontSize: "14px" }}>Cor da Letra:</span>
-                      <div style={{ display: "flex", gap: "10px" }}>
+                  <div className="container-opcoes-estilo">
+                    {/* SELETOR DE CORES USANDO AS CLASSES DO CSS NOVO */}
+                    <div className="linha-seletor-cor">
+                      <span className="label-cor">Cor da Letra:</span>
+                      <div className="container-circulos">
                         <div
+                          className={`circulo-cor cor-preto ${corSelecionada === "#000000" ? "ativo" : ""}`}
                           onClick={() => setCorSelecionada("#000000")}
-                          style={{
-                            width: "24px", height: "24px", borderRadius: "50%",
-                            backgroundColor: "#000000", cursor: "pointer",
-                            border: corSelecionada === "#000000" ? "3px solid #007bff" : "1px solid #ccc"
-                          }}
                         />
-
                         <div
+                          className={`circulo-cor cor-branco ${corSelecionada === "#ffffff" ? "ativo" : ""}`}
                           onClick={() => setCorSelecionada("#ffffff")}
-                          style={{
-                            width: "24px", height: "24px", borderRadius: "50%",
-                            backgroundColor: "#ffffff", cursor: "pointer",
-                            border: corSelecionada === "#ffffff" ? "3px solid #007bff" : "1px solid #ccc"
-                          }}
                         />
-
-                          <div
+                        <div
+                          className={`circulo-cor cor-vermelho ${corSelecionada === "#FF0000" ? "ativo" : ""}`}
                           onClick={() => setCorSelecionada("#FF0000")}
-                          style={{
-                            width: "24px", height: "24px", borderRadius: "50%",
-                            backgroundColor: "#FF0000", cursor: "pointer",
-                            border: corSelecionada === "#FF0000" ? "3px solid #007bff" : "1px solid #ccc"
-                          }}
                         />
-
                       </div>
-
-
-
                     </div>
 
-                    {/* SELETOR DE FUNDO */}
                     <div className="wrapper-botao-fundo">
                       <button
                         className="btn-fundo-card"
@@ -217,7 +190,6 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                         </div>
                       )}
                     </div>
-
                   </div>
                 )}
               </div>
