@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-// ===== CSS =====
+// Reaproveitando seus imports de CSS
 import "../../CSS/CardsTrabalho/variables.css";
 import "../../CSS/CardsTrabalho/reset.css";
 import "../../CSS/CardsTrabalho/container.css";
@@ -15,119 +15,58 @@ import "../../CSS/CardsTrabalho/animacaoAssinado.css";
 import "../../CSS/CardsTrabalho/responsividade.css";
 import "../../CSS/CardsTrabalho/medalhas.css";
 
-// ===== IMAGENS DOS PLANOS =====
+// IMAGENS
 import imgBronze from "../../imgs/Medalhas/medalhaBronze.png";
 import imgPrata from "../../imgs/Medalhas/medalhaPrata.png";
 import imgDourado from "../../imgs/Medalhas/medalhaOuro.png";
 
+const planos = [
+  {
+    id: "bronze",
+    titulo: "Modo Essencial 🥉",
+    subtitulo: "Início Rápido",
+    preco: "R$ 10,00",
+    periodo: "/mês",
+    img: imgBronze,
+    descricao: "Para quem está começando ou pega poucos serviços.",
+    beneficios: ["10 msgs/dia", "Arquivos bloqueados", "Busca padrão", "Medalha Bronze"],
+    selos: { verde: ["Recorrente"], amarelo: ["Confiável"], vermelho: ["Pausado"] },
+  },
+  {
+    id: "prata",
+    titulo: "Modo Pro ⭐",
+    subtitulo: "Mais Contratações",
+    preco: "R$ 15,00",
+    periodo: "/mês",
+    img: imgPrata,
+    destaque: true,
+    descricao: "Para quem quer ser contratado com frequência.",
+    beneficios: ["Primeiro na busca", "Selo verificada", "20 msgs/dia", "Medalha Prata"],
+    selos: { verde: ["Recorrente", "Flexível"], amarelo: ["Bom trabalhador"], vermelho: ["Pausado"] },
+  },
+  {
+    id: "dourado",
+    titulo: "Modo Premium ⭐🏆",
+    subtitulo: "Agenda Lotada",
+    preco: "R$ 32,00",
+    periodo: "/mês",
+    img: imgDourado,
+    descricao: "Para quem quer lotar a agenda de vez.",
+    beneficios: ["Prioridade máxima", "Profissional Premium", "Borda exclusiva", "Msgs ilimitadas"],
+    selos: { verde: ["Disponível"], amarelo: ["Excelente"], vermelho: ["Agenda cheia"] },
+  },
+];
+
 const CardsPremiumTrabalho = () => {
-  const planos = [
-    {
-      id: "bronze",
-      titulo: "Modo Essencial 🥉",
-      subtitulo: "Início Rápido",
-      preco: "R$ 10,00",
-      periodo: "/mês",
-      descricao: "Para quem está começando ou pega poucos serviços.",
-      beneficios: [
-        "Mensagens limitadas (10/dia)",
-        "Fotos e arquivos bloqueados",
-        "Aparece nas buscas padrão",
-        "Medalha de Bronze no perfil",
-      ],
-      selos: {
-        verde: ["Serviço recorrente"],
-        amarelo: ["Cliente confiável"],
-        vermelho: ["Trabalho pausado"],
-      },
-    },
-    {
-      id: "prata",
-      titulo: "Modo Pro ⭐",
-      subtitulo: "Mais Contratações",
-      preco: "R$ 15,00",
-      periodo: "/mês",
-      descricao: "Para quem quer ser contratado com frequência.",
-      beneficios: [
-        "Perfil aparece primeiro",
-        "Destaque visual no perfil",
-        "Selo 'verificada'",
-        "Mensagens limitadas (20/dia)",
-        "Fotos e arquivos desbloqueados",
-        "Medalha de Prata no perfil",
-      ],
-      selos: {
-        verde: ["Serviço recorrente", "Horário flexível"],
-        amarelo: ["Bom trabalhador"],
-        vermelho: ["Trabalho pausado"],
-      },
-      destaque: true,
-    },
-    {
-      id: "dourado",
-      titulo: "Modo Premium ⭐🏆",
-      subtitulo: "Agenda Lotada",
-      preco: "R$ 32,00",
-      periodo: "/mês",
-      descricao: "Para quem quer lotar a agenda.",
-      beneficios: [
-        "Prioridade máxima nas buscas",
-        "Selo 'Profissional Premium'",
-        "Borda dourada exclusiva",
-        "Mensagens ilimitadas",
-        "Medalha de Ouro no perfil",
-      ],
-      selos: {
-        verde: ["Disponível amanhã"],
-        amarelo: ["Atendimento excelente"],
-        vermelho: ["Agenda cheia"],
-      },
-    },
-  ];
-
-  const imagensPlano = {
-    bronze: imgBronze,
-    prata: imgPrata,
-    dourado: imgDourado,
-  };
-
   const [planoAssinado, setPlanoAssinado] = useState(null);
-
-  const handleAssinar = (id) => setPlanoAssinado(id);
-
-  // ===== POSIÇÕES DIFERENTES PARA CADA IMAGEM =====
-  const posicoesImagem = {
-    bronze: { top: "240px", left: "850px" },
-    prata: { top: "240px", left: "1250px" },
-    dourado: { top: "240px", left: "1700px" },
-  };
 
   return (
     <div className="premium-container" id="trabalho-scope">
-      {/* ===== HEADER ===== */}
       <div className="premium-header">
         <h1>Escolha seu Plano de Trabalho</h1>
         <p>Aumente sua visibilidade e ganhe mais clientes</p>
       </div>
 
-      {/* ===== IMAGEM DO PLANO ATIVO (APENAS UMA) ===== */}
-      {planoAssinado && (
-        <img
-          src={imagensPlano[planoAssinado]}
-          alt={`Plano ${planoAssinado}`}
-          className="plano-imagem"
-          style={{
-            position: "absolute",
-            width: "100px",
-            height: "120px",
-            ...posicoesImagem[planoAssinado],
-            transition: "all 0.4s ease",
-            zIndex: 999,
-          }}
-        />
-      )}
-
-      {/* ===== CARDS ===== */}
       <div className="cards-grid">
         {planos.map((plano) => {
           const isAssinado = planoAssinado === plano.id;
@@ -136,14 +75,18 @@ const CardsPremiumTrabalho = () => {
             <div
               key={plano.id}
               className={`card-wrapper ${plano.destaque ? "destaque" : ""}`}
+              style={{ position: 'relative' }} // Garante que a medalha ancore aqui
             >
               {plano.destaque && <div className="badge-popular">Destaque</div>}
 
-              <div
-                className={`card card-${plano.id} ${
-                  isAssinado ? "card-ativo-flash" : ""
-                }`}
-              >
+              {/* MEDALHA FIXA NO CARD QUANDO ATIVADO */}
+              {isAssinado && (
+                <div className="medalha-container-fixo">
+                  <img src={plano.img} alt="Medalha" className="medalha-img-animada" />
+                </div>
+              )}
+
+              <div className={`card card-${plano.id} ${isAssinado ? "card-ativo-flash" : ""}`}>
                 <div className="card-header">
                   <h2>{plano.titulo}</h2>
                   <small className="sub-plano">{plano.subtitulo}</small>
@@ -155,34 +98,29 @@ const CardsPremiumTrabalho = () => {
 
                 <div className="card-body">
                   <p className="descricao">{plano.descricao}</p>
+
                   <div className="secao-beneficios">
                     <h3>✓ Vantagens</h3>
                     <ul>
-                      {plano.beneficios.map((b, idx) => (
-                        <li key={idx}>{b}</li>
-                      ))}
+                      {plano.beneficios.map((b, i) => <li key={i}>{b}</li>)}
                     </ul>
                   </div>
 
                   <div className="secao-selos">
                     <h3>Selos Inclusos</h3>
-                    {Object.entries(plano.selos).map(([cor, lista]) =>
-                      lista.length ? (
-                        <div key={cor} className="selo-linha">
-                          <span className={`selo-dot ${cor}`}></span>
-                          <span>{lista.join(", ")}</span>
-                        </div>
-                      ) : null
-                    )}
+                    {Object.entries(plano.selos).map(([cor, lista]) => (
+                      <div key={cor} className="selo-linha">
+                        <span className={`selo-dot ${cor}`}></span>
+                        <span>{lista.join(", ")}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
 
                 <div className="card-footer">
                   <button
-                    className={`btn-assinar ${
-                      isAssinado ? "btn-sucesso" : ""
-                    }`}
-                    onClick={() => handleAssinar(plano.id)}
+                    className={`btn-assinar ${isAssinado ? "btn-sucesso" : ""}`}
+                    onClick={() => setPlanoAssinado(plano.id)}
                     disabled={isAssinado}
                   >
                     {isAssinado ? "✓ ATIVADO" : "Ativar Modo"}
@@ -194,7 +132,6 @@ const CardsPremiumTrabalho = () => {
         })}
       </div>
 
-      {/* ===== GARANTIA ===== */}
       <div className="garantia">
         <span className="garantia-icone">🛡️</span>
         <span>Ambiente Seguro • Alteração simples de plano</span>
