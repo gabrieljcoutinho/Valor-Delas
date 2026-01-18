@@ -3,20 +3,39 @@
     font-family: Arial, sans-serif;
 }
 
-/* container sem fundo */
+/* container */
 .chat-root {
     padding: 10px;
-    padding-top: 10rem;
+    padding-top: 13rem;
 }
 
-/* PERFIL COM RETÂNGULO */
+/* INPUT DE BUSCA */
+.input-busca {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    outline: none;
+}
+
+.input-busca:focus {
+    border-color: #4caf50;
+}
+
+/* PERFIL */
 .perfil {
     border: 1px solid #999;
-    /* contorno */
     padding: 10px;
     margin-bottom: 10px;
-    border-radius: 4px;
-    /* pode tirar se quiser 100% reto */
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.perfil:hover {
+    background: #f5f5f5;
 }
 
 /* Nome */
@@ -30,4 +49,11 @@
     font-size: 13px;
     color: #666;
     display: block;
+}
+
+/* Nenhum resultado */
+.nenhum-resultado {
+    text-align: center;
+    color: #999;
+    margin-top: 20px;
 }
