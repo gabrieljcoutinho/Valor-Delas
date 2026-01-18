@@ -1,21 +1,42 @@
-import React from "react";
+import React, { useState } from "react";
 import "../../CSS/Chat/index.css";
 
 const Chat = () => {
+  const [busca, setBusca] = useState("");
+
   const perfis = [
     { id: 1, nome: "João", status: "Online" },
     { id: 2, nome: "Maria", status: "Visto por último há 5 min" },
     { id: 3, nome: "Ana", status: "Digitando..." }
   ];
 
+  const perfisFiltrados = perfis.filter((perfil) =>
+    perfil.nome.toLowerCase().includes(busca.toLowerCase())
+  );
+
   return (
     <div className="chat-root">
-      {perfis.map((perfil) => (
+
+      {/* INPUT DE BUSCA */}
+      <input
+        type="text"
+        className="input-busca"
+        placeholder="Buscar conversa..."
+        value={busca}
+        onChange={(e) => setBusca(e.target.value)}
+      />
+
+      {/* LISTA DE PERFIS */}
+      {perfisFiltrados.map((perfil) => (
         <div key={perfil.id} className="perfil">
           <span className="nome">{perfil.nome}</span>
           <span className="status">{perfil.status}</span>
         </div>
       ))}
+
+      {perfisFiltrados.length === 0 && (
+        <p className="nenhum-resultado">Nenhuma conversa encontrada</p>
+      )}
     </div>
   );
 };
