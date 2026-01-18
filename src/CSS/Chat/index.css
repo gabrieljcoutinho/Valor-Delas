@@ -41,7 +41,7 @@
 /* FOCUS E HOVER */
 .input-busca:focus {
     background: #ffffff;
-    border-color: #4caf50;
+    border-color: red;
     box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.15);
 }
 
