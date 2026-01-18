@@ -1,13 +1,27 @@
-// CardsPremiumTrabalho.jsx
 import React, { useState } from "react";
 
+// Importações específicas para o layout de TRABALHO
+// Certifique-se de que os caminhos abaixo apontam para a pasta correta do CSS de Trabalho
+import "../../CSS/CardsTrabalho/variables.css";
+import "../../CSS/CardsTrabalho/reset.css";
+import "../../CSS/CardsTrabalho/container.css";
+import "../../CSS/CardsTrabalho/header.css";
+import "../../CSS/CardsTrabalho/gridCards.css";
+import "../../CSS/CardsTrabalho/card.css";
+import "../../CSS/CardsTrabalho/cardHeader.css";
+import "../../CSS/CardsTrabalho/cardBody.css";
+import "../../CSS/CardsTrabalho/buttons.css";
+import "../../CSS/CardsTrabalho/badgGarantia.css";
+import "../../CSS/CardsTrabalho/animacaoAssinado.css";
+import "../../CSS/CardsTrabalho/responsividade.css";
 
 const CardsPremiumTrabalho = () => {
   const planos = [
     {
       id: "bronze",
       titulo: "Modo Essencial 🥉",
-      preco: "R$: 10,00",
+      subtitulo: "Início Rápido",
+      preco: "R$ 10,00",
       periodo: "/mês",
       descricao: "Para quem está começando ou pega poucos serviços.",
       beneficios: [
@@ -25,6 +39,7 @@ const CardsPremiumTrabalho = () => {
     {
       id: "prata",
       titulo: "Modo Pro ⭐",
+      subtitulo: "Mais Contratações",
       preco: "R$ 15,00",
       periodo: "/mês",
       descricao: "Para quem quer ser contratado com frequência.",
@@ -34,35 +49,33 @@ const CardsPremiumTrabalho = () => {
         "Selo 'verificada'",
         "Mensagens limitadas (20/dia)",
         "Fotos e arquivos desbloqueados",
-        "Prioridade média no algoritmo",
-        "Pode responder primeiro às propostas",
-            "Medalha de Prata no perfil"
+        "Medalha de Prata no perfil"
       ],
       selos: {
-        verde: ["Serviço recorrente", "Poucas vagas", "Disponível a partir de amanhã", "Horário flexível"],
-        amarelo: ["Cliente confiável", "Bom trabalhador", "Contratada com frequência"],
-        vermelho: ["Não aceito serviço hoje", "Trabalho pausado"],
+        verde: ["Serviço recorrente", "Horário flexível"],
+        amarelo: ["Bom trabalhador"],
+        vermelho: ["Trabalho pausado"],
       },
       destaque: true,
     },
     {
       id: "dourado",
       titulo: "Modo Premium ⭐🏆",
+      subtitulo: "Agenda Lotada",
       preco: "R$ 32,00",
       periodo: "/mês",
       descricao: "Para quem quer lotar a agenda.",
       beneficios: [
         "Prioridade máxima nas buscas",
         "Selo 'Profissional Premium'",
-        "Destaque visual avançado (borda dourada)",
+        "Borda dourada exclusiva",
         "Mensagens ilimitadas",
-        "Profissionais aparecem em 'recomendados'",
-            "Medalha de Ouro no perfil"
+        "Medalha de Ouro no perfil"
       ],
       selos: {
-        verde: ["Serviço recorrente", "Poucas vagas", "Disponível a partir de amanhã", "Horário flexível"],
-        amarelo: ["Cliente confiável", "Bom trabalhador", "Contratada com frequência", "Profissional pontual", "Atendimento excelente"],
-        vermelho: ["Agenda cheia", "Voltarei em breve"],
+        verde: ["Disponível amanhã"],
+        amarelo: ["Atendimento excelente"],
+        vermelho: ["Agenda cheia"],
       },
     },
   ];
@@ -74,10 +87,11 @@ const CardsPremiumTrabalho = () => {
   };
 
   return (
-    <div className="premium-container">
+    /* Adicionamos o ID 'trabalho-scope' para o CSS não vazar para o de contratante */
+    <div className="premium-container" id="trabalho-scope">
       <div className="premium-header">
-        <h1>Escolha seu Plano</h1>
-        <p>Destaque-se e conquiste mais oportunidades</p>
+        <h1>Escolha seu Plano de Trabalho</h1>
+        <p>Aumente sua visibilidade e ganhe mais clientes</p>
       </div>
 
       <div className="cards-grid">
@@ -85,53 +99,38 @@ const CardsPremiumTrabalho = () => {
           const isAssinado = planoAssinado === plano.id;
 
           return (
-            <div
-              key={plano.id}
-              className={`card-wrapper ${plano.destaque ? "destaque" : ""} ${isAssinado ? "card-ativo-flash" : ""}`}
-            >
-              {plano.destaque && <div className="badge-popular">Mais Popular</div>}
+            <div key={plano.id} className={`card-wrapper ${plano.destaque ? "destaque" : ""}`}>
+              {plano.destaque && <div className="badge-popular">Destaque</div>}
 
-              <div className={`card card-${plano.id}`}>
+              <div className={`card card-${plano.id} ${isAssinado ? "card-ativo-flash" : ""}`}>
                 <div className="card-header">
                   <h2>{plano.titulo}</h2>
+                  <small className="sub-plano">{plano.subtitulo}</small>
                   <div className="preco-container">
                     <span className="preco">{plano.preco}</span>
-                    {plano.periodo && <span className="periodo">{plano.periodo}</span>}
+                    <span className="periodo">{plano.periodo}</span>
                   </div>
                 </div>
 
                 <div className="card-body">
                   <p className="descricao">{plano.descricao}</p>
-
                   <div className="secao-beneficios">
-                    <h3>✓ Benefícios</h3>
+                    <h3>✓ Vantagens</h3>
                     <ul>
-                      {plano.beneficios.map((b, idx) => (
-                        <li key={idx}>{b}</li>
-                      ))}
+                      {plano.beneficios.map((b, idx) => <li key={idx}>{b}</li>)}
                     </ul>
                   </div>
 
                   <div className="secao-selos">
-                    <h3>Selos Disponíveis</h3>
-                    {plano.selos.verde.length > 0 && (
-                      <div className="selo-linha">
-                        <span className="selo-dot verde"></span>
-                        <span>{plano.selos.verde.join(", ")}</span>
-                      </div>
-                    )}
-                    {plano.selos.amarelo.length > 0 && (
-                      <div className="selo-linha">
-                        <span className="selo-dot amarelo"></span>
-                        <span>{plano.selos.amarelo.join(", ")}</span>
-                      </div>
-                    )}
-                    {plano.selos.vermelho.length > 0 && (
-                      <div className="selo-linha">
-                        <span className="selo-dot vermelho"></span>
-                        <span>{plano.selos.vermelho.join(", ")}</span>
-                      </div>
-                    )}
+                    <h3>Selos Inclusos</h3>
+                    {Object.entries(plano.selos).map(([cor, lista]) => (
+                      lista.length > 0 && (
+                        <div key={cor} className="selo-linha">
+                          <span className={`selo-dot ${cor}`}></span>
+                          <span>{lista.join(", ")}</span>
+                        </div>
+                      )
+                    ))}
                   </div>
                 </div>
 
@@ -139,8 +138,9 @@ const CardsPremiumTrabalho = () => {
                   <button
                     className={`btn-assinar ${isAssinado ? "btn-sucesso" : ""}`}
                     onClick={() => handleAssinar(plano.id)}
+                    disabled={isAssinado}
                   >
-                    {isAssinado ? "ASSINADO" : "Assinar Agora"}
+                    {isAssinado ? "✓ ATIVADO" : "Ativar Modo"}
                   </button>
                 </div>
               </div>
@@ -150,8 +150,8 @@ const CardsPremiumTrabalho = () => {
       </div>
 
       <div className="garantia">
-        <span className="garantia-icone">🔒</span>
-        <span>Cancele quando quiser • Sem fidelidade</span>
+        <span className="garantia-icone">🛡️</span>
+        <span>Ambiente Seguro • Alteração simples de plano</span>
       </div>
     </div>
   );
