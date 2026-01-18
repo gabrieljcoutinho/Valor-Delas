@@ -6,6 +6,7 @@ import "../../CSS/Chat/listaPerfil.css";
 import "../../CSS/Chat/perfilCard.css";
 import "../../CSS/Chat/avatar.css";
 import "../../CSS/Chat/estato.css";
+import "../../CSS/Chat/nehumResultado.css";
 
 
 import searchIcon from "../../imgs/Chat/lupa.png";
