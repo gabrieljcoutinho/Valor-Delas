@@ -13,6 +13,7 @@ import "../../CSS/CardsTrabalho/buttons.css";
 import "../../CSS/CardsTrabalho/badgGarantia.css";
 import "../../CSS/CardsTrabalho/animacaoAssinado.css";
 import "../../CSS/CardsTrabalho/responsividade.css";
+import "../../CSS/CardsTrabalho/medalhas.css";
 
 // ===== IMAGENS DOS PLANOS =====
 import imgBronze from "../../imgs/Medalhas/medalhaBronze.png";
