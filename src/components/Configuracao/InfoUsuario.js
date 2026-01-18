@@ -26,9 +26,19 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
 
   // 👉 IMAGENS DISPONÍVEIS
   const fundos = [
-    "/imgs/fundos/fundo1.jpg",
-    "/imgs/fundos/fundo2.jpg",
-    "/imgs/fundos/fundo3.jpg",
+    "../../imgs/FundoInfoUser/arvores.webp",
+    "../../imgs/FundoInfoUser/campo.jpg",
+    "../../imgs/FundoInfoUser/",
+        "../../imgs/FundoInfoUser/",
+    "../../imgs/FundoInfoUser/",
+    "../../imgs/FundoInfoUser/",
+        "../../imgs/FundoInfoUser/",
+    "../../imgs/FundoInfoUser/",
+    "../../imgs/FundoInfoUser/",
+        "../../imgs/FundoInfoUser/",
+    "../../imgs/FundoInfoUser/",
+    "../../imgs/FundoInfoUser/",
+        "../../imgs/FundoInfoUser/",
   ];
 
   useEffect(() => {
