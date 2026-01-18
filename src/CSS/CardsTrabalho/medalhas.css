@@ -1,13 +1,11 @@
-/* Container da medalha dentro do card */
+/* --- CONFIGURAÇÃO PARA DESKTOP (Telas Grandes) --- */
 .medalha-container-fixo {
     position: absolute;
+    /* No desktop, ela pode ficar um pouco mais para fora */
     top: 10px;
-    /* Ajusta altura: negativo sobe para fora do card */
     right: -20px;
-    /* Ajusta lateral */
     z-index: 99;
     pointer-events: none;
-    /* Deixa clicar no botão atrás da imagem se precisar */
 }
 
 .medalha-img-animada {
@@ -17,6 +15,23 @@
     animation: medalhaEntrada 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
+/* --- CONFIGURAÇÃO PARA CELULAR (Telas até 768px) --- */
+@media (max-width: 768px) {
+    .medalha-container-fixo {
+        /* Desce a medalha e traz para dentro do card no mobile */
+        top: 40px;
+        /* Aumentei para descer mais no cabeçalho */
+        right: 10px;
+        /* Valores positivos trazem a imagem para dentro da borda */
+    }
+
+    .medalha-img-animada {
+        width: 70px;
+        /* Um pouco menor para não tampar o texto no celular */
+    }
+}
+
+/* --- ANIMAÇÃO (Global) --- */
 @keyframes medalhaEntrada {
     from {
         transform: scale(0) rotate(-45deg);
