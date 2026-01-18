@@ -1,0 +1,51 @@
+/* container-opcoes-estilo já deve existir ou ser gerenciado aqui */
+.container-opcoes-estilo {
+    margin-top: 20px;
+}
+
+.linha-seletor-cor {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.label-cor {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.container-circulos {
+    display: flex;
+    gap: 10px;
+}
+
+.circulo-cor {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 1px solid #ccc;
+    transition: transform 0.2s, border 0.2s;
+}
+
+.circulo-cor:hover {
+    transform: scale(1.1);
+}
+
+.circulo-cor.ativo {
+    border: 3px solid #007bff !important;
+}
+
+/* Cores específicas */
+.cor-preto {
+    background-color: #000000;
+}
+
+.cor-branco {
+    background-color: #ffffff;
+}
+
+.cor-vermelho {
+    background-color: #FF0000;
+}
