@@ -13,7 +13,6 @@ import "../../CSS/CardsTrabalho/buttons.css";
 import "../../CSS/CardsTrabalho/badgGarantia.css";
 import "../../CSS/CardsTrabalho/animacaoAssinado.css";
 import "../../CSS/CardsTrabalho/responsividade.css";
-import "../../CSS/CardsTrabalho/medalhas.css";
 
 // ===== IMAGENS DOS PLANOS =====
 import imgBronze from "../../imgs/Medalhas/medalhaBronze.png";
@@ -21,8 +20,6 @@ import imgPrata from "../../imgs/Medalhas/medalhaPrata.png";
 import imgDourado from "../../imgs/Medalhas/medalhaOuro.png";
 
 const CardsPremiumTrabalho = () => {
-  const [planoAssinado, setPlanoAssinado] = useState(null);
-
   const planos = [
     {
       id: "bronze",
@@ -30,7 +27,6 @@ const CardsPremiumTrabalho = () => {
       subtitulo: "Início Rápido",
       preco: "R$ 10,00",
       periodo: "/mês",
-      imagem: imgBronze,
       descricao: "Para quem está começando ou pega poucos serviços.",
       beneficios: [
         "Mensagens limitadas (10/dia)",
@@ -50,7 +46,6 @@ const CardsPremiumTrabalho = () => {
       subtitulo: "Mais Contratações",
       preco: "R$ 15,00",
       periodo: "/mês",
-      imagem: imgPrata,
       descricao: "Para quem quer ser contratado com frequência.",
       beneficios: [
         "Perfil aparece primeiro",
@@ -73,7 +68,6 @@ const CardsPremiumTrabalho = () => {
       subtitulo: "Agenda Lotada",
       preco: "R$ 32,00",
       periodo: "/mês",
-      imagem: imgDourado,
       descricao: "Para quem quer lotar a agenda.",
       beneficios: [
         "Prioridade máxima nas buscas",
@@ -90,34 +84,65 @@ const CardsPremiumTrabalho = () => {
     },
   ];
 
+  const imagensPlano = {
+    bronze: imgBronze,
+    prata: imgPrata,
+    dourado: imgDourado,
+  };
+
+  const [planoAssinado, setPlanoAssinado] = useState(null);
+
   const handleAssinar = (id) => setPlanoAssinado(id);
+
+  // ===== POSIÇÕES DIFERENTES PARA CADA IMAGEM =====
+  const posicoesImagem = {
+    bronze: { top: "240px", left: "850px" },
+    prata: { top: "240px", left: "1250px" },
+    dourado: { top: "240px", left: "1700px" },
+  };
 
   return (
     <div className="premium-container" id="trabalho-scope">
+      {/* ===== HEADER ===== */}
       <div className="premium-header">
         <h1>Escolha seu Plano de Trabalho</h1>
         <p>Aumente sua visibilidade e ganhe mais clientes</p>
       </div>
 
+      {/* ===== IMAGEM DO PLANO ATIVO (APENAS UMA) ===== */}
+      {planoAssinado && (
+        <img
+          src={imagensPlano[planoAssinado]}
+          alt={`Plano ${planoAssinado}`}
+          className="plano-imagem"
+          style={{
+            position: "absolute",
+            width: "100px",
+            height: "120px",
+            ...posicoesImagem[planoAssinado],
+            transition: "all 0.4s ease",
+            zIndex: 999,
+          }}
+        />
+      )}
+
+      {/* ===== CARDS ===== */}
       <div className="cards-grid">
         {planos.map((plano) => {
           const isAssinado = planoAssinado === plano.id;
 
           return (
-            <div key={plano.id} className={`card-wrapper ${plano.destaque ? "destaque" : ""}`}>
+            <div
+              key={plano.id}
+              className={`card-wrapper ${plano.destaque ? "destaque" : ""}`}
+            >
               {plano.destaque && <div className="badge-popular">Destaque</div>}
 
-              <div className={`card card-${plano.id} ${isAssinado ? "card-ativo-flash" : ""}`}>
-
-                {/* MEDALHA FIXA DENTRO DO CARD */}
-                <div className="medalha-container">
-                  <img
-                    src={plano.imagem}
-                    alt={`Medalha ${plano.id}`}
-                    className={`medalha-img ${isAssinado ? "ativa" : ""}`}
-                  />
-                </div>
-
+              <div
+                className={`card card-${plano.id} ${
+                  isAssinado ? "card-ativo-flash" : ""
+                }`}
+              >
                 <div className="card-header">
                   <h2>{plano.titulo}</h2>
                   <small className="sub-plano">{plano.subtitulo}</small>
@@ -153,7 +178,9 @@ const CardsPremiumTrabalho = () => {
 
                 <div className="card-footer">
                   <button
-                    className={`btn-assinar ${isAssinado ? "btn-sucesso" : ""}`}
+                    className={`btn-assinar ${
+                      isAssinado ? "btn-sucesso" : ""
+                    }`}
                     onClick={() => handleAssinar(plano.id)}
                     disabled={isAssinado}
                   >
@@ -166,6 +193,7 @@ const CardsPremiumTrabalho = () => {
         })}
       </div>
 
+      {/* ===== GARANTIA ===== */}
       <div className="garantia">
         <span className="garantia-icone">🛡️</span>
         <span>Ambiente Seguro • Alteração simples de plano</span>
