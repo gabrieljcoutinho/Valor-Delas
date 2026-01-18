@@ -6,6 +6,7 @@ import "../../CSS/Login/areaLogin/loginContainer.css";
 import "../../CSS/Login/areaLogin/loginBox.css";
 import "../../CSS/Login/btns/btnLogar.css";
 import "../../CSS/Login/animacao/animacaoDeArrastar.css";
+import "../../CSS/Login/animacao/erroMessagem.css";
 
 import BtnLogarGoogle from "../../components/Login/BtnLogarGoogle";
 
@@ -17,7 +18,6 @@ const Login = () => {
   const [erro, setErro] = useState("");
   const [showSenha, setShowSenha] = useState(false);
 
-  // animação inicial = entrando da esquerda
   const [anim, setAnim] = useState("slide-in-left");
 
   const handleSubmit = (e) => {
@@ -34,10 +34,7 @@ const Login = () => {
   };
 
   const irParaCadastro = () => {
-    // login sai para esquerda
     setAnim("slide-out-left");
-
-    // navega NO MEIO da animação
     setTimeout(() => {
       navigate("/cadastro", { state: { from: "login" } });
     }, 300);
@@ -72,15 +69,8 @@ const Login = () => {
             </span>
           </div>
 
-          {/* MENSAGEM DE ERRO EM VERMELHO */}
-          {erro && (
-            <div
-              className="erro-mensagem"
-              style={{ color: "red", fontWeight: "bold", marginBottom: "10px", textAlign: "center" }}
-            >
-              {erro}
-            </div>
-          )}
+          {/* Exibição da mensagem usando a classe CSS */}
+          {erro && <div className="erro-mensagem">{erro}</div>}
 
           <button type="submit" className="btnEntrarLogin">
             Entrar
