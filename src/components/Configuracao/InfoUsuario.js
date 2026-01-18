@@ -6,8 +6,9 @@ import "../../CSS/InformacoesUsuario/card/CardUsuario.css";
 import "../../CSS/InformacoesUsuario/photo/FotoPerfil.css";
 import "../../CSS/InformacoesUsuario/inputs/InputsUsuario.css";
 import "../../CSS/InformacoesUsuario/overlay/OverlayUsuario.css";
+import "../../CSS/InformacoesUsuario/mostrarFundos.css"; // NOVO IMPORT
 
-// ===== IMAGENS IMPORTADAS (OBRIGATÓRIO NO REACT) =====
+// ===== IMAGENS IMPORTADAS =====
 import fundo1 from "../../imgs/FundoInfoUser/arvores.webp";
 import fundo2 from "../../imgs/FundoInfoUser/campo.jpg";
 import fundo3 from "../../imgs/FundoInfoUser/chuvaEarvore.jpg";
@@ -37,26 +38,12 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [dadosUsuario, setDadosUsuario] = useState(null);
   const [erros, setErros] = useState({});
 
-  // 👉 FUNDO DO CARD
   const [fundoCard, setFundoCard] = useState(null);
   const [mostrarFundos, setMostrarFundos] = useState(false);
 
-  // 👉 LISTA DE FUNDOS
   const fundos = [
-    fundo1,
-    fundo2,
-    fundo3,
-    fundo4,
-    fundo5,
-    fundo6,
-    fundo7,
-    fundo8,
-    fundo9,
-    fundo10,
-    fundo11,
-    fundo12,
-     fundo13
-
+    fundo1, fundo2, fundo3, fundo4, fundo5, fundo6, fundo7,
+    fundo8, fundo9, fundo10, fundo11, fundo12, fundo13
   ];
 
   useEffect(() => {
@@ -78,7 +65,6 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
 
   const salvarInformacoes = () => {
     const novosErros = {};
-
     if (!nome) novosErros.nome = "Informe seu nome";
     if (!idade) novosErros.idade = "Informe sua idade";
     if (!telefone) novosErros.telefone = "Informe seu telefone";
@@ -89,25 +75,14 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
     setErros(novosErros);
     if (Object.keys(novosErros).length > 0) return;
 
-    setDadosUsuario({
-      nome,
-      idade,
-      telefone,
-      preco,
-      estado,
-      uf,
-    });
-
+    setDadosUsuario({ nome, idade, telefone, preco, estado, uf });
     fecharOverlay();
   };
 
   return (
     <>
-      {/* ===== CARD ===== */}
       <div
-        className={`info-usuario-card ${
-          dadosUsuario ? "preenchido" : "vazio"
-        }`}
+        className={`info-usuario-card ${dadosUsuario ? "preenchido" : "vazio"}`}
         onClick={abrirOverlay}
         style={{
           backgroundImage: fundoCard ? `url(${fundoCard})` : "none",
@@ -126,9 +101,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
           {dadosUsuario ? (
             <>
               <strong>{dadosUsuario.nome}</strong>
-              <div>
-                {dadosUsuario.idade} anos • {dadosUsuario.telefone}
-              </div>
+              <div>{dadosUsuario.idade} anos • {dadosUsuario.telefone}</div>
               <div>{dadosUsuario.estado} ({dadosUsuario.uf})</div>
               <div>R$ {dadosUsuario.preco}</div>
             </>
@@ -138,7 +111,6 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
         </div>
       </div>
 
-      {/* ===== OVERLAY ===== */}
       {abrir && (
         <div className={`info-overlay ${animacao}`}>
           <div className="info-overlay-header">
@@ -161,17 +133,12 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                   placeholder={placeholder}
                   maxLength={campo === "uf" ? 2 : undefined}
                   onChange={(e) =>
-                    setter(
-                      campo === "uf"
-                        ? e.target.value.toUpperCase()
-                        : e.target.value
-                    )
+                    setter(campo === "uf" ? e.target.value.toUpperCase() : e.target.value)
                   }
                 />
 
-                {/* 👉 BOTÃO FUNDO CARD ABAIXO DO UF */}
                 {campo === "uf" && (
-                  <div style={{ marginTop: "16px" }}>
+                  <div className="wrapper-botao-fundo">
                     <button
                       className="btn-fundo-card"
                       onClick={() => setMostrarFundos(!mostrarFundos)}
@@ -180,34 +147,13 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                     </button>
 
                     {mostrarFundos && (
-                      <div
-                        style={{
-                          marginTop: "12px",
-                          background: "#fff",
-                          padding: "12px",
-                          borderRadius: "10px",
-                          display: "grid",
-                          gridTemplateColumns: "repeat(4, 1fr)",
-                          gap: "10px",
-                        }}
-                      >
+                      <div className="container-selecao-fundos">
                         {fundos.map((img, index) => (
                           <div
                             key={index}
                             onClick={() => setFundoCard(img)}
-                            style={{
-                              width: "100%",
-                              height: "60px",
-                              backgroundImage: `url(${img})`,
-                              backgroundSize: "cover",
-                              backgroundPosition: "center",
-                              borderRadius: "8px",
-                              cursor: "pointer",
-                              border:
-                                fundoCard === img
-                                  ? "3px solid #ff0055"
-                                  : "1px solid #ccc",
-                            }}
+                            className={`fundo-opcao ${fundoCard === img ? "selecionado" : ""}`}
+                            style={{ backgroundImage: `url(${img})` }}
                           />
                         ))}
                       </div>
