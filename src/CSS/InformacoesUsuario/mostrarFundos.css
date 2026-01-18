@@ -1,7 +1,7 @@
 /* Container que guarda a grade de imagens */
 .container-selecao-fundos {
     margin-top: 12px;
-    background: #fff;
+    background: #252525;
     padding: 12px;
     border-radius: 10px;
     display: grid;
