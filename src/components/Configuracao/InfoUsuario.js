@@ -8,7 +8,7 @@ import "../../CSS/InformacoesUsuario/inputs/InputsUsuario.css";
 import "../../CSS/InformacoesUsuario/overlay/OverlayUsuario.css";
 import "../../CSS/InformacoesUsuario/mostrarFundos.css";
 import "../../CSS/InformacoesUsuario/btnSalvarFundo.css";
-import "../../CSS/InformacoesUsuario/seletorCores.css"; // NOVO IMPORT
+import "../../CSS/InformacoesUsuario/seletorCores.css";
 
 // ===== IMAGENS IMPORTADAS =====
 import fundo1 from "../../imgs/FundoInfoUser/arvores.webp";
