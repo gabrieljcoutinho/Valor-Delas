@@ -1,9 +1,7 @@
-/* Estilo para a mensagem de erro */
+/* Estilo para a mensagem de erro com animação */
 .erro-mensagem {
     color: #ff0000;
-    /* Vermelho puro */
     background-color: #ffe6e6;
-    /* Fundo levemente avermelhado para destaque */
     border: 1px solid #ff0000;
     padding: 10px;
     border-radius: 5px;
@@ -12,4 +10,28 @@
     margin-bottom: 15px;
     text-align: center;
     transition: all 0.3s ease;
+
+    /* Adicionando a animação de tremer */
+    animation: shakeErro 0.3s ease-in-out;
+}
+
+/* Definição da animação de tremor */
+@keyframes shakeErro {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-5px);
+    }
 }
