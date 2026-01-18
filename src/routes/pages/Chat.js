@@ -1,5 +1,7 @@
 import React, { useState } from "react";
-import "../../CSS/Chat/index.css";
+import "../../CSS/Chat/reset.css";
+
+
 import searchIcon from "../../imgs/Chat/lupa.png";
 
 const Chat = () => {
