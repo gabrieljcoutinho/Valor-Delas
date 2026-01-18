@@ -5,14 +5,13 @@
 
 .chat-container {
     width: 100%;
-    max-width: 420px;
-    height: 600px;
+    max-width: 360px;
+    height: 500px;
     margin: 40px auto;
-    border-radius: 16px;
-    display: flex;
-    flex-direction: column;
     background: #f0f2f5;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
 }
 
 /* Header */
@@ -20,7 +19,6 @@
     background: #075e54;
     color: white;
     padding: 16px;
-    border-radius: 16px 16px 0 0;
 }
 
 .chat-header h2 {
@@ -28,80 +26,52 @@
     font-size: 18px;
 }
 
-.chat-header span {
-    font-size: 13px;
-    opacity: 0.8;
-}
-
-/* Mensagens */
-.chat-messages {
-    flex: 1;
-    padding: 16px;
-    overflow-y: auto;
+/* Lista */
+.lista-perfis {
     display: flex;
     flex-direction: column;
-    gap: 12px;
 }
 
-/* Caixa da mensagem */
-.mensagem {
-    max-width: 75%;
-    padding: 12px 14px;
-    border-radius: 14px;
-    font-size: 14px;
-    line-height: 1.4;
-}
-
-/* Nome */
-.mensagem .nome {
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 4px;
-    display: block;
-    color: #555;
-}
-
-/* Mensagem dos outros */
-.mensagem.outro {
-    background: #ffffff;
-    align-self: flex-start;
-    border-top-left-radius: 4px;
-}
-
-/* Mensagem do usuário */
-.mensagem.meu {
-    background: #dcf8c6;
-    align-self: flex-end;
-    border-top-right-radius: 4px;
-}
-
-/* Input */
-.chat-input {
+/* Perfil */
+.perfil {
     display: flex;
-    padding: 12px;
-    border-top: 1px solid #ddd;
-    background: #fff;
+    align-items: center;
+    padding: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
 }
 
-.chat-input input {
-    flex: 1;
-    padding: 10px 14px;
-    border-radius: 20px;
-    border: 1px solid #ccc;
-    outline: none;
+.perfil:hover {
+    background: #e9edef;
 }
 
-.chat-input button {
-    margin-left: 10px;
-    padding: 10px 18px;
-    border: none;
-    border-radius: 20px;
+/* Avatar */
+.avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
     background: #25d366;
     color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
     font-weight: bold;
-    cursor: pointer;
+    margin-right: 12px;
 }
 
-.chat-input button:hover {
-    background: #1ebc5a;
+/* Info */
+.info {
+    display: flex;
+    flex-direction: column;
+}
+
+.nome {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.status {
+    font-size: 13px;
+    color: #666;
 }
