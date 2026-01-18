@@ -2,66 +2,43 @@ import React from "react";
 import "../../CSS/Chat/index.css";
 
 const Chat = () => {
-  const mensagens = [
+  const perfis = [
     {
       id: 1,
       nome: "João",
-      texto: "Oi pessoal, tudo bem?",
-      tipo: "outro"
+      status: "Online"
     },
     {
       id: 2,
       nome: "Maria",
-      texto: "Oi João! Tudo sim 😊",
-      tipo: "outro"
+      status: "Visto por último há 5 min"
     },
     {
       id: 3,
       nome: "Ana",
-      texto: "Boa tarde gente!",
-      tipo: "outro"
-    },
-    {
-      id: 4,
-      nome: "Você",
-      texto: "Oi pessoal, como vocês estão?",
-      tipo: "meu"
-    },
-    {
-      id: 5,
-      nome: "João",
-      texto: "Estamos bem! E você?",
-      tipo: "outro"
+      status: "Digitando..."
     }
   ];
 
   return (
     <div className="chat-container">
       <div className="chat-header">
-        <h2>Chat</h2>
-        <span>João, Maria e Ana</span>
+        <h2>Conversas</h2>
       </div>
 
-      <div className="chat-messages">
-        {mensagens.map((msg) => (
-          <div
-            key={msg.id}
-            className={`mensagem ${msg.tipo}`}
-          >
-            {msg.tipo === "outro" && (
-              <span className="nome">{msg.nome}</span>
-            )}
-            <p>{msg.texto}</p>
+      <div className="lista-perfis">
+        {perfis.map((perfil) => (
+          <div key={perfil.id} className="perfil">
+            <div className="avatar">
+              {perfil.nome.charAt(0)}
+            </div>
+
+            <div className="info">
+              <span className="nome">{perfil.nome}</span>
+              <span className="status">{perfil.status}</span>
+            </div>
           </div>
         ))}
-      </div>
-
-      <div className="chat-input">
-        <input
-          type="text"
-          placeholder="Digite sua mensagem..."
-        />
-        <button>Enviar</button>
       </div>
     </div>
   );
