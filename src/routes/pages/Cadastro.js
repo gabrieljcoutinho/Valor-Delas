@@ -5,7 +5,7 @@ import "../../CSS/Cadastro/index.css";
 import "../../CSS/Cadastro/cadastroBox/cadastroBox.css";
 import "../../CSS/Cadastro/cadastroBox/cadastro.css";
 import "../../CSS/Cadastro/input.css";
-import "../../CSS/Cadastro/linkLogin.css";
+import "../../CSS/Cadastro/LinkLogim/linkLogin.css";
 import "../../CSS/Cadastro/btns/btnEntrarCadastrar.css";
 import "../../CSS/Cadastro/animation/animacaoDeArrastar.css";
 import "../../CSS/Cadastro/animation/mensagemErro.css";
