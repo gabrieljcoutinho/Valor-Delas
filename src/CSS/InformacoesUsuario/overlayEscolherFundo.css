@@ -1,0 +1,101 @@
+/* Container que cobre toda a tela */
+.overlay-galeria-full {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.9);
+    /* Fundo preto semi-transparente */
+    z-index: 100000000;
+    /* Maior que o modal de info */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+    /* Desfoca o que está atrás */
+}
+
+.galeria-content {
+    width: 90%;
+    max-width: 1000px;
+    height: 80vh;
+    background: #1a1a1a;
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+}
+
+.galeria-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.btn-confirmar-galeria {
+    background: #2ecc71;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Grid de imagens */
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+/* Estilização da barra de rolagem da galeria */
+.galeria-grid::-webkit-scrollbar {
+    width: 8px;
+}
+
+.galeria-grid::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 4px;
+}
+
+.fundo-item-galeria {
+    aspect-ratio: 16/9;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.fundo-item-galeria:hover {
+    transform: scale(1.03);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.fundo-item-galeria.ativo {
+    border-color: #2ecc71;
+    box-shadow: 0 0 15px rgba(46, 204, 113, 0.4);
+}
+
+.badge-selecionado {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #2ecc71;
+    color: white;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
