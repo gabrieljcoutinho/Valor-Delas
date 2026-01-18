@@ -8,19 +8,19 @@ import "../../CSS/InformacoesUsuario/inputs/InputsUsuario.css";
 import "../../CSS/InformacoesUsuario/overlay/OverlayUsuario.css";
 
 // ===== IMAGENS IMPORTADAS (OBRIGATÓRIO NO REACT) =====
-import fundo1 from "../../imgs/FundoInfoUser/";
-import fundo2 from "../../imgs/FundoInfoUser/";
-import fundo3 from "../../imgs/FundoInfoUser/";
-import fundo4 from "../../imgs/FundoInfoUser/";
-import fundo5 from "../../imgs/FundoInfoUser/";
-import fundo6 from "../../imgs/FundoInfoUser/";
-import fundo7 from "../../imgs/FundoInfoUser/";
-import fundo8 from "../../imgs/FundoInfoUser/";
-import fundo9 from "../../imgs/FundoInfoUser/";
-import fundo10 from "../../imgs/FundoInfoUse/r";
-import fundo11 from "../../imgs/FundoInfoUser/";
-import fundo12 from "../../imgs/FundoInfoUser/";
-import fundo13 from "../../imgs/FundoInfoUser/";
+import fundo1 from "../../imgs/FundoInfoUser/arvores.webp";
+import fundo2 from "../../imgs/FundoInfoUser/campo.jpg";
+import fundo3 from "../../imgs/FundoInfoUser/chuvaEarvore.jpg";
+import fundo4 from "../../imgs/FundoInfoUser/entrada.png";
+import fundo5 from "../../imgs/FundoInfoUser/fundoCaverna.jpg";
+import fundo6 from "../../imgs/FundoInfoUser/fundoPlantaSimples.avif";
+import fundo7 from "../../imgs/FundoInfoUser/gelo.jpg";
+import fundo8 from "../../imgs/FundoInfoUser/madeira.jpg";
+import fundo9 from "../../imgs/FundoInfoUser/montanha.jpg";
+import fundo10 from "../../imgs/FundoInfoUser/neve.jpg";
+import fundo11 from "../../imgs/FundoInfoUser/nuvens.avif";
+import fundo12 from "../../imgs/FundoInfoUser/praia.jpg";
+import fundo13 from "../../imgs/FundoInfoUser/trigo.jpg";
 
 const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [abrir, setAbrir] = useState(false);
