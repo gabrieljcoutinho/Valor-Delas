@@ -1,0 +1,30 @@
+/* Container da medalha dentro do card */
+.medalha-container-fixo {
+    position: absolute;
+    top: -40px;
+    /* Ajusta altura: negativo sobe para fora do card */
+    right: -20px;
+    /* Ajusta lateral */
+    z-index: 99;
+    pointer-events: none;
+    /* Deixa clicar no botão atrás da imagem se precisar */
+}
+
+.medalha-img-animada {
+    width: 90px;
+    height: auto;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+    animation: medalhaEntrada 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes medalhaEntrada {
+    from {
+        transform: scale(0) rotate(-45deg);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
