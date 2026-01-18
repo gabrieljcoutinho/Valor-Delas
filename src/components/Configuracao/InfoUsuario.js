@@ -38,8 +38,8 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [uf, setUf] = useState("");
 
   // ESTADOS PARA COR DA LETRA
-  const [corSelecionada, setCorSelecionada] = useState("#000000"); // Cor no overlay
-  const [corSalva, setCorSalva] = useState("#000000"); // Cor aplicada ao card
+  const [corSelecionada, setCorSelecionada] = useState("#000000");
+  const [corSalva, setCorSalva] = useState("#000000");
 
   const [fotoPerfil, setFotoPerfil] = useState(fotoPerfilProp || null);
   const [dadosUsuario, setDadosUsuario] = useState(null);
@@ -83,7 +83,6 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
     setErros(novosErros);
     if (Object.keys(novosErros).length > 0) return;
 
-    // Salva a cor escolhida junto com os dados
     setCorSalva(corSelecionada);
     setDadosUsuario({ nome, idade, telefone, preco, estado, uf });
     fecharOverlay();
@@ -91,7 +90,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
 
   return (
     <>
-      {/* CARD PRINCIPAL */}
+      {/* CARD PRINCIPAL COM A COR APLICADA */}
       <div
         className={`info-usuario-card ${dadosUsuario ? "preenchido" : "vazio"}`}
         onClick={abrirOverlay}
@@ -99,7 +98,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
           backgroundImage: fundoCard ? `url(${fundoCard})` : "none",
           backgroundSize: "cover",
           backgroundPosition: "center",
-          color: corSalva // APLICA A COR SALVA
+          color: corSalva
         }}
       >
         {fotoPerfil && (
@@ -151,36 +150,38 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                   }
                 />
 
-                {/* ABAIXO DO CAMPO UF APARECEM AS OPÇÕES DE COR E FUNDO */}
                 {campo === "uf" && (
-                  <div className="controles-estilo-container">
+                  <div className="container-opcoes-estilo" style={{ marginTop: "20px" }}>
 
-                    {/* SELETOR DE COR DA LETRA */}
-                    <div className="seletor-cor-letra">
-                      <p>Cor da Letra:</p>
-                      <div className="circulos-cores">
+                    {/* LINHA DA COR DA LETRA */}
+                    <div style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "15px",
+                      marginBottom: "20px"
+                    }}>
+                      <span style={{ fontWeight: "bold", fontSize: "14px" }}>Cor da Letra:</span>
+                      <div style={{ display: "flex", gap: "10px" }}>
                         <div
-                          className={`circulo-cor preto ${corSelecionada === "#000000" ? "ativo" : ""}`}
                           onClick={() => setCorSelecionada("#000000")}
                           style={{
-                            backgroundColor: "#000000",
-                            width: "30px", height: "30px", borderRadius: "50%",
-                            cursor: "pointer", border: corSelecionada === "#000000" ? "3px solid #007bff" : "1px solid #ccc"
+                            width: "24px", height: "24px", borderRadius: "50%",
+                            backgroundColor: "#000000", cursor: "pointer",
+                            border: corSelecionada === "#000000" ? "3px solid #007bff" : "1px solid #ccc"
                           }}
                         />
                         <div
-                          className={`circulo-cor branco ${corSelecionada === "#ffffff" ? "ativo" : ""}`}
                           onClick={() => setCorSelecionada("#ffffff")}
                           style={{
-                            backgroundColor: "#ffffff",
-                            width: "30px", height: "30px", borderRadius: "50%",
-                            cursor: "pointer", border: corSelecionada === "#ffffff" ? "3px solid #007bff" : "1px solid #ccc"
+                            width: "24px", height: "24px", borderRadius: "50%",
+                            backgroundColor: "#ffffff", cursor: "pointer",
+                            border: corSelecionada === "#ffffff" ? "3px solid #007bff" : "1px solid #ccc"
                           }}
                         />
                       </div>
                     </div>
 
-                    {/* SELETOR DE FUNDO (CÓDIGO ORIGINAL) */}
+                    {/* SELETOR DE FUNDO */}
                     <div className="wrapper-botao-fundo">
                       <button
                         className="btn-fundo-card"
