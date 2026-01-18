@@ -72,7 +72,15 @@ const Login = () => {
             </span>
           </div>
 
-          {erro && <div className="erro-mensagem">{erro}</div>}
+          {/* MENSAGEM DE ERRO EM VERMELHO */}
+          {erro && (
+            <div
+              className="erro-mensagem"
+              style={{ color: "red", fontWeight: "bold", marginBottom: "10px", textAlign: "center" }}
+            >
+              {erro}
+            </div>
+          )}
 
           <button type="submit" className="btnEntrarLogin">
             Entrar
