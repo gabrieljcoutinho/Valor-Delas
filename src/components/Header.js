@@ -10,6 +10,7 @@ import "../CSS/Header/mediaScreen.css";
 import "../CSS/Header/configDrawer.css";
 
 import "../CSS/Header/configLink.css";
+import "../CSS/Header/configModal.css";
 
 
 
