@@ -73,7 +73,7 @@
     padding: 14px 16px;
     border-radius: 18px;
     background: #ffffff;
-    border: 1px solid #e5e7eb;
+    border: 1px solid #252525;
     cursor: pointer;
     transition: all 0.25s ease;
 }
@@ -149,5 +149,5 @@
     text-align: center;
     margin-top: 28px;
     font-size: 14px;
-    color: #6b7280;
+    color: red;
 }
