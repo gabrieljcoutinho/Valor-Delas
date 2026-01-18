@@ -42,8 +42,8 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [fundoCard, setFundoCard] = useState(null);
   const [mostrarFundos, setMostrarFundos] = useState(false);
 
-  // Estado para controlar a cor da letra (Preto ou Branco)
-  const [corLetra, setCorLetra] = useState("white");
+  // Mudei para iniciar como preto ("black") para aparecer no card vazio
+  const [corLetra, setCorLetra] = useState("black");
 
   const fundos = [
     fundo1, fundo2, fundo3, fundo4, fundo5, fundo6, fundo7,
@@ -92,7 +92,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
           backgroundImage: fundoCard ? `url(${fundoCard})` : "none",
           backgroundSize: "cover",
           backgroundPosition: "center",
-          color: corLetra, // Aplica a cor selecionada ao card
+          color: corLetra, // Controla a cor de tudo que estiver lá dentro
         }}
       >
         {fotoPerfil && (
@@ -102,16 +102,18 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
           />
         )}
 
-        <div className="info-resumo">
+        <div className="info-resumo" style={{ color: corLetra }}>
           {dadosUsuario ? (
             <>
               <strong style={{ color: "inherit" }}>{dadosUsuario.nome}</strong>
-              <div>{dadosUsuario.idade} anos • {dadosUsuario.telefone}</div>
-              <div>{dadosUsuario.estado} ({dadosUsuario.uf})</div>
-              <div>R$ {dadosUsuario.preco}</div>
+              <div style={{ color: "inherit" }}>{dadosUsuario.idade} anos • {dadosUsuario.telefone}</div>
+              <div style={{ color: "inherit" }}>{dadosUsuario.estado} ({dadosUsuario.uf})</div>
+              <div style={{ color: "inherit" }}>R$ {dadosUsuario.preco}</div>
             </>
           ) : (
-            <span style={{ color: "inherit" }}>➕ Adicionar informações do usuário</span>
+            <span style={{ color: "inherit", fontWeight: "bold" }}>
+              ➕ Adicionar informações do usuário
+            </span>
           )}
         </div>
       </div>
@@ -142,13 +144,12 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                   }
                 />
 
-                {/* ABAIXO DO INPUT UF */}
                 {campo === "uf" && (
-                  <div className="configuracoes-aparencia" style={{ marginTop: "15px" }}>
+                  <div style={{ marginTop: "15px" }}>
 
-                    {/* SELETOR DE COR DA LETRA */}
+                    {/* SELETOR DE COR DA LETRA - EXATAMENTE ABAIXO DO UF */}
                     <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "15px" }}>
-                      <span style={{ fontWeight: "bold", fontSize: "14px" }}>Cor da Letra:</span>
+                      <span style={{ fontWeight: "bold", fontSize: "14px", color: "#333" }}>Cor da Letra:</span>
                       <div
                         onClick={() => setCorLetra("white")}
                         style={{
