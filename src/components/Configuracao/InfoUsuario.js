@@ -170,6 +170,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                             border: corSelecionada === "#000000" ? "3px solid #007bff" : "1px solid #ccc"
                           }}
                         />
+
                         <div
                           onClick={() => setCorSelecionada("#ffffff")}
                           style={{
@@ -178,7 +179,20 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                             border: corSelecionada === "#ffffff" ? "3px solid #007bff" : "1px solid #ccc"
                           }}
                         />
+
+                          <div
+                          onClick={() => setCorSelecionada("#FF0000")}
+                          style={{
+                            width: "24px", height: "24px", borderRadius: "50%",
+                            backgroundColor: "#FF0000", cursor: "pointer",
+                            border: corSelecionada === "#FF0000" ? "3px solid #007bff" : "1px solid #ccc"
+                          }}
+                        />
+
                       </div>
+
+
+
                     </div>
 
                     {/* SELETOR DE FUNDO */}
