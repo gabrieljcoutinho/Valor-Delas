@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import "../../CSS/Chat/index.css";
+import searchIcon from "../../imgs/Chat/lupa.png"; // sua imagem
 
 const Chat = () => {
   const [busca, setBusca] = useState("");
@@ -17,14 +18,17 @@ const Chat = () => {
   return (
     <div className="chat-root">
 
-      {/* INPUT DE BUSCA */}
-      <input
-        type="text"
-        className="input-busca"
-        placeholder="Buscar conversa..."
-        value={busca}
-        onChange={(e) => setBusca(e.target.value)}
-      />
+      {/* INPUT COM ÍCONE */}
+      <div className="input-container">
+        <input
+          type="text"
+          className="input-busca"
+          placeholder="Buscar conversa..."
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
+        />
+        <img src={searchIcon} alt="Buscar" className="icon-input" />
+      </div>
 
       {/* LISTA DE PERFIS */}
       {perfisFiltrados.map((perfil) => (
