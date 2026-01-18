@@ -8,6 +8,7 @@ import "../../CSS/Cadastro/input.css";
 import "../../CSS/Cadastro/linkLogin.css";
 import "../../CSS/Cadastro/btns/btnEntrarCadastrar.css";
 import "../../CSS/Cadastro/animation/animacaoDeArrastar.css";
+import "../../CSS/Cadastro/animation/mensagemErro.css";
 
 import BtnCadastrarGoogle from "../../components/Cadastro/BtnCadastrarGoogle";
 import VideoAposCadastro from "../../components/Cadastro/VideoAposCadastro";
