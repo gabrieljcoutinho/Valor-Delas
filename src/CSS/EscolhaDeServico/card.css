@@ -35,7 +35,7 @@
 }
 
 .card-opcao#baba:hover:not(.active) {
-    background-image: url("../../imgs/baba.jpg");
+    background-image: url("../../imgs/Intro/baba.jpg");
     color: rgba(255, 255, 255, 0.9);
 }
 
@@ -63,7 +63,7 @@
 }
 
 .card-opcao#baba.active {
-    background-image: url("../../imgs/baba.jpg");
+    background-image: url("../../imgs/Intro//baba.jpg");
 }
 
 .card-opcao#faz-tudo.active {
