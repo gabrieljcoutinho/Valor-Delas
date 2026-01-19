@@ -9,19 +9,17 @@ import "../../CSS/Contratar/mediaScrenn/mediaScrenn.css";
 import "../../CSS/Contratar/banner/bannerParaTrocarTrabalho.css";
 import "../../CSS/Contratar/btn/btnBusca.css";
 
-const Contratar = () => {
+const Contratar = ({ matches }) => {
   const [servicos, setServicos] = useState([]);
   const [distancia, setDistancia] = useState(50);
   const [cidade, setCidade] = useState("");
   const [showEscolha, setShowEscolha] = useState(false);
 
-  // Ao carregar a página, pegar do localStorage
   useEffect(() => {
     const servicosSalvos = localStorage.getItem("servicosSelecionados");
     if (servicosSalvos) {
       setServicos(JSON.parse(servicosSalvos));
     } else {
-      // Se não tiver salvo, abrir overlay de escolha
       setShowEscolha(true);
     }
   }, []);
@@ -30,6 +28,8 @@ const Contratar = () => {
     setServicos(selecionados);
     setShowEscolha(false);
     localStorage.setItem("servicosSelecionados", JSON.stringify(selecionados));
+    // Opcional: recarregar a página para atualizar os matches do servidor
+    window.location.reload();
   };
 
   const handleVoltar = () => setShowEscolha(false);
@@ -40,7 +40,6 @@ const Contratar = () => {
     localStorage.setItem("servicosSelecionados", JSON.stringify(novos));
   };
 
-  // Permitir abrir novamente a escolha de serviços
   const abrirEscolha = () => setShowEscolha(true);
 
   return (
@@ -55,13 +54,13 @@ const Contratar = () => {
 
       <div className="header-imagemContratar"></div>
 
-      {/* Mostrar os serviços selecionados e permitir abrir novamente */}
       <div className="servicos-selecionados-banner" onClick={abrirEscolha}>
         {servicos.length > 0
           ? `Serviços selecionados: ${servicos.join(", ")} (Clique para alterar)`
           : "Clique aqui para escolher serviços"}
       </div>
 
+      {/* Passamos os matches vindos do backend para o componente que renderiza os cards */}
       <ProfissionaisDisponiveis
         servicos={servicos}
         removerServico={removerServico}
@@ -69,6 +68,7 @@ const Contratar = () => {
         setCidade={setCidade}
         distancia={distancia}
         setDistancia={setDistancia}
+        perfisEncontrados={matches}
       />
     </div>
   );
