@@ -19,8 +19,8 @@ const BtnLogarGoogle = ({ setErroExterno }) => {
         const profile = await res.json();
         const emailGoogle = profile.email.toLowerCase();
 
-        // VALIDA NO SEU SERVIDOR PYTHON
-        const validateRes = await fetch("http://127.0.0.1:5000/login", {
+        // MUDADO PARA LOCALHOST PARA BATER COM O CADASTRO
+        const validateRes = await fetch("http://localhost:5000/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -36,11 +36,10 @@ const BtnLogarGoogle = ({ setErroExterno }) => {
           localStorage.setItem("userName", profile.name);
           navigate("/intro");
         } else {
-          // BLOQUEIA E MOSTRA ERRO SE NÃO ESTIVER NO JSON
           if (setErroExterno) setErroExterno(validateData.message);
         }
       } catch (err) {
-        if (setErroExterno) setErroExterno("Erro ao conectar com servidor Python");
+        if (setErroExterno) setErroExterno("Erro ao conectar com servidor");
       } finally {
         setLoading(false);
       }
