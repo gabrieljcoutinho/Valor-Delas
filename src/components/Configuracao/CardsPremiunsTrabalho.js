@@ -52,7 +52,7 @@ const planos = [
     periodo: "/mês",
     img: imgDourado,
     descricao: "Para quem quer lotar a agenda de vez.",
-    beneficios: ["Prioridade máxima", "Profissional Premium", "Borda exclusiva", "Msgs ilimitadas"],
+    beneficios: ["Prioridade máxima", "Profissional Premium", "Borda exclusiva", "Mensagens ilimitadas"],
     selos: { verde: ["Disponível"], amarelo: ["Excelente"], vermelho: ["Agenda cheia"] },
   },
 ];
