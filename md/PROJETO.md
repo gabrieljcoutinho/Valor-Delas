@@ -67,3 +67,6 @@ Outros botões disponíveis:
 Deslogar, que redireciona para a tela de login
 Modo Premium, que possui três planos (bronze, prata e outro).
 Cada plano possui um botão de assinatura, que no momento apenas altera o texto indicando que o usuário está assinando e adiciona uma animação de luz na div correspondente.
+
+
+NOME DO APP: Aqui Perto
