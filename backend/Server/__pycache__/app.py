@@ -7,37 +7,45 @@ import hashlib
 app = Flask(__name__)
 
 # Libera o React (3000) para falar com o Flask (5000)
-CORS(app, resources={r"/*": {"origins": "http://localhost:3000"}}, supports_credentials=True)
+# Adicionei os headers permitidos para o navegador não travar o Login
+CORS(app, resources={r"/*": {
+    "origins": "http://localhost:3000",
+    "allow_headers": ["Content-Type", "Authorization"],
+    "methods": ["GET", "POST", "OPTIONS"]
+}}, supports_credentials=True)
 
 repo = UserRepo()
 
-# Cabeçalho para o erro de Cross-Origin-Opener-Policy do Google sumir
 @app.after_request
 def add_headers(response):
+    # Resolve o erro de pop-up do Google e libera o acesso total entre as portas
     response.headers['Cross-Origin-Opener-Policy'] = 'same-origin-allow-popups'
+    response.headers['Access-Control-Allow-Origin'] = 'http://localhost:3000'
+    response.headers['Access-Control-Allow-Headers'] = 'Content-Type,Authorization'
+    response.headers['Access-Control-Allow-Methods'] = 'POST, GET, OPTIONS'
     return response
 
-# Rota de Cadastro (Você disse que funciona, mas adicionei OPTIONS por segurança)
 @app.route('/register', methods=['POST', 'OPTIONS'])
 def register():
     if request.method == 'OPTIONS':
         return make_response({}, 200)
 
     data = request.json
+    # Cria o usuário para verificar se já existe e salvar
     new_user = User(
-        email=data.get('email'),
+        email=data.get('email').lower(), # Sempre minúsculo pra não dar erro
         name=data.get('name'),
         auth_type=data.get('auth_type', 'manual'),
         password=data.get('password')
     )
+
     if repo.save_user(new_user):
+        print(f"✅ Registrado no JSON: {new_user.email}")
         return jsonify({"message": "Cadastrado!"}), 201
     return jsonify({"message": "E-mail já cadastrado"}), 400
 
-# Rota de Login - É AQUI QUE ESTÁ O SEU ERRO DE CORS
 @app.route('/login', methods=['POST', 'OPTIONS'])
 def login():
-    # Isso aqui mata o erro "preflight request doesn't pass access control check"
     if request.method == 'OPTIONS':
         return make_response({}, 200)
 
@@ -46,28 +54,30 @@ def login():
     auth_type = data.get('auth_type', 'manual')
     password = data.get('password')
 
-    # Lê o users.json através do seu repo
+    # 1. Abre o users.json e lê todo mundo
     users = repo._read()
 
-    # Procura o cara no seu "banco" (o arquivo JSON)
+    # 2. Procura se esse e-mail específico está no arquivo
     user = next((u for u in users if u['email'] == email), None)
 
+    # 3. SE NÃO ESTIVER NO JSON, BARRA AQUI!
     if not user:
-        return jsonify({"message": "Conta não encontrada!"}), 404
+        print(f"❌ Bloqueado: {email} não encontrado no arquivo.")
+        return jsonify({"message": "Conta não encontrada! Cadastre-se primeiro."}), 404
 
-    # Se achou no JSON e for Google
+    # 4. Se achou, verifica o tipo de login
     if auth_type == "google":
         if user.get('auth_type') == "google":
             return jsonify({"message": "OK", "name": user['name']}), 200
-        else:
-            return jsonify({"message": "Use senha para este email!"}), 400
+        return jsonify({"message": "Use senha manual para este email!"}), 400
 
-    # Se for manual, checa a senha
+    # 5. Se for manual, checa o hash da senha
     if not password:
         return jsonify({"message": "Senha vazia"}), 400
 
     pw_hash = hashlib.sha256(password.encode()).hexdigest()
     if user.get('password_hash') == pw_hash:
+        print(f"🔓 Logado: {email}")
         return jsonify({"message": "Logado!", "name": user['name']}), 200
 
     return jsonify({"message": "Senha incorreta!"}), 401
