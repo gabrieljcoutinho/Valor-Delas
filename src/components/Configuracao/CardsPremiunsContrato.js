@@ -25,7 +25,7 @@ const planos = [
     id: "bronze",
     titulo: "Plano Bronze 🥉",
     subtitulo: "Visibilidade Básica",
-    preco: "R$ 10,00",
+    preco: "R$ 12,00",
     periodo: "/mês",
     img: imgBronze,
     descricao: "Para quem está começando ou pega poucos serviços",
