@@ -9,6 +9,7 @@ import "../../CSS/InformacoesUsuario/overlay/OverlayUsuario.css";
 import "../../CSS/InformacoesUsuario/btnSalvarFundo.css";
 import "../../CSS/InformacoesUsuario/seletorCores.css";
 import "../../CSS/InformacoesUsuario/overlayEscolherFundo.css";
+import "../../CSS/InformacoesUsuario/fundoBloqueado.css";
 
 
 // ===== IMAGENS IMPORTADAS =====
