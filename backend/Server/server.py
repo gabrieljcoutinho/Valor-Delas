@@ -16,11 +16,69 @@ def home():
     return '''
     <!DOCTYPE html>
     <html lang="pt-br">
-    <head><meta charset="UTF-8"><title>Backend Status</title></head>
-    <body style="background: #1a1a2e; color: white; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif;">
-        <div style="text-align: center; padding: 40px; background: rgba(255,255,255,0.05); border-radius: 20px; border: 1px solid rgba(255,255,255,0.1);">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>API Status | Backend Ativo</title>
+        <style>
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+            body {
+                background: radial-gradient(circle at top right, #1e293b, #0f172a);
+                color: #f8fafc;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            }
+            .container {
+                text-align: center;
+                padding: 3rem;
+                background: rgba(255, 255, 255, 0.03);
+                backdrop-filter: blur(12px);
+                border-radius: 24px;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+                max-width: 400px;
+                width: 90%;
+            }
+            .status-dot {
+                display: inline-block;
+                width: 12px;
+                height: 12px;
+                background: #22c55e;
+                border-radius: 50%;
+                margin-right: 8px;
+                box-shadow: 0 0 15px #22c55e;
+                animation: pulse 2s infinite;
+            }
+            h1 { font-size: 1.8rem; margin-bottom: 1rem; font-weight: 600; }
+            p { color: #94a3b8; font-size: 0.95rem; margin-bottom: 1.5rem; }
+            .badge {
+                display: inline-block;
+                padding: 6px 12px;
+                background: rgba(56, 189, 248, 0.1);
+                color: #38bdf8;
+                border-radius: 8px;
+                font-family: monospace;
+                border: 1px solid rgba(56, 189, 248, 0.2);
+            }
+            @keyframes pulse {
+                0% { transform: scale(0.95); opacity: 0.7; }
+                70% { transform: scale(1); opacity: 1; }
+                100% { transform: scale(0.95); opacity: 0.7; }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div style="margin-bottom: 20px;">
+                <span class="status-dot"></span>
+                <span style="color: #22c55e; font-weight: bold; text-transform: uppercase; font-size: 0.8rem;">Sistema Online</span>
+            </div>
             <h1>Servidor Ativo</h1>
-            <p>API Endpoint: http://localhost:5000</p>
+            <p>O backend está processando requisições corretamente.</p>
+            <div class="badge">http://localhost:5000</div>
         </div>
     </body>
     </html>
@@ -78,13 +136,12 @@ def escolher_acao():
             return jsonify({"message": "Ação salva!"}), 200
     return jsonify({"message": "Usuário não encontrado!"}), 404
 
-# --- NOVA ROTA: SALVAR TIPO DE SERVIÇO ---
 @app.route('/salvar_servicos', methods=['POST', 'OPTIONS'])
 def salvar_servicos():
     if request.method == 'OPTIONS': return make_response({}, 200)
     data = request.json
     email = data.get('email', '').lower()
-    servicos = data.get('servicos') # Recebe array: ["limpar", "baba"]
+    servicos = data.get('servicos')
 
     users = repo._read()
     user_found = False
