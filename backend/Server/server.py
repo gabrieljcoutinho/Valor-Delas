@@ -6,12 +6,45 @@ import hashlib
 
 app = Flask(__name__)
 
-# Configuração que permite o React (3000) conversar com o Python (5000)
+# Configuração de CORS
 CORS(app, resources={r"/*": {"origins": "http://localhost:3000"}})
 
 repo = UserRepo()
 
-# Essa função responde à "pergunta" de segurança do navegador (CORS Preflight)
+# ROTA INICIAL: Para não dar "Not Found" ao abrir no navegador
+@app.route('/')
+def home():
+    return '''
+    <html>
+        <head>
+            <title>Status do Servidor</title>
+            <style>
+                body {
+                    background-color: #121212;
+                    color: #00ff00;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    height: 100vh;
+                    margin: 0;
+                    font-family: sans-serif;
+                }
+                .status-card {
+                    border: 2px solid #00ff00;
+                    padding: 20px 40px;
+                    border-radius: 10px;
+                    box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+                }
+            </style>
+        </head>
+        <body>
+            <div class="status-card">
+                <h1>Servidor Rodando</h1>
+            </div>
+        </body>
+    </html>
+    '''
+
 @app.after_request
 def add_headers(response):
     response.headers['Cross-Origin-Opener-Policy'] = 'same-origin-allow-popups'
@@ -40,7 +73,6 @@ def register():
 
 @app.route('/login', methods=['POST', 'OPTIONS'])
 def login():
-    # Isso aqui mata o erro "Response to preflight request doesn't pass access control check"
     if request.method == 'OPTIONS':
         return make_response({}, 200)
 
@@ -49,20 +81,17 @@ def login():
     password = data.get('password')
     auth_type = data.get('auth_type', 'manual')
 
-    # Lê o users.json que o Cadastro acabou de escrever
     users = repo._read()
     user = next((u for u in users if u['email'] == email), None)
 
     if not user:
         return jsonify({"message": "Conta não cadastrada!"}), 404
 
-    # Verifica se é Google ou Manual
     if auth_type == "google":
         if user.get('auth_type') == "google":
             return jsonify({"message": "Logado!", "name": user['name']}), 200
         return jsonify({"message": "Use senha manual para este e-mail!"}), 400
 
-    # Valida a senha manual
     pw_hash = hashlib.sha256(password.encode()).hexdigest()
     if user.get('password_hash') == pw_hash:
         print(f"🔓 Login autorizado para: {email}")
