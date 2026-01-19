@@ -5,8 +5,6 @@ from stages import User
 import hashlib
 
 app = Flask(__name__)
-
-# Configuração de CORS completa
 CORS(app, resources={r"/*": {"origins": "http://localhost:3000"}})
 
 repo = UserRepo()
@@ -27,18 +25,19 @@ def register():
         return make_response({}, 200)
 
     data = request.json
+    email = data.get('email').lower()
+    name = data.get('name')
+    auth_type = data.get('auth_type')
+    password = data.get('password')
 
-    # Criando hash de senha apenas se for cadastro manual
-    password_hash = None
-    if data.get('auth_type') == 'manual' and data.get('password'):
-        password_hash = hashlib.sha256(data['password'].encode()).hexdigest()
+    # Cria hash apenas se for manual
+    if auth_type == "manual" and password:
+        pw_hash = hashlib.sha256(password.encode()).hexdigest()
+    else:
+        pw_hash = password  # pode ser None para Google
 
-    new_user = User(
-        email=data.get('email').lower(),
-        name=data.get('name'),
-        auth_type=data.get('auth_type'),
-        password_hash=password_hash
-    )
+    # Passa password com is_hashed=True
+    new_user = User(email=email, name=name, auth_type=auth_type, password=pw_hash, is_hashed=True)
 
     if repo.save_user(new_user):
         return jsonify({"message": "Usuário cadastrado!"}), 201
@@ -52,7 +51,7 @@ def login():
 
     data = request.json
     email = data.get('email', '').lower()
-    password = data.get('password')  # pode ser None
+    password = data.get('password')
     users = repo._read()
     user = next((u for u in users if u['email'] == email), None)
 
@@ -122,13 +121,11 @@ def salvar_servicos():
 def get_matches():
     email_logado = request.args.get('email', '').lower()
     users = repo._read()
-
-    # Busca o usuário logado no JSON
     me = next((u for u in users if u['email'] == email_logado), None)
     if not me:
         return jsonify({"error": "Usuário logado não encontrado no banco"}), 404
 
-    minha_acao = me.get('acao')  # 'contratar' ou 'trabalhar'
+    minha_acao = me.get('acao')
     meus_servicos = me.get('tipo_de_servico', [])
 
     matches = []
@@ -136,13 +133,13 @@ def get_matches():
         if u['email'] == email_logado:
             continue
         if u.get('acao') and u.get('acao') != minha_acao:
-            seus_servicos_outra_pessoa = u.get('tipo_de_servico', [])
-            tem_servico_em_comum = any(s in meus_servicos for s in seus_servicos_outra_pessoa)
-            if tem_servico_em_comum or "faz-tudo" in meus_servicos or "faz-tudo" in seus_servicos_outra_pessoa:
+            outros_servicos = u.get('tipo_de_servico', [])
+            tem_em_comum = any(s in meus_servicos for s in outros_servicos)
+            if tem_em_comum or "faz-tudo" in meus_servicos or "faz-tudo" in outros_servicos:
                 matches.append({
                     "name": u.get('name'),
                     "email": u.get('email'),
-                    "servicos": seus_servicos_outra_pessoa,
+                    "servicos": outros_servicos,
                     "acao": u.get('acao')
                 })
     return jsonify(matches), 200
