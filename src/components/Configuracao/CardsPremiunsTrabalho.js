@@ -41,7 +41,7 @@ const planos = [
     img: imgPrata,
     destaque: true,
     descricao: "Para quem quer ser contratado com frequência.",
-    beneficios: ["20 mensagens/dia", "Todos os planos de fundo desbloqueados", "Pode solicitar 5 trabalho por mês", "Medalha Prata"],
+    beneficios: ["20 mensagens/dia", "Todos os planos de fundo desbloqueados", "Pode solicitar 5 trabalho por mês", "Medalha Prata no eprfil"],
     selos: { verde: ["Recorrente", "Flexível"], amarelo: ["Bom trabalhador"], vermelho: ["Pausado"] },
   },
   {
@@ -52,7 +52,7 @@ const planos = [
     periodo: "/mês",
     img: imgDourado,
     descricao: "Para quem quer lotar a agenda de vez.",
-    beneficios: ["Mensagens ilimitadas", "Profissional Premium", "Borda exclusiva", "Pode solicitar trabalho ilimitados por mês", "Medalha de Ouro"],
+    beneficios: ["Mensagens ilimitadas", "Profissional Premium", "Borda exclusiva", "Pode solicitar trabalho ilimitados por mês", "Medalha de Ouro no eprfil"],
     selos: { verde: ["Disponível"], amarelo: ["Excelente"], vermelho: ["Agenda cheia"] },
   },
 ];
