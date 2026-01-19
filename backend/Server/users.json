@@ -1,11 +1,5 @@
 [
   {
-    "email": "tese@gmail.com",
-    "name": "Teste",
-    "auth_type": "manual",
-    "password_hash": "bcb15f821479b4d5772bd0ca866c00ad5f926e3580720659cc80d39c9d09802a"
-  },
-  {
     "email": "gabrieljcoutinho@gmail.com",
     "name": "Gabriel Jorge Coutinho",
     "auth_type": "google",
