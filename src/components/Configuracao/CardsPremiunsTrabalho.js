@@ -41,7 +41,7 @@ const planos = [
     img: imgPrata,
     destaque: true,
     descricao: "Para quem quer ser contratado com frequência.",
-    beneficios: ["20 mensagens/dia", "Todos os planso de fundo desbloqueados", "20 msgs/dia", "Medalha Prata"],
+    beneficios: ["20 mensagens/dia", "Todos os planos de fundo desbloqueados", "20 msgs/dia", "Medalha Prata"],
     selos: { verde: ["Recorrente", "Flexível"], amarelo: ["Bom trabalhador"], vermelho: ["Pausado"] },
   },
   {
