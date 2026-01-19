@@ -3,6 +3,7 @@ import LocalizacaoInput from "./LocalizacaoInput";
 import "../../CSS/Contratar/card/cardBuscaTrabalho.css";
 import "../../CSS/Contratar/modalDistancia.css";
 
+
 const CardBuscaTrabalho = ({
   cidade,
   setCidade,
