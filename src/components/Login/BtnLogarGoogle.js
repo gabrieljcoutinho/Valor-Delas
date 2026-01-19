@@ -19,11 +19,14 @@ const BtnLogarGoogle = ({ setErroExterno }) => {
         const profile = await res.json();
         const emailGoogle = profile.email.toLowerCase();
 
-        // VALIDA NO PYTHON SE O GOOGLE DELE ESTÁ NO USERS.JSON
-        const validateRes = await fetch("http://localhost:5000/login", {
+        // VALIDA NO SEU SERVIDOR PYTHON
+        const validateRes = await fetch("http://127.0.0.1:5000/login", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email: emailGoogle, auth_type: "google" }),
+          body: JSON.stringify({
+            email: emailGoogle,
+            auth_type: "google"
+          }),
         });
 
         const validateData = await validateRes.json();
@@ -33,16 +36,16 @@ const BtnLogarGoogle = ({ setErroExterno }) => {
           localStorage.setItem("userName", profile.name);
           navigate("/intro");
         } else {
-          // SE NÃO ESTIVER CADASTRADO, BLOQUEIA!
+          // BLOQUEIA E MOSTRA ERRO SE NÃO ESTIVER NO JSON
           if (setErroExterno) setErroExterno(validateData.message);
         }
       } catch (err) {
-        console.error("Erro ao validar Google:", err);
+        if (setErroExterno) setErroExterno("Erro ao conectar com servidor Python");
       } finally {
         setLoading(false);
       }
     },
-    onError: (error) => console.log('Falha no Login:', error),
+    onError: (error) => console.log('Falha no Login Google:', error),
     flow: 'implicit',
   });
 
