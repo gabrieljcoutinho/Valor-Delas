@@ -29,7 +29,7 @@ const planos = [
     periodo: "/mês",
     img: imgBronze,
     descricao: "Para quem está começando ou pega poucos serviços",
-    beneficios: ["10 Mensagens/dia", "Buscas padrão", "Perfil simples", "Medalha de Bronze no perfi"],
+    beneficios: ["10 Mensagens/dia", "Prioridade nas buscas", "Perfil simples", "Medalha de Bronze no perfi"],
     selos: { verde: ["Serviço recorrente"], amarelo: ["Cliente confiável"], vermelho: ["Trabalho pausado"] },
   },
   {
