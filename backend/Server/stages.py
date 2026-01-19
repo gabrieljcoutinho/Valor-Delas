@@ -12,14 +12,19 @@ class User:
         if auth_type == "manual" and password and not is_hashed:
             self.password_hash = hashlib.sha256(password.encode()).hexdigest()
         else:
-            self.password_hash = password
+            self.password_hash = password  # já hash ou None para Google
+
+        self.acao = None
+        self.tipo_de_servico = []
 
     def to_dict(self) -> Dict:
         return {
             "email": self.email,
             "name": self.name,
             "auth_type": self.auth_type,
-            "password_hash": self.password_hash
+            "password_hash": self.password_hash,
+            "acao": self.acao,
+            "tipo_de_servico": self.tipo_de_servico
         }
 
 class Lead:
@@ -32,6 +37,9 @@ class Lead:
 
     def to_dict(self) -> Dict:
         return {
-            "name": self.name, "company": self.company,
-            "email": self.email, "stage": self.stage, "created": self.created
+            "name": self.name,
+            "company": self.company,
+            "email": self.email,
+            "stage": self.stage,
+            "created": self.created
         }
