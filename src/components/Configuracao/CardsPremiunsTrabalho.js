@@ -23,7 +23,7 @@ import imgDourado from "../../imgs/Medalhas/medalhaOuro.png";
 const planos = [
   {
     id: "bronze",
-    titulo: "Modo Essencial 🥉",
+    titulo: "Visibilidade básica 🥉",
     subtitulo: "Início Rápido",
     preco: "R$ 10,00",
     periodo: "/mês",
@@ -34,7 +34,7 @@ const planos = [
   },
   {
     id: "prata",
-    titulo: "Modo Pro ⭐",
+    titulo: "Modo Pro 🥈",
     subtitulo: "Mais Contratações",
     preco: "R$ 15,00",
     periodo: "/mês",
@@ -46,7 +46,7 @@ const planos = [
   },
   {
     id: "dourado",
-    titulo: "Modo Premium 🏆",
+    titulo: "Modo Premium 🥇",
     subtitulo: "Agenda Lotada",
     preco: "R$ 32,00",
     periodo: "/mês",
