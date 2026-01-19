@@ -41,7 +41,7 @@ const planos = [
     periodo: "/mês",
     img: imgPrata,
     descricao: "Para quem quer ser contratada com frequência",
-    beneficios: ["Aparece primeiro", "Selo 'Verificada'", "Fotos desbloqueadas", "Medalha de Prata"],
+    beneficios: ["20 Mensagens/dia", "Selo 'Verificada'", "Fotos desbloqueadas", "Medalha de Prata"],
     selos: { verde: ["Poucas vagas", "Horário flexível"], amarelo: ["Contratada com frequência"], vermelho: ["Trabalho pausado"] },
   },
   {
@@ -52,7 +52,7 @@ const planos = [
     periodo: "/mês",
     img: imgDourado,
     descricao: "Para quem quer lotar a agenda",
-    beneficios: ["Prioridade máxima", "Recomendados", "Mensagens ilimitadas", "Medalha de Ouro"],
+    beneficios: ["Mensgaens ilimitadas", "Recomendados", "Mensagens ilimitadas", "Medalha de Ouro"],
     selos: { verde: ["Disponível amanhã"], amarelo: ["Atendimento excelente"], vermelho: ["Agenda cheia"] },
   },
 ];
