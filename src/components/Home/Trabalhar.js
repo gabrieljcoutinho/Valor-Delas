@@ -2,39 +2,40 @@ import React, { useState, useEffect } from "react";
 import EscolhaServicos from "../Home/EscolhaServico";
 import CardBuscaTrabalho from "../Home/CardBuscaTrabalho";
 
-// import "../../src/CSS/Contratar/index.css";
+import "../../CSS/Contratar/index.css";
 import "../../CSS/Contratar/card/cardBuscaTrabalho.css";
 
-const Trabalhar = ({ servicosIniciais }) => {
-  const [servicos, setServicos] = useState(servicosIniciais || []);
+const Trabalhar = ({ matches }) => {
+  const [servicos, setServicos] = useState([]);
   const [distancia, setDistancia] = useState(50);
   const [cidade, setCidade] = useState("");
   const [showEscolha, setShowEscolha] = useState(false);
 
-  // Ao carregar a página, verificar se já escolheu serviços
   useEffect(() => {
-    const jaEscolheu = sessionStorage.getItem("escolhaServicosFeita");
-    if (!jaEscolheu) setShowEscolha(true);
+    const servicosSalvos = localStorage.getItem("servicosSelecionados");
+    if (servicosSalvos) {
+      setServicos(JSON.parse(servicosSalvos));
+    } else {
+      setShowEscolha(true);
+    }
   }, []);
 
   const handleConfirm = (selecionados) => {
     setServicos(selecionados);
     setShowEscolha(false);
-    sessionStorage.setItem("escolhaServicosFeita", "true");
+    localStorage.setItem("servicosSelecionados", JSON.stringify(selecionados));
+    window.location.reload();
   };
 
   const handleVoltar = () => setShowEscolha(false);
 
   const removerServico = (id) => {
-    setServicos(servicos.filter((s) => s !== id));
+    const novos = servicos.filter((s) => s !== id);
+    setServicos(novos);
+    localStorage.setItem("servicosSelecionados", JSON.stringify(novos));
   };
 
   const abrirEscolha = () => setShowEscolha(true);
-
-  const handleBuscar = () => {
-    console.log("Buscando oportunidades:", { cidade, servicos, distancia });
-    // Aqui você pode implementar a busca real
-  };
 
   return (
     <div className="pagina-contratar">
@@ -48,13 +49,13 @@ const Trabalhar = ({ servicosIniciais }) => {
 
       <div className="header-imagem"></div>
 
-      {/* Banner de serviços selecionados */}
       <div className="servicos-selecionados-card" onClick={abrirEscolha}>
         {servicos.length > 0
-          ? `Serviços selecionados: ${servicos.join(", ")} (Clique para alterar)`
-          : "Clique aqui para escolher trabalhos"}
+          ? `Meus serviços: ${servicos.join(", ")} (Clique para alterar)`
+          : "Clique aqui para escolher o que você faz"}
       </div>
 
+      {/* Exibe os matches (quem quer contratar você) */}
       <CardBuscaTrabalho
         cidade={cidade}
         setCidade={setCidade}
@@ -62,7 +63,7 @@ const Trabalhar = ({ servicosIniciais }) => {
         removerServico={removerServico}
         distancia={distancia}
         setDistancia={setDistancia}
-        onBuscar={handleBuscar}
+        oportunidades={matches}
       />
     </div>
   );
