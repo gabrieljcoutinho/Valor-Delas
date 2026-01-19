@@ -17,10 +17,9 @@ const Login = () => {
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
   const [showSenha, setShowSenha] = useState(false);
-
   const [anim, setAnim] = useState("slide-in-left");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setErro("");
 
@@ -29,8 +28,32 @@ const Login = () => {
       return;
     }
 
-    localStorage.setItem("userEmail", email.toLowerCase());
-    navigate("/intro");
+    try {
+      // PERGUNTA PARA O PYTHON SE ESSE CARA EXISTE
+      const response = await fetch("http://localhost:5000/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: email.toLowerCase(),
+          password: senha,
+          auth_type: "manual"
+        }),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        // SE O PYTHON DISSER OK, ELE ENTRA
+        localStorage.setItem("userEmail", email.toLowerCase());
+        localStorage.setItem("userName", data.name);
+        navigate("/intro");
+      } else {
+        // SE NÃO, MOSTRA O ERRO DO PYTHON (CONTA NÃO ENCONTRADA OU SENHA INCORRETA)
+        setErro(data.message);
+      }
+    } catch (err) {
+      setErro("Servidor Python offline!");
+    }
   };
 
   const irParaCadastro = () => {
@@ -44,7 +67,6 @@ const Login = () => {
     <div className="login-container">
       <div className={`login-box ${anim}`}>
         <h2>Login</h2>
-
         <form onSubmit={handleSubmit}>
           <input
             type="email"
@@ -52,7 +74,6 @@ const Login = () => {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-
           <div className="input-senha">
             <input
               type={showSenha ? "text" : "password"}
@@ -60,32 +81,19 @@ const Login = () => {
               value={senha}
               onChange={(e) => setSenha(e.target.value)}
             />
-            <span
-              className="olhinho"
-              onClick={() => setShowSenha(!showSenha)}
-              style={{ cursor: "pointer" }}
-            >
+            <span className="olhinho" onClick={() => setShowSenha(!showSenha)}>
               {showSenha ? "🙈" : "👁️"}
             </span>
           </div>
 
-          {/* Exibição da mensagem usando a classe CSS */}
           {erro && <div className="erro-mensagem">{erro}</div>}
 
-          <button type="submit" className="btnEntrarLogin">
-            Entrar
-          </button>
-
+          <button type="submit" className="btnEntrarLogin">Entrar</button>
           <br />
-
-          <BtnLogarGoogle />
+          <BtnLogarGoogle setErroExterno={setErro} />
         </form>
-
         <p className="cadastro-texto">
-          Não tem conta?{" "}
-          <span onClick={irParaCadastro} className="link-login">
-            Cadastre-se
-          </span>
+          Não tem conta? <span onClick={irParaCadastro} className="link-login">Cadastre-se</span>
         </p>
       </div>
     </div>
