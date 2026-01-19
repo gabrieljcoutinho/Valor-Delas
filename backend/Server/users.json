@@ -1,22 +1,12 @@
 [
   {
-    "email": "gabrielfiap226@gmail.com",
-    "name": "Gabriel Fiap",
-    "auth_type": "google",
-    "password_hash": null,
-    "acao": "trabalhar",
-    "tipo_de_servico": [
-      "cozinhar"
-    ]
-  },
-  {
     "email": "gabrieljcoutinho@gmail.com",
     "name": "Gabriel Jorge Coutinho",
     "auth_type": "google",
     "password_hash": null,
-    "acao": "contratar",
+    "acao": "trabalhar",
     "tipo_de_servico": [
-      "cozinhar"
+      "baba"
     ]
   }
 ]
