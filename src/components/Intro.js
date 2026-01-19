@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
 import "../CSS/Intro/overlay/overlay.css";
 import "../CSS/Intro/fundo/background.css";
 import "../CSS/Intro/content/content.css";
@@ -12,34 +11,28 @@ const Intro = () => {
   const [fade, setFade] = useState(false);
 
   const handleClick = async (tipo) => {
-    // 1. Pegamos o email que foi salvo lá no Login.js
     const userEmail = localStorage.getItem("userEmail");
 
     if (userEmail) {
       try {
-        // 2. Enviamos a escolha para o servidor salvar no JSON
         await fetch("http://localhost:5000/escolher_acao", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             email: userEmail,
-            acao: tipo // aqui vai "contratar" ou "trabalhar"
+            acao: tipo
           }),
         });
       } catch (err) {
-        console.error("Erro ao salvar ação no servidor:", err);
+        console.error("Erro ao salvar ação:", err);
       }
     }
 
-    setFade(true); // Ativa animação visual
-
+    setFade(true);
     setTimeout(() => {
-      // Salva escolha localmente para uso rápido na Home
       localStorage.setItem("userChoice", tipo);
       localStorage.removeItem("confirmado");
       localStorage.removeItem("servicosSelecionados");
-
-      // Redireciona para Home
       navigate("/home");
     }, 600);
   };
