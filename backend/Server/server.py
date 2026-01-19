@@ -11,7 +11,7 @@ CORS(app, resources={r"/*": {"origins": "http://localhost:3000"}})
 
 repo = UserRepo()
 
-# ROTA INICIAL: Visual Dashboard Moderno
+# ROTA INICIAL
 @app.route('/')
 def home():
     return '''
@@ -95,7 +95,6 @@ def add_headers(response):
 def register():
     if request.method == 'OPTIONS':
         return make_response({}, 200)
-
     data = request.json
     new_user = User(
         email=data.get('email'),
@@ -103,7 +102,6 @@ def register():
         auth_type=data.get('auth_type'),
         password=data.get('password')
     )
-
     if repo.save_user(new_user):
         print(f"✅ Usuário {new_user.email} salvo!")
         return jsonify({"message": "Usuário cadastrado com sucesso!"}), 201
@@ -113,29 +111,49 @@ def register():
 def login():
     if request.method == 'OPTIONS':
         return make_response({}, 200)
-
     data = request.json
     email = data.get('email', '').lower()
     password = data.get('password')
     auth_type = data.get('auth_type', 'manual')
-
     users = repo._read()
     user = next((u for u in users if u['email'] == email), None)
-
     if not user:
         return jsonify({"message": "Conta não cadastrada!"}), 404
-
     if auth_type == "google":
         if user.get('auth_type') == "google":
             return jsonify({"message": "Logado!", "name": user['name']}), 200
         return jsonify({"message": "Use senha manual para este e-mail!"}), 400
-
     pw_hash = hashlib.sha256(password.encode()).hexdigest()
     if user.get('password_hash') == pw_hash:
         print(f"🔓 Login autorizado para: {email}")
         return jsonify({"message": "Logado!", "name": user['name']}), 200
-
     return jsonify({"message": "Senha incorreta!"}), 401
+
+# --- NOVA ROTA PARA SALVAR A AÇÃO ---
+@app.route('/escolher_acao', methods=['POST', 'OPTIONS'])
+def escolher_acao():
+    if request.method == 'OPTIONS':
+        return make_response({}, 200)
+
+    data = request.json
+    email = data.get('email', '').lower()
+    acao = data.get('acao') # "contratar" ou "trabalhar"
+
+    users = repo._read()
+    user_found = False
+
+    for user in users:
+        if user['email'] == email:
+            user['acao'] = acao # Adiciona ou atualiza o campo acao: "contratar" ou "trabalhar"
+            user_found = True
+            break
+
+    if user_found:
+        repo._write(users) # Salva a lista de volta no users.json
+        print(f"🎯 Ação '{acao}' salva para o usuário {email}")
+        return jsonify({"message": "Ação salva com sucesso!"}), 200
+
+    return jsonify({"message": "Usuário não encontrado!"}), 404
 
 if __name__ == "__main__":
     app.run(port=5000, debug=True)
