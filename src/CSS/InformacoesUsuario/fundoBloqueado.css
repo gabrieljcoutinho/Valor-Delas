@@ -1,49 +1,14 @@
-.fundo-item-galeria {
+.fundo-item-galeria.bloqueado {
+    opacity: 0.4;
+    pointer-events: none;
+    /* impede clique */
     position: relative;
-    transition: transform 0.2s;
 }
 
-.fundo-bloqueado {
-    filter: grayscale(0.8) brightness(0.7);
-    /* Deixa a imagem escura e sem cor */
-    cursor: default;
-}
-
-.bloqueio-container {
+.overlay-bloqueado {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0, 0, 0, 0.4);
-    /* Overlay escuro */
-    color: white;
-    padding: 5px;
-    text-align: center;
-}
-
-.cadeado-emoji {
-    font-size: 20px;
-    margin-bottom: 5px;
-}
-
-.texto-upgrade {
-    font-size: 10px;
-    font-weight: bold;
-    text-transform: uppercase;
-    background: #ff0000;
-    /* Vermelho para chamar atenção */
-    padding: 2px 6px;
-    border-radius: 4px;
-    letter-spacing: 0.5px;
-}
-
-/* Efeito ao passar o mouse apenas nos liberados */
-.fundo-item-galeria:not(.fundo-bloqueado):hover {
-    transform: scale(1.05);
-    cursor: pointer;
+    top: 5px;
+    right: 5px;
+    font-size: 18px;
+    color: #fff;
 }
