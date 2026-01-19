@@ -15,6 +15,9 @@ import "../../CSS/CardsTrabalho/animacaoAssinado.css";
 import "../../CSS/CardsTrabalho/responsividade.css";
 import "../../CSS/CardsTrabalho/medalhas.css";
 
+// Import do CSS específico do Bronze
+import "../../CSS/CardsTrabalho/planoBronze.css";
+
 // IMAGENS
 import imgBronze from "../../imgs/Medalhas/medalhaBronze.png";
 import imgPrata from "../../imgs/Medalhas/medalhaPrata.png";
@@ -29,7 +32,13 @@ const planos = [
     periodo: "/mês",
     img: imgBronze,
     descricao: "Para quem está começando ou pega poucos serviços.",
-    beneficios: ["10 mensagens/dia", "Prioridade na busca", "Busca padrão", "Pode solicitar 3 trabalho por mês", "Medalha Bronze no perfil"],
+    beneficios: [
+      "10 mensagens/dia",
+      "Prioridade na busca",
+      "Busca padrão",
+      "Pode solicitar 3 trabalho por mês",
+      "Medalha Bronze no perfil"
+    ],
     selos: { verde: ["Recorrente"], amarelo: ["Confiável"], vermelho: ["Pausado"] },
   },
   {
@@ -41,7 +50,12 @@ const planos = [
     img: imgPrata,
     destaque: true,
     descricao: "Para quem quer ser contratado com frequência.",
-    beneficios: ["20 mensagens/dia", "Todos os planos de fundo desbloqueados", "Pode solicitar 5 trabalho por mês", "Medalha Prata no eprfil"],
+    beneficios: [
+      "20 mensagens/dia",
+      "Todos os planos de fundo desbloqueados",
+      "Pode solicitar 5 trabalho por mês",
+      "Medalha Prata no perfil"
+    ],
     selos: { verde: ["Recorrente", "Flexível"], amarelo: ["Bom trabalhador"], vermelho: ["Pausado"] },
   },
   {
@@ -52,7 +66,13 @@ const planos = [
     periodo: "/mês",
     img: imgDourado,
     descricao: "Para quem quer lotar a agenda de vez.",
-    beneficios: ["Mensagens ilimitadas", "Profissional Premium", "Borda exclusiva", "Pode solicitar trabalho ilimitados por mês", "Medalha de Ouro no eprfil"],
+    beneficios: [
+      "Mensagens ilimitadas",
+      "Profissional Premium",
+      "Borda exclusiva",
+      "Pode solicitar trabalho ilimitados por mês",
+      "Medalha de Ouro no perfil"
+    ],
     selos: { verde: ["Disponível"], amarelo: ["Excelente"], vermelho: ["Agenda cheia"] },
   },
 ];
@@ -75,11 +95,10 @@ const CardsPremiumTrabalho = () => {
             <div
               key={plano.id}
               className={`card-wrapper ${plano.destaque ? "destaque" : ""}`}
-              style={{ position: 'relative' }} // Garante que a medalha ancore aqui
+              style={{ position: 'relative' }}
             >
               {plano.destaque && <div className="badge-popular">Destaque</div>}
 
-              {/* MEDALHA FIXA NO CARD QUANDO ATIVADO */}
               {isAssinado && (
                 <div className="medalha-container-fixo">
                   <img src={plano.img} alt="Medalha" className="medalha-img-animada" />
@@ -91,7 +110,9 @@ const CardsPremiumTrabalho = () => {
                   <h2>{plano.titulo}</h2>
                   <small className="sub-plano">{plano.subtitulo}</small>
                   <div className="preco-container">
-                    <span className="preco">{plano.preco}</span>
+                    <span className={`preco ${plano.id === "bronze" ? "bronze-preco" : ""}`}>
+                      {plano.preco}
+                    </span>
                     <span className="periodo">{plano.periodo}</span>
                   </div>
                 </div>
