@@ -10,6 +10,7 @@ import "../../CSS/InformacoesUsuario/btnSalvarFundo.css";
 import "../../CSS/InformacoesUsuario/seletorCores.css";
 import "../../CSS/InformacoesUsuario/overlayEscolherFundo.css";
 
+
 // ===== IMAGENS IMPORTADAS =====
 import fundo1 from "../../imgs/FundoInfoUser/arvores.webp";
 import fundo2 from "../../imgs/FundoInfoUser/campo.jpg";
@@ -32,32 +33,23 @@ import fundo18 from "../../imgs/FundoInfoUser/pecas.png";
 import fundo19 from "../../imgs/FundoInfoUser/neveEarvore.png";
 
 const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
-  // Estados do Modal Principal
   const [abrir, setAbrir] = useState(false);
   const [animacao, setAnimacao] = useState("");
-
-  // Estados dos Dados
   const [nome, setNome] = useState("");
   const [idade, setIdade] = useState("");
   const [telefone, setTelefone] = useState("");
   const [preco, setPreco] = useState("");
   const [estado, setEstado] = useState("");
   const [uf, setUf] = useState("");
-
-  // Estados de Estilo
   const [corSelecionada, setCorSelecionada] = useState("#000000");
   const [corSalva, setCorSalva] = useState("#000000");
   const [fundoCard, setFundoCard] = useState(null);
-
-  // Controle da Galeria Tela Cheia
   const [mostrarGaleria, setMostrarGaleria] = useState(false);
-
   const [fotoPerfil, setFotoPerfil] = useState(fotoPerfilProp || null);
   const [dadosUsuario, setDadosUsuario] = useState(null);
   const [erros, setErros] = useState({});
 
-  // Lista de Fundos com status de bloqueio
-  // Você pode alterar 'bloqueado: true' para os fundos que deseja trancar
+  // Lista de Fundos (Controle de Bloqueio)
   const fundosGaleria = [
     { id: 1, img: fundo1, bloqueado: false },
     { id: 2, img: fundo2, bloqueado: false },
@@ -133,7 +125,6 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
             style={{ backgroundImage: `url(${fotoPerfil})` }}
           />
         )}
-
         <div className="info-resumo">
           {dadosUsuario ? (
             <>
@@ -175,7 +166,6 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                     setter(campo === "uf" ? e.target.value.toUpperCase() : e.target.value)
                   }
                 />
-
                 {campo === "uf" && (
                   <div className="container-opcoes-estilo">
                     <div className="linha-seletor-cor">
@@ -190,13 +180,8 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                         ))}
                       </div>
                     </div>
-
                     <div className="wrapper-botao-fundo">
-                      <button
-                        type="button"
-                        className="btn-fundo-card"
-                        onClick={() => setMostrarGaleria(true)}
-                      >
+                      <button type="button" className="btn-fundo-card" onClick={() => setMostrarGaleria(true)}>
                         Mudar Fundo do Card
                       </button>
                     </div>
@@ -204,10 +189,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                 )}
               </div>
             ))}
-
-            <button className="btn-salvar" onClick={salvarInformacoes}>
-              Salvar informações
-            </button>
+            <button className="btn-salvar" onClick={salvarInformacoes}>Salvar informações</button>
           </div>
         </div>
       )}
@@ -228,25 +210,21 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                 <div
                   key={item.id}
                   className={`fundo-item-galeria ${fundoCard === item.img ? "ativo" : ""} ${item.bloqueado ? "fundo-bloqueado" : ""}`}
-                  style={{
-                    backgroundImage: `url(${item.img})`,
-                    opacity: item.bloqueado ? 0.5 : 1,
-                    cursor: item.bloqueado ? "not-allowed" : "pointer"
-                  }}
+                  style={{ backgroundImage: `url(${item.img})` }}
                   onClick={() => {
                     if (!item.bloqueado) {
                       setFundoCard(item.img);
                     }
                   }}
                 >
-                  {/* Ícone de Cadeado */}
+                  {/* Se estiver bloqueado, mostra o cadeado e o texto de upgrade */}
                   {item.bloqueado && (
-                    <div className="cadeado-overlay">
-                      <span>🔒</span>
+                    <div className="bloqueio-container">
+                      <span className="cadeado-emoji">🔒</span>
+                      <p className="texto-upgrade">Atualize seu plano</p>
                     </div>
                   )}
 
-                  {/* Checkmark apenas se selecionado e não bloqueado */}
                   {fundoCard === item.img && !item.bloqueado && (
                     <div className="badge-selecionado">✓</div>
                   )}
