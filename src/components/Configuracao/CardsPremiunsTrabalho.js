@@ -46,7 +46,7 @@ const planos = [
   },
   {
     id: "dourado",
-    titulo: "Modo Premium ⭐🏆",
+    titulo: "Modo Premium 🏆",
     subtitulo: "Agenda Lotada",
     preco: "R$ 32,00",
     periodo: "/mês",
