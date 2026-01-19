@@ -8,7 +8,7 @@ import "../../CSS/InformacoesUsuario/inputs/InputsUsuario.css";
 import "../../CSS/InformacoesUsuario/overlay/OverlayUsuario.css";
 import "../../CSS/InformacoesUsuario/btnSalvarFundo.css";
 import "../../CSS/InformacoesUsuario/seletorCores.css";
-import "../../CSS/InformacoesUsuario/overlayEscolherFundo.css"
+import "../../CSS/InformacoesUsuario/overlayEscolherFundo.css";
 
 // ===== IMAGENS IMPORTADAS =====
 import fundo1 from "../../imgs/FundoInfoUser/arvores.webp";
@@ -56,10 +56,28 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [dadosUsuario, setDadosUsuario] = useState(null);
   const [erros, setErros] = useState({});
 
-  const fundos = [
-    fundo1, fundo2, fundo3, fundo4, fundo5, fundo6, fundo7,
-    fundo8, fundo9, fundo10, fundo11, fundo12, fundo13, fundo14,
-    fundo15, fundo16, fundo17, fundo18, fundo19
+  // Lista de Fundos com status de bloqueio
+  // Você pode alterar 'bloqueado: true' para os fundos que deseja trancar
+  const fundosGaleria = [
+    { id: 1, img: fundo1, bloqueado: false },
+    { id: 2, img: fundo2, bloqueado: false },
+    { id: 3, img: fundo3, bloqueado: true },
+    { id: 4, img: fundo4, bloqueado: false },
+    { id: 5, img: fundo5, bloqueado: true },
+    { id: 6, img: fundo6, bloqueado: false },
+    { id: 7, img: fundo7, bloqueado: false },
+    { id: 8, img: fundo8, bloqueado: false },
+    { id: 9, img: fundo9, bloqueado: true },
+    { id: 10, img: fundo10, bloqueado: false },
+    { id: 11, img: fundo11, bloqueado: false },
+    { id: 12, img: fundo12, bloqueado: false },
+    { id: 13, img: fundo13, bloqueado: true },
+    { id: 14, img: fundo14, bloqueado: false },
+    { id: 15, img: fundo15, bloqueado: false },
+    { id: 16, img: fundo16, bloqueado: true },
+    { id: 17, img: fundo17, bloqueado: false },
+    { id: 18, img: fundo18, bloqueado: false },
+    { id: 19, img: fundo19, bloqueado: true },
   ];
 
   useEffect(() => {
@@ -98,7 +116,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
 
   return (
     <>
-      {/* CARD PRINCIPAL (O que aparece na tela antes de clicar) */}
+      {/* CARD PRINCIPAL */}
       <div
         className={`info-usuario-card ${dadosUsuario ? "preenchido" : "vazio"}`}
         onClick={abrirOverlay}
@@ -158,24 +176,18 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                   }
                 />
 
-                {/* Seção de Estilo acoplada ao último campo para manter seu design */}
                 {campo === "uf" && (
                   <div className="container-opcoes-estilo">
                     <div className="linha-seletor-cor">
                       <span className="label-cor">Cor da Letra:</span>
                       <div className="container-circulos">
-                        <div
-                          className={`circulo-cor cor-preto ${corSelecionada === "#000000" ? "ativo" : ""}`}
-                          onClick={() => setCorSelecionada("#000000")}
-                        />
-                        <div
-                          className={`circulo-cor cor-branco ${corSelecionada === "#ffffff" ? "ativo" : ""}`}
-                          onClick={() => setCorSelecionada("#ffffff")}
-                        />
-                        <div
-                          className={`circulo-cor cor-vermelho ${corSelecionada === "#FF0000" ? "ativo" : ""}`}
-                          onClick={() => setCorSelecionada("#FF0000")}
-                        />
+                        {["#000000", "#ffffff", "#FF0000"].map((cor) => (
+                          <div
+                            key={cor}
+                            className={`circulo-cor ${cor === "#000000" ? "cor-preto" : cor === "#ffffff" ? "cor-branco" : "cor-vermelho"} ${corSelecionada === cor ? "ativo" : ""}`}
+                            onClick={() => setCorSelecionada(cor)}
+                          />
+                        ))}
                       </div>
                     </div>
 
@@ -200,7 +212,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
         </div>
       )}
 
-      {/* GALERIA TELA CHEIA (OVERLAY SOBRE TUDO) */}
+      {/* GALERIA TELA CHEIA */}
       {mostrarGaleria && (
         <div className="overlay-galeria-full">
           <div className="galeria-content">
@@ -212,14 +224,32 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
             </div>
 
             <div className="galeria-grid">
-              {fundos.map((img, index) => (
+              {fundosGaleria.map((item) => (
                 <div
-                  key={index}
-                  className={`fundo-item-galeria ${fundoCard === img ? "ativo" : ""}`}
-                  style={{ backgroundImage: `url(${img})` }}
-                  onClick={() => setFundoCard(img)}
+                  key={item.id}
+                  className={`fundo-item-galeria ${fundoCard === item.img ? "ativo" : ""} ${item.bloqueado ? "fundo-bloqueado" : ""}`}
+                  style={{
+                    backgroundImage: `url(${item.img})`,
+                    opacity: item.bloqueado ? 0.5 : 1,
+                    cursor: item.bloqueado ? "not-allowed" : "pointer"
+                  }}
+                  onClick={() => {
+                    if (!item.bloqueado) {
+                      setFundoCard(item.img);
+                    }
+                  }}
                 >
-                  {fundoCard === img && <div className="badge-selecionado">✓</div>}
+                  {/* Ícone de Cadeado */}
+                  {item.bloqueado && (
+                    <div className="cadeado-overlay">
+                      <span>🔒</span>
+                    </div>
+                  )}
+
+                  {/* Checkmark apenas se selecionado e não bloqueado */}
+                  {fundoCard === item.img && !item.bloqueado && (
+                    <div className="badge-selecionado">✓</div>
+                  )}
                 </div>
               ))}
             </div>
