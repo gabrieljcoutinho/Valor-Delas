@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import "../../CSS/Login/btns/btnGoogleLogin.css";
 import iconeGoogle from "../../imgs/iconeGoogle.svg";
 
-const BtnLogarGoogle = () => {
+const BtnLogarGoogle = ({ setErroExterno }) => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
 
@@ -12,45 +12,44 @@ const BtnLogarGoogle = () => {
     onSuccess: async (tokenResponse) => {
       setLoading(true);
       try {
-        // Pega os dados do usuário usando a API do Google
         const res = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
-          headers: {
-            Authorization: `Bearer ${tokenResponse.access_token}`,
-          },
+          headers: { Authorization: `Bearer ${tokenResponse.access_token}` },
         });
 
         const profile = await res.json();
+        const emailGoogle = profile.email.toLowerCase();
 
-        // Salva email e nome real no localStorage
-        localStorage.setItem("userEmail", profile.email.toLowerCase());
-        localStorage.setItem("userName", profile.name); // Nome real da conta Google
+        // VALIDA NO PYTHON SE O GOOGLE DELE ESTÁ NO USERS.JSON
+        const validateRes = await fetch("http://localhost:5000/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: emailGoogle, auth_type: "google" }),
+        });
 
-        // Redireciona para a intro
-        navigate("/intro");
+        const validateData = await validateRes.json();
+
+        if (validateRes.ok) {
+          localStorage.setItem("userEmail", emailGoogle);
+          localStorage.setItem("userName", profile.name);
+          navigate("/intro");
+        } else {
+          // SE NÃO ESTIVER CADASTRADO, BLOQUEIA!
+          if (setErroExterno) setErroExterno(validateData.message);
+        }
       } catch (err) {
-        console.error("Erro ao buscar perfil Google:", err);
+        console.error("Erro ao validar Google:", err);
       } finally {
         setLoading(false);
       }
     },
-    onError: (error) => {
-      console.log('Falha no Login:', error);
-    },
-    flow: 'implicit', // necessário para alguns erros de CORS
+    onError: (error) => console.log('Falha no Login:', error),
+    flow: 'implicit',
   });
 
   return (
-    <button
-      type="button"
-      className='btnLogarGoogle'
-      onClick={() => login()}
-      style={{ border: 'none', background: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
-      disabled={loading}
-    >
+    <button type="button" className='btnLogarGoogle' onClick={() => login()} disabled={loading}>
       <img src={iconeGoogle} alt="Google" />
-      <span style={{ marginLeft: '8px' }}>
-        {loading ? "Carregando..." : "Logar com Google"}
-      </span>
+      <span>{loading ? "Carregando..." : "Logar com Google"}</span>
     </button>
   );
 };
