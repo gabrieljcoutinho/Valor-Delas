@@ -1,0 +1,21 @@
+.aviso-vazio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: #495057;
+    padding: 30px;
+    border-left: 5px solid #ffc107;
+    /* Amarelo para atenção suave */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border-radius: 4px;
+    text-align: center;
+    font-family: sans-serif;
+}
+
+/* Adiciona um "emoji" via CSS caso você não queira usar imagens */
+.aviso-vazio::before {
+    content: "📅";
+    margin-right: 12px;
+    font-size: 1.2rem;
+}
