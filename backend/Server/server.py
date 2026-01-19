@@ -11,37 +11,75 @@ CORS(app, resources={r"/*": {"origins": "http://localhost:3000"}})
 
 repo = UserRepo()
 
-# ROTA INICIAL: Para não dar "Not Found" ao abrir no navegador
+# ROTA INICIAL: Visual Dashboard Moderno
 @app.route('/')
 def home():
     return '''
-    <html>
-        <head>
-            <title>Status do Servidor</title>
-            <style>
-                body {
-                    background-color: #121212;
-                    color: #00ff00;
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    height: 100vh;
-                    margin: 0;
-                    font-family: sans-serif;
-                }
-                .status-card {
-                    border: 2px solid #00ff00;
-                    padding: 20px 40px;
-                    border-radius: 10px;
-                    box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
-                }
-            </style>
-        </head>
-        <body>
-            <div class="status-card">
-                <h1>Servidor Rodando</h1>
-            </div>
-        </body>
+    <!DOCTYPE html>
+    <html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+        <title>Backend Status</title>
+        <style>
+            * { margin: 0; padding: 0; box-sizing: border-box; }
+            body {
+                background: radial-gradient(circle, #1a1a2e 0%, #0f0f1a 100%);
+                color: #ffffff;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100vh;
+                font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            }
+            .container {
+                text-align: center;
+                padding: 40px;
+                background: rgba(255, 255, 255, 0.05);
+                border-radius: 20px;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            }
+            .status-circle {
+                width: 20px;
+                height: 20px;
+                background-color: #00f2fe;
+                border-radius: 50%;
+                display: inline-block;
+                margin-right: 10px;
+                box-shadow: 0 0 15px #00f2fe;
+                animation: pulse 2s infinite;
+            }
+            h1 {
+                font-size: 2.5rem;
+                background: linear-gradient(to right, #00f2fe, #4facfe);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                margin-bottom: 10px;
+            }
+            p { color: #888; font-size: 1.1rem; }
+            .info {
+                margin-top: 20px;
+                padding: 10px;
+                background: rgba(0, 242, 254, 0.1);
+                border-radius: 8px;
+                font-family: monospace;
+                color: #00f2fe;
+            }
+            @keyframes pulse {
+                0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 242, 254, 0.7); }
+                70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(0, 242, 254, 0); }
+                100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 242, 254, 0); }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1><span class="status-circle"></span>Servidor Ativo</h1>
+            <p>O backend está processando requisições</p>
+            <div class="info">API Endpoint: http://localhost:5000</div>
+        </div>
+    </body>
     </html>
     '''
 
