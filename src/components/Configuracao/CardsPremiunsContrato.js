@@ -14,6 +14,8 @@ import "../../CSS/CardsContrato/badgGarantia.css";
 import "../../CSS/CardsContrato/animacaoAssinado.css";
 import "../../CSS/CardsContrato/responsividade.css";
 import "../../CSS/CardsContrato/medalhas.css";
+import "../../CSS/CardsContrato/precoBronze.css";
+import "../../CSS/CardsContrato/precoPrata.css";
 
 // ===== IMAGENS =====
 import imgBronze from "../../imgs/Medalhas/medalhaBronze.png";
