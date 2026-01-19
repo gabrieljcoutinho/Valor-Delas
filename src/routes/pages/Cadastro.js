@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
+// SEUS CSS MANTIDOS EXATAMENTE COMO VOCÊ MANDOU
 import "../../CSS/Cadastro/index/index.css";
 import "../../CSS/Cadastro/cadastroBox/cadastroBox.css";
 import "../../CSS/Cadastro/cadastroBox/cadastro.css";
@@ -23,36 +24,71 @@ const Cadastro = () => {
   const [confirmSenha, setConfirmSenha] = useState("");
   const [erro, setErro] = useState("");
   const [mostrarVideo, setMostrarVideo] = useState(false);
-
-  // animação inicial padrão
   const [anim, setAnim] = useState("slide-in-right");
 
-  // garante que entra da direita quando vem do login
   useEffect(() => {
     if (location.state?.from === "login") {
       setAnim("slide-in-right");
     }
   }, [location]);
 
+  // FUNÇÃO QUE CONECTA COM O SERVER.PY PARA SALVAR NO JSON
+  const salvarNoArquivo = async (dadosUsuario) => {
+    try {
+      const response = await fetch("http://localhost:5000/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(dadosUsuario),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        // Se o Python salvou no users.json, mostra o vídeo e salva o email local
+        localStorage.setItem("userEmail", email.toLowerCase());
+        setMostrarVideo(true);
+      } else {
+        // Se o e-mail já existir, o Python retorna erro e mostramos aqui
+        setErro(data.message);
+      }
+    } catch (err) {
+      setErro("Servidor offline! Ligue o seu servidor Python (app.py ou server.py)");
+      console.error("Erro na requisição:", err);
+    }
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     setErro("");
 
-    // Validação de campos vazios
     if (!nome || !email || !senha || !confirmSenha) {
       setErro("Preencha todos os campos!");
       return;
     }
 
-    // Validação de senhas iguais
     if (senha !== confirmSenha) {
       setErro("As senhas não coincidem!");
       return;
     }
 
-    // Se passar nas validações
-    localStorage.setItem("userEmail", email.toLowerCase());
-    setMostrarVideo(true);
+    // DISPARA A GRAVAÇÃO NO BACKEND
+    salvarNoArquivo({
+      name: nome,
+      email: email.toLowerCase(),
+      password: senha,
+      auth_type: "manual",
+    });
+  };
+
+  // Função para lidar com o sucesso do Google
+  const handleGoogleSuccess = (userData) => {
+    salvarNoArquivo({
+      name: userData.name,
+      email: userData.email,
+      auth_type: "google",
+    });
   };
 
   const voltarLogin = () => {
@@ -99,7 +135,6 @@ const Cadastro = () => {
               onChange={(e) => setConfirmSenha(e.target.value)}
             />
 
-            {/* MENSAGEM DE ERRO ESTILIZADA PELO CSS */}
             {erro && <div className="erro">{erro}</div>}
 
             <button type="submit" className="btnEntrarCadastrar">
@@ -109,7 +144,8 @@ const Cadastro = () => {
 
           <br />
 
-          <BtnCadastrarGoogle onGoogleSuccess={() => setMostrarVideo(true)} />
+          {/* Adicionei o handleGoogleSuccess aqui para salvar no JSON também */}
+          <BtnCadastrarGoogle onGoogleSuccess={handleGoogleSuccess} />
 
           <p>
             Já tem conta?{" "}
