@@ -6,13 +6,13 @@ class User:
     def __init__(self, email: str, name: str, auth_type: str, password: str = None, is_hashed: bool = False):
         self.email = email.lower()
         self.name = name
-        self.auth_type = auth_type # "google" ou "manual"
+        self.auth_type = auth_type  # "google" ou "manual"
 
-        # Se for manual e a senha não estiver criptografada, fazemos o hash
+        # Se for manual, transforma a senha em hash seguro
         if auth_type == "manual" and password and not is_hashed:
             self.password_hash = hashlib.sha256(password.encode()).hexdigest()
         else:
-            self.password_hash = password # Google não tem senha no nosso banco
+            self.password_hash = password
 
     def to_dict(self) -> Dict:
         return {
