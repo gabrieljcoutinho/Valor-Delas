@@ -29,7 +29,7 @@ const planos = [
     periodo: "/mês",
     img: imgBronze,
     descricao: "Para quem está começando ou pega poucos serviços.",
-    beneficios: ["10 mensagens/dia", "Prioridade na busca", "Busca padrão", "Medalha Bronze no perfil"],
+    beneficios: ["10 mensagens/dia", "Prioridade na busca", "Busca padrão", "Pode solicitar 3 trabalho por mês", "Medalha Bronze no perfil"],
     selos: { verde: ["Recorrente"], amarelo: ["Confiável"], vermelho: ["Pausado"] },
   },
   {
@@ -41,7 +41,7 @@ const planos = [
     img: imgPrata,
     destaque: true,
     descricao: "Para quem quer ser contratado com frequência.",
-    beneficios: ["20 mensagens/dia", "Todos os planos de fundo desbloqueados",  "Medalha Prata"],
+    beneficios: ["20 mensagens/dia", "Todos os planos de fundo desbloqueados", "Pode solicitar 5 trabalho por mês", "Medalha Prata"],
     selos: { verde: ["Recorrente", "Flexível"], amarelo: ["Bom trabalhador"], vermelho: ["Pausado"] },
   },
   {
@@ -52,7 +52,7 @@ const planos = [
     periodo: "/mês",
     img: imgDourado,
     descricao: "Para quem quer lotar a agenda de vez.",
-    beneficios: ["Mensagens ilimitadas", "Profissional Premium", "Borda exclusiva", "Medalha de Ouro"],
+    beneficios: ["Mensagens ilimitadas", "Profissional Premium", "Borda exclusiva", "Pode solicitar trabalho ilimitados por mês", "Medalha de Ouro"],
     selos: { verde: ["Disponível"], amarelo: ["Excelente"], vermelho: ["Agenda cheia"] },
   },
 ];
