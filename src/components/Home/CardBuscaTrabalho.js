@@ -10,86 +10,88 @@ const CardBuscaTrabalho = ({
   removerServico,
   distancia,
   setDistancia,
-  onBuscar
+  onBuscar,
+  oportunidades = [] // Prop que vem da Home via Trabalhar
 }) => {
   const [modalDistancia, setModalDistancia] = useState(false);
 
   return (
-    <div className="card-busca">
-      <h2>Encontre uma Oportunidade de Trabalho</h2>
+    <div className="container-trabalhar">
+      <div className="card-busca">
+        <h2>Encontre uma Oportunidade de Trabalho</h2>
 
-      <div className="inputs-group">
-        {/* 🔥 LOCALIZAÇÃO AUTOMÁTICA AO CLICAR */}
-        <LocalizacaoInput value={cidade} onChange={setCidade} />
+        <div className="inputs-group">
+          <LocalizacaoInput value={cidade} onChange={setCidade} />
 
-        <div className="field servicos-selecionados">
-          {servicos.length > 0 ? (
-            servicos.map((s) => (
-              <span key={s} className="tag-servico">
-                {s}
-                <button onClick={() => removerServico(s)}>x</button>
-              </span>
-            ))
-          ) : (
-            <span className="placeholder">Sem trabalho...</span>
-          )}
+          <div className="field servicos-selecionados">
+            {servicos.length > 0 ? (
+              servicos.map((s) => (
+                <span key={s} className="tag-servico">
+                  {s}
+                  <button onClick={() => removerServico(s)}>x</button>
+                </span>
+              ))
+            ) : (
+              <span className="placeholder">Sem trabalho...</span>
+            )}
+          </div>
+
+          <div className="field-range">
+            <input
+              type="text"
+              readOnly
+              value={distancia ? `${distancia} km` : ""}
+              placeholder="Km Max"
+              onClick={() => setModalDistancia(true)}
+              className="input-distancia"
+            />
+          </div>
+
+          <button className="btn-buscar" onClick={onBuscar}>
+            <i className="ri-search-line"></i> Buscar
+          </button>
         </div>
 
-        {/* Input de distância que abre modal */}
-        <div className="field-range">
-          <input
-            type="text"
-            readOnly
-            value={distancia ? `${distancia} km` : ""}
-            placeholder="Km Max"
-            onClick={() => setModalDistancia(true)}
-            className="input-distancia"
-          />
-        </div>
-
-        <button className="btn-buscar" onClick={onBuscar}>
-          <i className="ri-search-line"></i> Buscar
-        </button>
+        {/* MODAL MANTIDO... */}
+        {modalDistancia && (
+          <div className="modal-overlay" onClick={() => setModalDistancia(false)}>
+            <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+              <button className="modal-close" onClick={() => setModalDistancia(false)}>✕</button>
+              <h3>Escolha a distância máxima</h3>
+              <div className="circular-slider">
+                <input
+                  type="range" min="0" max="50"
+                  value={distancia}
+                  onChange={(e) => setDistancia(parseInt(e.target.value))}
+                  className="slider-distancia"
+                />
+                <div className="slider-circle-value" style={{ left: `calc(${(distancia / 50) * 100}% - 20px)` }}>
+                  {distancia} km
+                </div>
+              </div>
+              <button className="confirm-btn" onClick={() => setModalDistancia(false)}>Confirmar</button>
+            </div>
+          </div>
+        )}
       </div>
 
-      {/* MODAL MODERNO DE DISTÂNCIA */}
-      {modalDistancia && (
-        <div className="modal-overlay" onClick={() => setModalDistancia(false)}>
-          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button
-              className="modal-close"
-              onClick={() => setModalDistancia(false)}
-            >
-              ✕
-            </button>
-            <h3>Escolha a distância máxima</h3>
-
-            <div className="circular-slider">
-              <input
-                type="range"
-                min="0"
-                max="50"
-                value={distancia}
-                onChange={(e) => setDistancia(parseInt(e.target.value))}
-                className="slider-distancia"
-              />
-              <div
-                className="slider-circle-value"
-                style={{ left: `calc(${(distancia / 50) * 100}% - 20px)` }}
-              >
-                {distancia} km
+      {/* --- LISTA DE OPORTUNIDADES REAIS DO BACKEND --- */}
+      <div className="lista-resultados">
+        {oportunidades.length > 0 ? (
+          oportunidades.map((op, index) => (
+            <div key={index} className="card-resultado-trabalho">
+              <div className="info">
+                <h3>{op.name} precisa de serviço</h3>
+                <p><strong>Serviço:</strong> {op.servicos.join(", ")}</p>
+                <span className="email-contato">{op.email}</span>
               </div>
+              <button className="btn-aceitar">Candidatar-me</button>
             </div>
-
-            <button
-              className="confirm-btn"
-              onClick={() => setModalDistancia(false)}
-            >
-              Confirmar
-            </button>
-          </div>
-        </div>
-      )}
+          ))
+        ) : (
+          <p className="aviso-vazio">Aguardando pessoas que queiram contratar seus serviços.</p>
+        )}
+      </div>
     </div>
   );
 };
