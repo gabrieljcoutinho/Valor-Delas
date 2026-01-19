@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import LocalizacaoInput from "../../components/Home/LocalizacaoInput";
 import "../../CSS/Contratar/cardBusca.css";
+import "../../CSS/Contratar/avisoSemProfisional.css";
 
 const ProfissionaisDisponiveis = ({
   servicos,
