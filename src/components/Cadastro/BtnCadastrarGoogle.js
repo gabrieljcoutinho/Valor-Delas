@@ -10,7 +10,7 @@ const BtnCadastrarGoogle = ({ onGoogleSuccess }) => {
     onSuccess: async (tokenResponse) => {
       setLoading(true);
       try {
-        // Pega os dados do usuário usando a API Google People
+        // Busca os dados do perfil do Google
         const res = await fetch("https://www.googleapis.com/oauth2/v3/userinfo", {
           headers: {
             Authorization: `Bearer ${tokenResponse.access_token}`,
@@ -19,14 +19,21 @@ const BtnCadastrarGoogle = ({ onGoogleSuccess }) => {
 
         const profile = await res.json();
 
-        // profile.name tem o nome do usuário
-        // profile.email tem o email
-        const nome = profile.name || profile.email.split("@")[0];
+        // Organiza os dados para enviar ao componente pai (Cadastro.js)
+        const userData = {
+          name: profile.name || profile.email.split("@")[0],
+          email: profile.email.toLowerCase()
+        };
 
-        localStorage.setItem("userEmail", profile.email.toLowerCase());
-        localStorage.setItem("userName", nome); // salva o nome real
+        // Salva no navegador por precaução
+        localStorage.setItem("userEmail", userData.email);
+        localStorage.setItem("userName", userData.name);
 
-        if (onGoogleSuccess) onGoogleSuccess();
+        // AQUI ESTAVA O ERRO: Agora passamos os dados para o Cadastro.js
+        if (onGoogleSuccess) {
+          onGoogleSuccess(userData);
+        }
+
       } catch (err) {
         console.error("Erro ao obter dados do Google:", err);
       } finally {
