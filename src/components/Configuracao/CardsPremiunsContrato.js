@@ -13,9 +13,7 @@ import "../../CSS/CardsContrato/buttons.css";
 import "../../CSS/CardsContrato/badgGarantia.css";
 import "../../CSS/CardsContrato/animacaoAssinado.css";
 import "../../CSS/CardsContrato/responsividade.css";
-import "../../CSS/CardsContrato/medalhas.css"; // Medalhas
-import "../../CSS/CardsContrato/precoBronze.css";
-
+import "../../CSS/CardsContrato/medalhas.css";
 
 // ===== IMAGENS =====
 import imgBronze from "../../imgs/Medalhas/medalhaBronze.png";
@@ -115,7 +113,15 @@ const CardsPremiunsContrato = () => {
                   <small className="sub-plano">{plano.subtitulo}</small>
 
                   <div className="preco-container">
-                    <span className={`preco ${plano.id === "bronze" ? "preco-bronze" : ""}`}>
+                    <span
+                      className={`preco ${
+                        plano.id === "bronze"
+                          ? "preco-bronze"
+                          : plano.id === "prata"
+                          ? "preco-prata"
+                          : ""
+                      }`}
+                    >
                       {plano.preco}
                     </span>
                     <span className="periodo">{plano.periodo}</span>
