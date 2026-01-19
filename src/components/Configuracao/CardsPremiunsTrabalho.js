@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-// Reaproveitando seus imports de CSS
+// ===== IMPORTS DE CSS =====
 import "../../CSS/CardsTrabalho/variables.css";
 import "../../CSS/CardsTrabalho/reset.css";
 import "../../CSS/CardsTrabalho/container.css";
@@ -15,14 +15,16 @@ import "../../CSS/CardsTrabalho/animacaoAssinado.css";
 import "../../CSS/CardsTrabalho/responsividade.css";
 import "../../CSS/CardsTrabalho/medalhas.css";
 
-// Import do CSS específico do Bronze
+// ===== IMPORTS DE CSS ESPECÍFICOS =====
 import "../../CSS/CardsTrabalho/planoBronze.css";
+import "../../CSS/CardsTrabalho/planoPrata.css";
 
-// IMAGENS
+// ===== IMAGENS =====
 import imgBronze from "../../imgs/Medalhas/medalhaBronze.png";
 import imgPrata from "../../imgs/Medalhas/medalhaPrata.png";
 import imgDourado from "../../imgs/Medalhas/medalhaOuro.png";
 
+// ===== DADOS DOS PLANOS =====
 const planos = [
   {
     id: "bronze",
@@ -77,16 +79,19 @@ const planos = [
   },
 ];
 
+// ===== COMPONENTE =====
 const CardsPremiumTrabalho = () => {
   const [planoAssinado, setPlanoAssinado] = useState(null);
 
   return (
     <div className="premium-container" id="trabalho-scope">
+      {/* HEADER */}
       <div className="premium-header">
         <h1>Escolha seu Plano de Trabalho</h1>
         <p>Aumente sua visibilidade e ganhe mais clientes</p>
       </div>
 
+      {/* GRID DE CARDS */}
       <div className="cards-grid">
         {planos.map((plano) => {
           const isAssinado = planoAssinado === plano.id;
@@ -97,20 +102,26 @@ const CardsPremiumTrabalho = () => {
               className={`card-wrapper ${plano.destaque ? "destaque" : ""}`}
               style={{ position: 'relative' }}
             >
+              {/* BADGE DE DESTAQUE */}
               {plano.destaque && <div className="badge-popular">Destaque</div>}
 
+              {/* MEDALHA FIXA QUANDO ATIVADO */}
               {isAssinado && (
                 <div className="medalha-container-fixo">
                   <img src={plano.img} alt="Medalha" className="medalha-img-animada" />
                 </div>
               )}
 
+              {/* CARD */}
               <div className={`card card-${plano.id} ${isAssinado ? "card-ativo-flash" : ""}`}>
                 <div className="card-header">
                   <h2>{plano.titulo}</h2>
                   <small className="sub-plano">{plano.subtitulo}</small>
                   <div className="preco-container">
-                    <span className={`preco ${plano.id === "bronze" ? "bronze-preco" : ""}`}>
+                    <span className={`preco
+                      ${plano.id === "bronze" ? "bronze-preco" : ""}
+                      ${plano.id === "prata" ? "prata-preco" : ""}`}
+                    >
                       {plano.preco}
                     </span>
                     <span className="periodo">{plano.periodo}</span>
@@ -153,6 +164,7 @@ const CardsPremiumTrabalho = () => {
         })}
       </div>
 
+      {/* GARANTIA */}
       <div className="garantia">
         <span className="garantia-icone">🛡️</span>
         <span>Ambiente Seguro • Alteração simples de plano</span>
