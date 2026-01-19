@@ -29,8 +29,8 @@ const Login = () => {
     }
 
     try {
-      // PERGUNTA PARA O PYTHON SE ESSE CARA EXISTE
-      const response = await fetch("http://localhost:5000/login", {
+      // Usando 127.0.0.1 para evitar problemas de CORS do localhost
+      const response = await fetch("http://127.0.0.1:5000/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -43,16 +43,16 @@ const Login = () => {
       const data = await response.json();
 
       if (response.ok) {
-        // SE O PYTHON DISSER OK, ELE ENTRA
+        // SÓ ENTRA AQUI SE O USUÁRIO EXISTIR NO JSON
         localStorage.setItem("userEmail", email.toLowerCase());
         localStorage.setItem("userName", data.name);
         navigate("/intro");
       } else {
-        // SE NÃO, MOSTRA O ERRO DO PYTHON (CONTA NÃO ENCONTRADA OU SENHA INCORRETA)
+        // SE O PYTHON DISSER 404 OU 401, CAI AQUI E BLOQUEIA
         setErro(data.message);
       }
     } catch (err) {
-      setErro("Servidor Python offline!");
+      setErro("Servidor Python offline! Ligue o app.py");
     }
   };
 
@@ -90,6 +90,7 @@ const Login = () => {
 
           <button type="submit" className="btnEntrarLogin">Entrar</button>
           <br />
+          {/* Passando a função de erro para o botão do google também barrar */}
           <BtnLogarGoogle setErroExterno={setErro} />
         </form>
         <p className="cadastro-texto">
