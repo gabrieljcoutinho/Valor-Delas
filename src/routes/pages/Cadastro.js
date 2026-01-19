@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 
-// SEUS CSS MANTIDOS EXATAMENTE COMO VOCÊ MANDOU
+// SEUS CSS MANTIDOS
 import "../../CSS/Cadastro/index/index.css";
 import "../../CSS/Cadastro/cadastroBox/cadastroBox.css";
 import "../../CSS/Cadastro/cadastroBox/cadastro.css";
@@ -32,30 +32,24 @@ const Cadastro = () => {
     }
   }, [location]);
 
-  // FUNÇÃO QUE CONECTA COM O SERVER.PY PARA SALVAR NO JSON
+  // FUNÇÃO QUE MANDA PRO PYTHON SALVAR NO JSON
   const salvarNoArquivo = async (dadosUsuario) => {
     try {
       const response = await fetch("http://localhost:5000/register", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(dadosUsuario),
       });
 
       const data = await response.json();
 
       if (response.ok) {
-        // Se o Python salvou no users.json, mostra o vídeo e salva o email local
-        localStorage.setItem("userEmail", email.toLowerCase());
         setMostrarVideo(true);
       } else {
-        // Se o e-mail já existir, o Python retorna erro e mostramos aqui
-        setErro(data.message);
+        setErro(data.message || "Erro ao salvar usuário.");
       }
     } catch (err) {
-      setErro("Servidor offline! Ligue o seu servidor Python (app.py ou server.py)");
-      console.error("Erro na requisição:", err);
+      setErro("Servidor Python offline! Rode 'python app.py'");
     }
   };
 
@@ -73,7 +67,6 @@ const Cadastro = () => {
       return;
     }
 
-    // DISPARA A GRAVAÇÃO NO BACKEND
     salvarNoArquivo({
       name: nome,
       email: email.toLowerCase(),
@@ -82,12 +75,13 @@ const Cadastro = () => {
     });
   };
 
-  // Função para lidar com o sucesso do Google
+  // Função disparada quando o Botão Google retorna sucesso
   const handleGoogleSuccess = (userData) => {
     salvarNoArquivo({
       name: userData.name,
       email: userData.email,
       auth_type: "google",
+      password: null // Google não usa senha
     });
   };
 
@@ -107,51 +101,24 @@ const Cadastro = () => {
           <h2>Cadastro</h2>
 
           <form onSubmit={handleSubmit}>
-            <input
-              type="text"
-              placeholder="Nome"
-              value={nome}
-              onChange={(e) => setNome(e.target.value)}
-            />
-
-            <input
-              type="email"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-
-            <input
-              type="password"
-              placeholder="Senha"
-              value={senha}
-              onChange={(e) => setSenha(e.target.value)}
-            />
-
-            <input
-              type="password"
-              placeholder="Confirmar senha"
-              value={confirmSenha}
-              onChange={(e) => setConfirmSenha(e.target.value)}
-            />
+            <input type="text" placeholder="Nome" value={nome} onChange={(e) => setNome(e.target.value)} />
+            <input type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
+            <input type="password" placeholder="Senha" value={senha} onChange={(e) => setSenha(e.target.value)} />
+            <input type="password" placeholder="Confirmar senha" value={confirmSenha} onChange={(e) => setConfirmSenha(e.target.value)} />
 
             {erro && <div className="erro">{erro}</div>}
 
-            <button type="submit" className="btnEntrarCadastrar">
-              Cadastrar
-            </button>
+            <button type="submit" className="btnEntrarCadastrar">Cadastrar</button>
           </form>
 
           <br />
 
-          {/* Adicionei o handleGoogleSuccess aqui para salvar no JSON também */}
+          {/* Agora o componente recebe a função correta que passamos os dados */}
           <BtnCadastrarGoogle onGoogleSuccess={handleGoogleSuccess} />
 
           <p>
             Já tem conta?{" "}
-            <span className="link-login" onClick={voltarLogin}>
-              Entrar
-            </span>
+            <span className="link-login" onClick={voltarLogin}>Entrar</span>
           </p>
         </div>
       )}
