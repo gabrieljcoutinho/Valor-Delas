@@ -34,7 +34,7 @@ const planos = [
   },
   {
     id: "prata",
-    titulo: "Modo Pro 🥈",
+    titulo: "Profissional 🥈",
     subtitulo: "Mais Contratações",
     preco: "R$ 15,00",
     periodo: "/mês",
