@@ -28,7 +28,7 @@ const planos = [
     preco: "R$ 12,00",
     periodo: "/mês",
     img: imgBronze,
-    descricao: "Para quem está começando ou pega poucos serviços",
+    descricao: "Para quem está começando ou contrata poucos serviços",
     beneficios: ["10 Mensagens/dia", "Prioridade nas buscas", "Perfil simples", "Medalha de Bronze no perfi"],
     selos: { verde: ["Serviço recorrente"], amarelo: ["Cliente confiável"], vermelho: ["Trabalho pausado"] },
   },
