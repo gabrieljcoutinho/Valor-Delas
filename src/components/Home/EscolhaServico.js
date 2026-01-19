@@ -48,6 +48,27 @@ export default function EscolhaServicos({ tipo, servicosAtuais = [], onConfirm }
     });
   }
 
+  // FUNÇÃO ADICIONADA PARA SALVAR NO BACKEND ANTES DE SEGUIR
+  const salvarNoBack = async () => {
+    const userEmail = localStorage.getItem("userEmail");
+    if (userEmail) {
+      try {
+        await fetch("http://localhost:5000/salvar_servicos", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: userEmail,
+            servicos: selecionados,
+          }),
+        });
+      } catch (err) {
+        console.error("Erro ao salvar serviços no servidor:", err);
+      }
+    }
+    // Chama o onConfirm original que já estava no seu código
+    if (onConfirm) onConfirm(selecionados);
+  };
+
   const titulo =
     tipo === "contratar"
       ? "Qual serviço você precisa hoje?"
@@ -94,7 +115,7 @@ export default function EscolhaServicos({ tipo, servicosAtuais = [], onConfirm }
           <button
             className="btn-confirmar"
             disabled={!selecionados.length}
-            onClick={() => onConfirm && onConfirm(selecionados)}
+            onClick={salvarNoBack} // TROCADO PARA SALVAR NO BACK E DEPOIS FAZER O ONCONFIRM
           >
             Confirmar {selecionados.length > 0 && `(${selecionados.length})`}
           </button>
