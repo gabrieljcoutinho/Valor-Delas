@@ -8,10 +8,9 @@ import "../../CSS/InformacoesUsuario/inputs/InputsUsuario.css";
 import "../../CSS/InformacoesUsuario/overlay/OverlayUsuario.css";
 import "../../CSS/InformacoesUsuario/btnSalvarFundo.css";
 import "../../CSS/InformacoesUsuario/seletorCores.css";
-import "../../CSS/InformacoesUsuario/overlayEscolherFundo.css";
-import "../../CSS/InformacoesUsuario/fundoBloqueado.css";
+import "../../CSS/InformacoesUsuario/overlayEscolherFundo.css"
 
-// ===== IMAGENS =====
+// ===== IMAGENS IMPORTADAS =====
 import fundo1 from "../../imgs/FundoInfoUser/arvores.webp";
 import fundo2 from "../../imgs/FundoInfoUser/campo.jpg";
 import fundo3 from "../../imgs/FundoInfoUser/chuvaEarvore.jpg";
@@ -33,11 +32,11 @@ import fundo18 from "../../imgs/FundoInfoUser/pecas.png";
 import fundo19 from "../../imgs/FundoInfoUser/neveEarvore.png";
 
 const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
-  // Estados do modal
+  // Estados do Modal Principal
   const [abrir, setAbrir] = useState(false);
   const [animacao, setAnimacao] = useState("");
 
-  // Estados do formulário
+  // Estados dos Dados
   const [nome, setNome] = useState("");
   const [idade, setIdade] = useState("");
   const [telefone, setTelefone] = useState("");
@@ -45,15 +44,14 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
   const [estado, setEstado] = useState("");
   const [uf, setUf] = useState("");
 
-  // Estilo do card
+  // Estados de Estilo
   const [corSelecionada, setCorSelecionada] = useState("#000000");
   const [corSalva, setCorSalva] = useState("#000000");
   const [fundoCard, setFundoCard] = useState(null);
 
-  // Controle da galeria
+  // Controle da Galeria Tela Cheia
   const [mostrarGaleria, setMostrarGaleria] = useState(false);
 
-  // Foto e dados
   const [fotoPerfil, setFotoPerfil] = useState(fotoPerfilProp || null);
   const [dadosUsuario, setDadosUsuario] = useState(null);
   const [erros, setErros] = useState({});
@@ -100,7 +98,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
 
   return (
     <>
-      {/* CARD PRINCIPAL */}
+      {/* CARD PRINCIPAL (O que aparece na tela antes de clicar) */}
       <div
         className={`info-usuario-card ${dadosUsuario ? "preenchido" : "vazio"}`}
         onClick={abrirOverlay}
@@ -132,7 +130,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
         </div>
       </div>
 
-      {/* MODAL DO FORMULÁRIO */}
+      {/* MODAL DE FORMULÁRIO */}
       {abrir && (
         <div className={`info-overlay ${animacao}`}>
           <div className="info-overlay-header">
@@ -160,6 +158,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
                   }
                 />
 
+                {/* Seção de Estilo acoplada ao último campo para manter seu design */}
                 {campo === "uf" && (
                   <div className="container-opcoes-estilo">
                     <div className="linha-seletor-cor">
@@ -201,7 +200,7 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
         </div>
       )}
 
-      {/* GALERIA TELA CHEIA */}
+      {/* GALERIA TELA CHEIA (OVERLAY SOBRE TUDO) */}
       {mostrarGaleria && (
         <div className="overlay-galeria-full">
           <div className="galeria-content">
@@ -216,14 +215,11 @@ const InfoUsuario = ({ fotoPerfil: fotoPerfilProp }) => {
               {fundos.map((img, index) => (
                 <div
                   key={index}
-                  className={`fundo-item-galeria ${fundoCard === img ? "ativo" : ""} ${index !== 0 ? "bloqueado" : ""}`}
+                  className={`fundo-item-galeria ${fundoCard === img ? "ativo" : ""}`}
                   style={{ backgroundImage: `url(${img})` }}
-                  onClick={() => {
-                    if (index === 0) setFundoCard(img);
-                  }}
+                  onClick={() => setFundoCard(img)}
                 >
                   {fundoCard === img && <div className="badge-selecionado">✓</div>}
-                  {index !== 0 && <div className="overlay-bloqueado">🔒</div>}
                 </div>
               ))}
             </div>
