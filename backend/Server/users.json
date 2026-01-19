@@ -4,6 +4,10 @@
     "name": "API",
     "auth_type": "google",
     "password_hash": null,
-    "acao": "contratar"
+    "acao": "contratar",
+    "tipo_de_servico": [
+      "cozinhar",
+      "limpar"
+    ]
   }
 ]
